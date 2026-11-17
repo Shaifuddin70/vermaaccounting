@@ -378,8 +378,10 @@ final class CmsRenderer
         foreach ($schema as $item) {
             $out[] = '<script type="application/ld+json">' . CmsStructuredData::encode($item) . '</script>';
         }
-        $out[] = '<link rel="icon" type="image/jpeg" href="/images/verma-accounting-favicon.jpg">';
-        $out[] = '<link rel="apple-touch-icon" href="/images/verma-accounting-favicon.jpg">';
+        $out[] = '<link rel="icon" href="/favicon.ico" sizes="any">';
+        $out[] = '<link rel="icon" type="image/png" sizes="192x192" href="/images/verma-accounting-favicon-192.png">';
+        $out[] = '<link rel="icon" type="image/png" sizes="48x48" href="/images/verma-accounting-favicon-48.png">';
+        $out[] = '<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">';
         $out[] = '<meta name="theme-color" content="#1e3a8a">';
         $styles = array_values(array_unique(CmsSiteConfig::lines((string) $config['shared_styles'])));
         $origins = [];
