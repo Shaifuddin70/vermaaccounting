@@ -25,7 +25,7 @@ function verma_servbay_dispatch(): void
 
     $root = dirname($rootIndex);
     $target = verma_servbay_resolve($path, $root);
-    require $target ?? ($root . '/cms.php');
+    require $target ?? ($root . '/404.php');
     exit;
 }
 
@@ -36,15 +36,30 @@ function verma_servbay_resolve(string $path, string $root): ?string
         '/contact-us' => '/contact',
         '/our-services' => '/services',
         '/about-us' => '/about',
+        '/service-areas' => '/service-area',
+        '/locations' => '/service-area',
     ];
     if (isset($redirects[$path])) {
         header('Location: ' . $redirects[$path], true, 301);
+        exit;
+    }
+    if (preg_match('#^/locations/([a-z0-9-]+)$#', $path, $m)) {
+        header('Location: /service-area/' . $m[1], true, 301);
+        exit;
+    }
+    if ($path === '/blog-post') {
+        $slug = strtolower(trim((string) ($_GET['slug'] ?? '')));
+        header('Location: ' . ($slug !== '' && preg_match('/^[a-z0-9-]+$/', $slug) ? '/blog/' . $slug : '/blog'), true, 301);
         exit;
     }
 
     if (preg_match('#^/form/([a-zA-Z0-9_-]+)$#', $path, $m)) {
         $_GET['slug'] = $m[1];
         return $root . '/form.php';
+    }
+    if (preg_match('#^/blog/([a-z0-9-]+)$#', $path, $m)) {
+        $_GET['slug'] = $m[1];
+        return $root . '/blog-post.php';
     }
     if (preg_match('#^/industries/([a-z0-9-]+)$#', $path, $m)) {
         $_GET['slug'] = $m[1];
@@ -54,6 +69,13 @@ function verma_servbay_resolve(string $path, string $root): ?string
         $_GET['city'] = $m[1];
         $_GET['slug'] = $m[2];
         return $root . '/location-seo.php';
+    }
+    if ($path === '/service-area') {
+        return $root . '/service-areas.php';
+    }
+    if (preg_match('#^/service-area/([a-z0-9-]+)$#', $path, $m)) {
+        $_GET['slug'] = $m[1];
+        return $root . '/service-area.php';
     }
     if ($path === '/sitemap.xml') {
         return $root . '/sitemap.php';
@@ -87,7 +109,7 @@ function verma_servbay_resolve(string $path, string $root): ?string
 
     $relative = ltrim($path, '/');
     $first = explode('/', $relative, 2)[0];
-    $blocked = ['lib', 'templates', 'tests', 'docs', 'database', 'data', 'vendor', 'config', 'cgi-bin'];
+    $blocked = ['lib', 'templates', 'tests', 'docs', 'database', 'data', 'pages', 'scripts', 'vendor', 'config', 'cgi-bin'];
     if (in_array($first, $blocked, true)) {
         return null;
     }

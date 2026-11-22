@@ -31,6 +31,8 @@ function app_config(): array
     if (is_string($testDb) && $testDb !== '') {
         $config['database'] = ['driver' => 'sqlite', 'path' => $testDb];
         $config['cms']['page_cache'] = false;
+        // CMS unit tests still exercise the DB router; public site uses hard-coded pages.
+        $config['cms']['public_enabled'] = true;
     }
 
     return $config;
@@ -105,6 +107,8 @@ require_once __DIR__ . '/document_submission_form.php';
 require_once __DIR__ . '/tax_intake_form.php';
 require_once __DIR__ . '/form_spam_guard.php';
 require_once __DIR__ . '/industries.php';
+require_once __DIR__ . '/StaticPage.php';
+require_once __DIR__ . '/static_dispatch.php';
 require_once __DIR__ . '/cms/bootstrap.php';
 
 ensure_data_dirs();

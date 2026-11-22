@@ -3,10 +3,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/lib/bootstrap.php';
 
-$pageTitle = 'Industries We Serve';
-$seoTitle = 'Industries We Serve | Ottawa & Ontario Accountants';
-$seoDescription = 'See the businesses we help in Ottawa and Ontario: trucking, rentals, construction, restaurants, cleaning, drivers, retail, and more. Bookkeeping, payroll, and tax.';
-$breadcrumbTitle = 'Industries We Serve';
+$hub = StaticPage::load('hubs/industries');
+$pageTitle = (string) (($hub['h1'] ?? '') !== '' ? $hub['h1'] : 'Industries We Serve');
+$seoTitle = (string) ($hub['seo']['title'] ?? 'Industries We Serve | Ottawa & Ontario Accountants');
+$seoDescription = (string) ($hub['seo']['description'] ?? 'See the businesses we help in Ottawa and Ontario: trucking, rentals, construction, restaurants, cleaning, drivers, retail, and more. Bookkeeping, payroll, and tax.');
+$breadcrumbTitle = $pageTitle;
+$seoCanonicalPath = '/industries';
 
 $featured = IndustryCatalog::dedicated();
 $more = [];

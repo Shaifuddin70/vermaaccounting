@@ -12,6 +12,7 @@ $includeService = !empty($includeService);
 $withLabels = !empty($withLabels);
 
 $schemaFields = null;
+$successHint = 'Free initial consultation. We typically reply within one business day.';
 try {
     if (!class_exists('FormRepository', false)) {
         require_once __DIR__ . '/../lib/bootstrap.php';
@@ -24,7 +25,12 @@ try {
     $repo = new FormRepository();
     $contactForm = $repo->findBySlug(contact_form_slug(), true);
     if ($contactForm) {
-        $schemaFields = $repo->decodeSchema($contactForm)['fields'] ?? null;
+        $decoded = $repo->decodeSchema($contactForm);
+        $schemaFields = $decoded['fields'] ?? null;
+        $msg = trim((string) ($decoded['settings']['successMessage'] ?? ''));
+        if ($msg !== '') {
+            $successHint = 'Free initial consultation. We typically reply within one business day.';
+        }
     }
 } catch (Throwable) {
     $schemaFields = null;
@@ -35,12 +41,13 @@ try {
  */
 $renderInquiryField = static function (array $field, bool $withLabels): void {
     $type = (string) ($field['type'] ?? 'text');
-    if (in_array($type, ['heading', 'paragraph', 'page_break', 'file', 'image', 'partners'], true)) {
+    // Never render payment / file / layout fields on first-contact forms.
+    if (in_array($type, ['heading', 'paragraph', 'page_break', 'file', 'image', 'partners', 'payment'], true)) {
         return;
     }
 
     $name = (string) ($field['name'] ?? '');
-    if ($name === '') {
+    if ($name === '' || $name === 'f_c6a0b242') {
         return;
     }
 
@@ -52,7 +59,11 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
     if ($withLabels && $label !== '') {
         echo '<label for="' . e($id) . '">' . e($label) . ($required ? '' : ' <span class="inquiry-optional">(optional)</span>') . '</label>';
     } else {
-        $reqAttr .= ' aria-label="' . e($label !== '' ? $label : $name) . '"';
+        $aria = $label !== '' ? $label : $name;
+        if (!$required && $name === 'message') {
+            $aria .= ' (optional)';
+        }
+        $reqAttr .= ' aria-label="' . e($aria) . '"';
     }
 
     if ($type === 'textarea') {
@@ -84,22 +95,28 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
         'tel' => 'tel',
         'number' => 'text',
         'date' => 'date',
-        default => 'text',
+        default => ($name === 'phone' ? 'tel' : 'text'),
     };
     $autocomplete = match ($name) {
         'name' => 'name',
         'email' => 'email',
         'phone' => 'tel',
-        default => '',
+        default => (string) ($field['autocomplete'] ?? ''),
     };
     $autoAttr = $autocomplete !== '' ? ' autocomplete="' . e($autocomplete) . '"' : '';
+    $inputmode = '';
+    if ($inputType === 'tel' || $name === 'phone') {
+        $inputmode = ' inputmode="tel"';
+        $inputType = 'tel';
+    }
 
-    echo '<input type="' . e($inputType) . '" id="' . e($id) . '" name="' . e($name) . '" placeholder="' . e($placeholder) . '"' . $reqAttr . $autoAttr . '>';
+    echo '<input type="' . e($inputType) . '" id="' . e($id) . '" name="' . e($name) . '" placeholder="' . e($placeholder) . '"' . $reqAttr . $autoAttr . $inputmode . '>';
 };
 ?>
-<form id="my-form" class="<?= $withLabels ? 'my-form--labeled' : '' ?>" action="/api/submit" method="POST">
+<form id="my-form" class="<?= $withLabels ? 'my-form--labeled' : '' ?>" action="/api/submit" method="POST" data-require-phone-or-email="1">
   <input type="hidden" name="form_slug" value="contact">
   <?= form_spam_guard_fields_html() ?>
+  <p class="inquiry-consult-note"><?= e($successHint) ?></p>
 
   <?php if (is_array($schemaFields) && $schemaFields !== []): ?>
     <?php foreach ($schemaFields as $field): ?>
@@ -108,6 +125,10 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
             continue;
         }
         $fieldName = (string) ($field['name'] ?? '');
+        $fieldType = (string) ($field['type'] ?? '');
+        if ($fieldType === 'payment' || $fieldName === 'f_c6a0b242') {
+            continue;
+        }
         if (!$includeService && $fieldName === 'service') {
             continue;
         }
@@ -115,23 +136,24 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
         if ($includeService && $fieldName === 'service') {
             $field['required'] = true;
         }
+        // Phone and email are individually optional; one of the two is required via JS + API.
+        if (in_array($fieldName, ['phone', 'email'], true)) {
+            $field['required'] = false;
+        }
+        if ($fieldName === 'message') {
+            $field['required'] = false;
+        }
         $renderInquiryField($field, $withLabels);
       ?>
     <?php endforeach; ?>
   <?php else: ?>
     <?php if ($withLabels): ?><label for="inquiry-name">Name</label><?php endif; ?>
-    <input type="text" id="inquiry-name" name="name" placeholder="Name" required autocomplete="name"<?= $withLabels ? '' : ' aria-label="Name"' ?>>
-
-    <?php if ($withLabels): ?><label for="inquiry-phone">Phone</label><?php endif; ?>
-    <input type="text" id="inquiry-phone" name="phone" placeholder="Phone" required autocomplete="tel"<?= $withLabels ? '' : ' aria-label="Phone"' ?>>
-
-    <?php if ($withLabels): ?><label for="inquiry-email">Email</label><?php endif; ?>
-    <input type="email" id="inquiry-email" name="email" placeholder="Email" required autocomplete="email"<?= $withLabels ? '' : ' aria-label="Email"' ?>>
+    <input type="text" id="inquiry-name" name="name" placeholder="Your name" required autocomplete="name"<?= $withLabels ? '' : ' aria-label="Name"' ?>>
 
     <?php if ($includeService): ?>
-      <?php if ($withLabels): ?><label for="service-select">Service</label><?php endif; ?>
-      <select name="service" id="service-select" required<?= $withLabels ? '' : ' aria-label="Service"' ?>>
-        <option value="">Select a Service</option>
+      <?php if ($withLabels): ?><label for="service-select">Service needed</label><?php endif; ?>
+      <select name="service" id="service-select" required<?= $withLabels ? '' : ' aria-label="Service needed"' ?>>
+        <option value="">Select a service</option>
         <option value="Bookkeeping">Bookkeeping</option>
         <option value="Financial Accounting">Financial Accounting</option>
         <option value="Payroll">Payroll</option>
@@ -142,8 +164,14 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
       </select>
     <?php endif; ?>
 
-    <?php if ($withLabels): ?><label for="inquiry-message">Message</label><?php endif; ?>
-    <textarea id="inquiry-message" name="message" rows="4" placeholder="Message" required<?= $withLabels ? '' : ' aria-label="Message"' ?>></textarea>
+    <?php if ($withLabels): ?><label for="inquiry-phone">Phone <span class="inquiry-optional">(or email)</span></label><?php endif; ?>
+    <input type="tel" id="inquiry-phone" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"<?= $withLabels ? '' : ' aria-label="Phone"' ?>>
+
+    <?php if ($withLabels): ?><label for="inquiry-email">Email <span class="inquiry-optional">(or phone)</span></label><?php endif; ?>
+    <input type="email" id="inquiry-email" name="email" placeholder="Email address" autocomplete="email"<?= $withLabels ? '' : ' aria-label="Email"' ?>>
+
+    <?php if ($withLabels): ?><label for="inquiry-message">Message <span class="inquiry-optional">(optional)</span></label><?php endif; ?>
+    <textarea id="inquiry-message" name="message" rows="4" placeholder="How can we help? (optional)"<?= $withLabels ? '' : ' aria-label="Message (optional)"' ?>></textarea>
   <?php endif; ?>
 
   <button type="submit" id="my-form-button">Send message</button>

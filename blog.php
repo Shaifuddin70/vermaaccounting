@@ -3,30 +3,53 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/lib/bootstrap.php';
 
-$repo = new BlogRepository();
+$hub = StaticPage::load('hubs/blog');
+$all = StaticPage::listBlog();
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $perPage = 12;
-$total = $repo->count('published');
+$total = count($all);
 $totalPages = max(1, (int) ceil($total / max(1, $perPage)));
 if ($page > $totalPages) {
     $page = $totalPages;
 }
 $offset = ($page - 1) * $perPage;
-$blogs = $repo->published($perPage, $offset);
+$slice = array_slice($all, $offset, $perPage);
 
+/** Map catalog row to the shape the blog index markup expects. */
+$toCard = static function (array $row): array {
+    $cats = $row['categories'] ?? [];
+    if ($cats !== [] && is_array($cats[0] ?? null)) {
+        $cats = array_map(static fn ($c) => (string) ($c['name'] ?? ''), $cats);
+    }
+    return [
+        'title' => (string) ($row['title'] ?? ''),
+        'excerpt' => (string) ($row['excerpt'] ?? ''),
+        'featured_image' => (string) ($row['featured_image_url'] ?? ''),
+        'author_name' => (string) ($row['author_name'] ?? 'Rishabh Verma'),
+        'publish_date' => substr((string) ($row['published_at'] ?? ''), 0, 10),
+        'categories' => array_values(array_filter(array_map('strval', $cats))),
+        'path' => (string) ($row['path'] ?? ''),
+        'content_html' => '', // reading time fallback
+    ];
+};
+
+$blogs = array_map($toCard, $slice);
 $featured = null;
 $gridBlogs = $blogs;
 if ($page === 1 && $blogs !== []) {
     $featured = array_shift($gridBlogs);
 }
 
-$seoTitle = 'Accounting & Tax Blog | Verma Accounting Ontario';
-$seoDescription = 'Practical tax, bookkeeping, and accounting guides for Ontario individuals and businesses from Verma Accounting.';
+$seoTitle = (string) ($hub['seo']['title'] ?? 'Accounting & Tax Blog | Verma Accounting Ontario');
+$seoDescription = (string) ($hub['seo']['description'] ?? 'Practical tax, bookkeeping, and accounting guides for Ontario individuals and businesses from Verma Accounting.');
+$seoCanonicalPath = '/blog';
 if ($page > 1) {
     $seoTitle = 'Accounting & Tax Blog – Page ' . $page . ' | Verma Accounting Ontario';
     $seoDescription = 'Page ' . $page . ' of ' . $totalPages . ': ' . $seoDescription;
     $seoCanonicalPath = '/blog?page=' . $page;
 }
+
+$cardUrl = static fn (array $blog): string => (string) ($blog['path'] !== '' ? $blog['path'] : '/blog');
 
 include 'components/header.php';
 ?>
@@ -36,9 +59,9 @@ include 'components/header.php';
       <div class="blog-index-hero-top">
         <div class="blog-index-hero-copy">
           <span class="blog-article-tag">Insights</span>
-          <h1 class="blog-index-title">Tax &amp; accounting guides for Ontario</h1>
+          <h1 class="blog-index-title"><?= e((string) (($hub['h1'] ?? '') !== '' ? $hub['h1'] : 'Tax & accounting guides for Ontario')) ?></h1>
           <p class="blog-index-dek">
-            Practical tips on bookkeeping, payroll, personal and corporate tax, and growing your business — written by the Verma Accounting team.
+            <?= e((string) (($hub['excerpt'] ?? '') !== '' ? $hub['excerpt'] : 'Practical tips on bookkeeping, payroll, personal and corporate tax, and growing your business — written by the Verma Accounting team.')) ?>
           </p>
           <div class="blog-index-hero-actions">
             <a href="/contact" class="cta-button primary">Book a consultation</a>
@@ -50,7 +73,7 @@ include 'components/header.php';
         </div>
 
         <?php if ($featured !== null): ?>
-          <a href="<?= e(blog_public_url($featured)) ?>" class="blog-index-featured">
+          <a href="<?= e($cardUrl($featured)) ?>" class="blog-index-featured">
             <div class="blog-index-featured-media">
               <?php if (!empty($featured['featured_image'])): ?>
                 <img
@@ -82,10 +105,10 @@ include 'components/header.php';
                   <span class="blog-index-featured-author"><?= e((string) (($featured['author_name'] ?? '') !== '' ? $featured['author_name'] : 'Rishabh Verma')) ?></span>
                   <span class="blog-index-featured-sub">
                     <?php if (!empty($featured['publish_date'])): ?>
-                      <time datetime="<?= e((string) $featured['publish_date']) ?>"><?= e(blog_format_date($featured['publish_date'])) ?></time>
+                      <time datetime="<?= e((string) $featured['publish_date']) ?>"><?= e(StaticPage::formatDate($featured['publish_date'])) ?></time>
                       ·
                     <?php endif; ?>
-                    <?= e(blog_reading_time($featured)) ?>
+                    <?= e(StaticPage::readingTime((string) ($featured['excerpt'] ?? ''))) ?>
                   </span>
                 </div>
               </div>
@@ -112,7 +135,7 @@ include 'components/header.php';
           <div class="blog-grid">
             <?php foreach ($gridBlogs as $blog): ?>
               <article class="blog-card">
-                <a href="<?= e(blog_public_url($blog)) ?>" class="blog-card-media">
+                <a href="<?= e($cardUrl($blog)) ?>" class="blog-card-media">
                   <?php if (!empty($blog['featured_image'])): ?>
                     <img src="<?= e((string) $blog['featured_image']) ?>" alt="<?= e((string) $blog['title']) ?>" loading="lazy" width="640" height="360">
                   <?php else: ?>
@@ -122,18 +145,18 @@ include 'components/header.php';
                 <div class="blog-card-body">
                   <div class="blog-card-meta">
                     <?php if (!empty($blog['publish_date'])): ?>
-                      <time datetime="<?= e((string) $blog['publish_date']) ?>"><?= e(blog_format_date($blog['publish_date'])) ?></time>
+                      <time datetime="<?= e((string) $blog['publish_date']) ?>"><?= e(StaticPage::formatDate($blog['publish_date'])) ?></time>
                     <?php endif; ?>
-                    <span><?= e(blog_reading_time($blog)) ?></span>
+                    <span><?= e(StaticPage::readingTime((string) ($blog['excerpt'] ?? ''))) ?></span>
                   </div>
                   <?php if (!empty($blog['categories'])): ?>
                     <div class="blog-card-cats"><?= e(implode(' · ', array_slice($blog['categories'], 0, 2))) ?></div>
                   <?php endif; ?>
                   <h2 class="blog-card-title">
-                    <a href="<?= e(blog_public_url($blog)) ?>"><?= e((string) $blog['title']) ?></a>
+                    <a href="<?= e($cardUrl($blog)) ?>"><?= e((string) $blog['title']) ?></a>
                   </h2>
                   <p class="blog-card-excerpt"><?= e((string) ($blog['excerpt'] ?? '')) ?></p>
-                  <a href="<?= e(blog_public_url($blog)) ?>" class="blog-card-link">Read article →</a>
+                  <a href="<?= e($cardUrl($blog)) ?>" class="blog-card-link">Read article →</a>
                 </div>
               </article>
             <?php endforeach; ?>

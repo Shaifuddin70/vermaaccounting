@@ -38,6 +38,7 @@ $schema = $repo->decodeSchema($form);
 $pageTitle = 'File Your Tax Return';
 $seoTitle = 'File Your Tax Return | Verma Accounting';
 $seoDescription = 'Start your personal tax filing with Verma Accounting. Answer a few simple questions about you, your tax situation, income, and deductions — about 15 minutes.';
+$seoNoindex = true; // Intake workflow — keep personal-tax marketing page indexable instead
 
 include __DIR__ . '/components/header.php';
 ?>

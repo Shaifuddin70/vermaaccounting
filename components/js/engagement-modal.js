@@ -1,7 +1,6 @@
 (function () {
   var MODAL_ID = 'verma-engagement-modal';
   var STORAGE_KEY = 'verma_engagement_modal_dismissed';
-  var DELAY_MS = 5000;
 
   var skipPaths = {
     '/contact': true,
@@ -18,7 +17,6 @@
     if (skipPaths[path]) return true;
     if (path.indexOf('/admin') === 0) return true;
     if (path.indexOf('/form/') === 0) return true;
-    // Any payment flow page (pay, pay-wait, pay-return, future pay-*).
     if (path === '/pay' || path.indexOf('/pay-') === 0 || path.indexOf('/pay/') === 0) return true;
     try {
       if (sessionStorage.getItem(STORAGE_KEY) === '1') return true;
@@ -41,6 +39,7 @@
   }
 
   function openModal(modal) {
+    if (!modal || shouldSkip()) return;
     modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(function () {
@@ -60,8 +59,6 @@
   }
 
   function init() {
-    if (shouldSkip()) return;
-
     var modal = getModal();
     if (!modal) return;
 
@@ -90,10 +87,21 @@
       }
     });
 
-    window.setTimeout(function () {
-      if (shouldSkip()) return;
-      openModal(modal);
-    }, DELAY_MS);
+    // User-triggered open only (no automatic promotional overlay).
+    document.querySelectorAll('[data-engagement-open]').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        openModal(modal);
+      });
+    });
+
+    window.VermaEngagementModal = {
+      open: function () { openModal(getModal()); },
+      close: function () {
+        var m = getModal();
+        if (m) closeModal(m);
+      },
+    };
   }
 
   if (document.readyState === 'loading') {

@@ -13,15 +13,31 @@ include 'components/header.php';
           <div class="img-box scroll-animate-right"><img src="/images/rishab-verma-3.jpg" alt="Rishab Verma" /></div>
         </div>
         <div class="col-lg-6">
-          <h1 class="section-title">Professional Personal Tax Services in Canada | Expert Tax Preparers</h1>
-          <p>Maximize refunds. Minimize stress. We prepare and file personal income taxes with precision, ensuring compliance and uncovering eligible credits for better returns. Serving individuals across Ontario, Toronto, Vancouver, Montreal, and all of Canada with comprehensive personal tax services.</p>
+          <h1 class="section-title">Personal tax preparation in Ottawa</h1>
+          <p>We prepare and file personal income tax returns for Ottawa and Nepean residents, with remote support available elsewhere in Canada. Tell us your situation — employment, self-employment, rental, student, newcomer, or retiree — and we will confirm documents, deductions to review, and next steps.</p>
           <div class="cta-buttons left">
-            <a href="/tax-intake" class="cta-button primary">File Your Taxes</a>
-            <a href="/contact" class="cta-button orange">Get Free Consultation</a>
-            <a href="<?= e(company_phone_href()) ?>" class="cta-button orange"><i class="fas fa-phone"></i> <?= e(company_phone()) ?></a>
+            <a href="<?= e(company_phone_href()) ?>" class="cta-button primary"><i class="fas fa-phone" aria-hidden="true"></i> Call <?= e(company_phone()) ?></a>
+            <a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Book free 30-min consultation</a>
+            <a href="/contact" class="cta-button orange">Request a quote</a>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="common-section">
+    <div class="container">
+      <h2 class="section-title">Simple document checklist</h2>
+      <p>Bring what applies to you. Do not upload SINs or tax slips through the public enquiry form — use the secure intake or document upload after we confirm your engagement.</p>
+      <ul class="ul-list">
+        <li>Government ID and personal details for the return</li>
+<li>T4, T4A, T4E, T5, T3, T5008, and other slips you received</li>
+        <li>RRSP / FHSA contribution receipts</li>
+        <li>Tuition (T2202), medical, childcare, donation, and moving receipts if claiming</li>
+        <li>Rental or self-employment income and expense summaries</li>
+        <li>Prior-year notice of assessment if available</li>
+      </ul>
+      <p>Existing clients can continue through <a href="/tax-intake">tax intake</a> or <a href="/submit-documents">document upload</a> when directed.</p>
     </div>
   </section>
 
@@ -111,7 +127,7 @@ include 'components/header.php';
             <ul class="ul-list">
               <li><strong>Expert Tax Preparers:</strong> Our team consists of experienced tax professionals with extensive knowledge of Canadian tax laws, CRA requirements, and all available credits and deductions.</li>
               <li><strong>Maximum Refund Optimization:</strong> We strategically identify and optimize all eligible tax credits and deductions including medical expenses, charitable donations, tuition credits, RRSP contributions, and more.</li>
-              <li><strong>Electronic Filing:</strong> We file all tax returns electronically through NETFILE, which is faster, more secure, and allows you to receive your refund quicker than paper filing.</li>
+              <li><strong>Electronic Filing:</strong> We file personal returns electronically with the CRA using the firm’s professional e-filing process (distinct from individual NETFILE). Confirm the exact filing method for your return during consultation.</li>
               <li><strong>CRA Representation:</strong> We professionally handle all correspondence with the Canada Revenue Agency on your behalf, including responding to notices and representing you during audits.</li>
             </ul>
           </div>
@@ -246,7 +262,7 @@ include 'components/header.php';
           <div class="feature-item">
             <h4>Faster Refund Processing</h4>
             <p>
-              Electronic filing through NETFILE means faster refund processing. Our personal tax services help you receive your refund quicker than paper filing, often within 2 weeks.
+              Electronic filing with the CRA typically processes faster than paper. Refund timing depends on CRA processing and your specific return — we do not guarantee a fixed refund date.
             </p>
           </div>
         </div>
@@ -327,7 +343,7 @@ include 'components/header.php';
           <i class="fas fa-chevron-down"></i>
         </button>
         <div class="faq-answer">
-          <p>Yes, we file all tax returns electronically through NETFILE, which is faster, more secure, and allows you to receive your refund quicker. Electronic filing also reduces the chance of errors.</p>
+          <p>Yes. We file personal returns electronically with the CRA through the firm’s professional e-filing process. CRA distinguishes this from individual NETFILE. Ask us to confirm the method used for your file.</p>
         </div>
       </div>
 
@@ -448,7 +464,7 @@ include 'components/header.php';
     "name": "Do you file taxes electronically?",
     "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, we file all tax returns electronically through NETFILE, which is faster, more secure, and allows you to receive your refund quicker. Electronic filing also reduces the chance of errors."
+      "text": "Yes. We file personal returns electronically with the CRA through the firm’s professional e-filing process. CRA distinguishes this from individual NETFILE. Ask us to confirm the method used for your file."
     }
   }, {
     "@type": "Question",

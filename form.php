@@ -31,6 +31,7 @@ if ($embed) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($form['title']) ?></title>
+  <meta name="robots" content="noindex, follow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -58,6 +59,11 @@ if ($embed) {
 }
 
 $pageTitle = $form['title'];
+$seoTitle = $form['title'] . ' | Verma Accounting';
+$seoDescription = trim((string) ($form['description'] ?? '')) !== ''
+    ? (string) $form['description']
+    : 'Secure form for Verma Accounting clients. This utility page is not a public marketing landing page.';
+$seoNoindex = true; // Intake/upload utility — not an acquisition landing page
 $fieldCount = 0;
 foreach ($schema['fields'] as $f) {
     if (!in_array($f['type'], ['heading', 'paragraph'], true)) {

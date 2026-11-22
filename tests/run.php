@@ -170,8 +170,10 @@ test('published page renders complete SEO head', function () use ($service, &$pa
     same(1, substr_count($h, '<title>'), 'one title');
     same(1, substr_count($h, 'rel="canonical"'), 'one canonical');
     same(1, substr_count($h, 'name="description"'), 'one description');
-    contains($r['body'], '<main class="main-content" id="main">' . "\n  <p>Useful words");
-    same(0, substr_count($r['body'], '<h1'), 'layout should add no h1; the body supplies it');
+    contains($r['body'], '<main class="main-content" id="main">');
+    contains($r['body'], '<p>Useful words');
+    // full-width adds an H1 from the page title when the body has none
+    contains($r['body'], '<h1>Ottawa Bookkeeping</h1>');
     $types = schema_types($r);
     foreach (['WebPage', 'BreadcrumbList', 'WebSite'] as $t) {
         check(in_array($t, $types, true), 'schema ' . $t);
@@ -421,6 +423,34 @@ test('robots.txt checks', function () {
     check(CmsSeo::blockedByRobotsTxt('/private/x', "User-agent: *\nDisallow: /private/"), 'not blocked');
     check(!CmsSeo::blockedByRobotsTxt('/public', "User-agent: *\nDisallow: /private/"), 'wrongly blocked');
     check(CmsSitemap::robotsWarnings("User-agent: *\nDisallow: /") !== [], 'site-wide block not warned');
+
+    $legacyConflict = "User-agent: *\nAllow: /\nDisallow: /*.php$\nDisallow: /pay\nDisallow: /pay-wait\nDisallow: /admin/\n";
+    check(CmsSeo::blockedByRobotsTxt('/payroll', $legacyConflict), 'legacy /pay should block /payroll');
+    $fixed = CmsSiteConfig::sanitizeRobotsTxt($legacyConflict);
+    check(!str_contains($fixed, 'Disallow: /*.php$'), 'php blanket still present');
+    check(!preg_match('/^Disallow:\s*\/pay\s*$/mi', $fixed), 'bare /pay still present');
+    check(!CmsSeo::blockedByRobotsTxt('/payroll', $fixed), '/payroll blocked after sanitize');
+    check(!CmsSeo::blockedByRobotsTxt('/payroll?utm_source=test', $fixed), '/payroll?utm blocked after sanitize');
+    check(!CmsSeo::blockedByRobotsTxt('/ontario/payroll-services', $fixed), 'ontario payroll blocked');
+    check(CmsSeo::blockedByRobotsTxt('/pay', $fixed), '/pay not blocked');
+    check(CmsSeo::blockedByRobotsTxt('/pay?token=abc', $fixed), '/pay? not blocked');
+    check(CmsSeo::blockedByRobotsTxt('/pay/', $fixed), '/pay/ not blocked');
+    check(CmsSeo::blockedByRobotsTxt('/pay-wait', $fixed), '/pay-wait not blocked');
+    check(CmsSeo::blockedByRobotsTxt('/admin/', $fixed), '/admin/ not blocked');
+    check(!CmsSeo::blockedByRobotsTxt('/bookkeeping.php', $fixed), 'public .php still blocked after sanitize');
+
+    $served = CmsSitemap::robotsTxt();
+    check(!CmsSeo::blockedByRobotsTxt('/payroll', $served), 'served robots blocks /payroll');
+    check(!CmsSeo::blockedByRobotsTxt('/payroll?utm_source=test', $served), 'served robots blocks /payroll?utm');
+    check(CmsSeo::blockedByRobotsTxt('/pay', $served), 'served robots allows /pay');
+});
+
+test('sitemap excludes payment wait and protected legacy endpoints', function () {
+    $legacyPaths = array_column(CmsSitemap::entries()['legacy'] ?? [], 'path');
+    foreach (['/pay-wait', '/pay', '/pay-return', '/form', '/submit-documents', '/tax-intake'] as $blocked) {
+        check(!in_array($blocked, $legacyPaths, true), $blocked . ' listed in legacy sitemap');
+    }
+    check(in_array('/payroll', $legacyPaths, true), '/payroll missing from legacy sitemap');
 });
 
 test('sitemap section toggles and exclusions', function () {
@@ -731,9 +761,11 @@ test('city pages with only a city name show the defaults until they get their ow
     same([], $service->save($own + ['body_html' => '<p>Our own Stittsville story.</p>'], ALL_CAPS)['errors']);
     $page = get('/service-area/stittsville');
     contains(head_of($page), '<title>Stittsville Bookkeepers');
-    contains($page['body'], '<main class="main-content" id="main">' . "\n  <p>Our own Stittsville story.</p>", 'custom body should sit directly in main');
+    contains($page['body'], '<main class="main-content" id="main">');
+    contains($page['body'], '<p>Our own Stittsville story.</p>', 'custom body should sit in main');
     lacks($page['body'], 'Welcome to Stittsville');
-    lacks($page['body'], '<h1', 'layout added a heading to a custom body');
+    // full-width adds H1 from title when custom body has no H1 of its own
+    contains($page['body'], '<h1>Stittsville Bookkeepers</h1>');
     contains(head_of($page), 'content="Trusted Bookkeeping for Stittsville', 'empty meta description should still use the default');
     contains(get('/service-area/manotick')['body'], '<h2>Welcome to Manotick</h2>', 'other city lost the default');
     CmsCityDefaults::save(CmsCityDefaults::defaults());

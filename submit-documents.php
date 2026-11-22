@@ -18,6 +18,7 @@ $schema = $repo->decodeSchema($form);
 $pageTitle = 'Submit Tax Documents';
 $seoTitle = 'Submit Tax Documents | Verma Accounting';
 $seoDescription = 'Securely upload personal or business tax documents to Verma Accounting using your customer ID reference number.';
+$seoNoindex = true; // Client upload utility — not a public acquisition page
 
 include __DIR__ . '/components/header.php';
 ?>

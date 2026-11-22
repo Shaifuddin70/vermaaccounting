@@ -13,8 +13,8 @@ function seo_meta_for_path(string $path): array
 
     $pages = [
         '/' => [
-            'title' => 'Accounting & Tax Services in Ontario | Verma Accounting',
-            'description' => 'Personal and corporate tax, bookkeeping, and payroll for Ontario. Certified accountants who maximize savings and keep you CRA-compliant.',
+            'title' => 'Ottawa Accounting & Tax Services | Verma Accounting',
+            'description' => 'Personal and corporate tax, bookkeeping and payroll for Ottawa and Nepean. Call Verma Accounting at 613-318-6478 or book a free consultation.',
         ],
         '/accounting' => [
             'title' => 'Accounting Services in Ontario | Verma Accounting',
@@ -29,8 +29,8 @@ function seo_meta_for_path(string $path): array
             'description' => 'Stress-free payroll for Ontario businesses: accurate pay runs, remittances, and year-end T4s handled by experienced payroll professionals.',
         ],
         '/personal-tax' => [
-            'title' => 'Personal Tax Preparation in Ontario | Verma Accounting',
-            'description' => 'Maximize your refund with expert personal tax preparation across Ontario. Certified accountants ensure accurate, CRA-compliant filing every year.',
+            'title' => 'Personal Tax Preparation in Ottawa | Verma Accounting',
+            'description' => 'Personal tax preparation for Ottawa and Nepean residents, with remote help across Canada. Call 613-318-6478 or book a free consultation.',
         ],
         '/corporate-tax' => [
             'title' => 'Corporate Tax Filing in Ontario | Verma Accounting',
@@ -66,7 +66,7 @@ function seo_meta_for_path(string $path): array
         ],
         '/about' => [
             'title' => 'About Verma Accounting | Ontario Tax Accountants',
-            'description' => 'Learn about Verma Accounting: certified Ontario accountants with 10+ years helping individuals and businesses with tax, bookkeeping, and payroll.',
+            'description' => 'Meet Verma Accounting in Nepean/Ottawa. Bookkeeping, tax, and payroll support for individuals and businesses. Call 613-318-6478.',
         ],
         '/privacy' => [
             'title' => 'Privacy Policy | Verma Accounting',
@@ -211,9 +211,9 @@ function seo_home_faqs(): array
 function seo_home_review(): array
 {
     return [
-        'name' => 'Rishab Verma',
+        'name' => 'Rishabh Verma',
         'role' => 'tax and accounting professional at Verma Accounting with 7+ years of experience',
-        'date' => '2026-10-16',
+        'date' => '2026-11-23',
         'image' => '/images/rishab-verma-lg.jpg',
         'url' => '/about',
     ];
@@ -437,7 +437,7 @@ function seo_website_schema(): array
         '@id' => $base . '/#website',
         'url' => $base . '/',
         'name' => 'Verma Accounting & Financial Services',
-        'description' => 'Certified accountants providing personal tax, corporate tax, bookkeeping, payroll, and business registration services across Ontario, Canada.',
+        'description' => 'Personal tax, corporate tax, bookkeeping, payroll, and business registration services for Ottawa, Nepean, and clients across Canada.',
         'publisher' => ['@id' => $base . '/#business'],
         'inLanguage' => 'en-CA',
     ];
@@ -457,7 +457,7 @@ function seo_local_business_schema(): array
         'url' => $base . '/',
         'image' => $logo,
         'logo' => $logo,
-        'description' => 'Certified accountants providing personal tax, corporate tax, bookkeeping, payroll, and business registration services across Ontario, Canada.',
+        'description' => 'Personal tax, corporate tax, bookkeeping, payroll, and business registration services for Ottawa, Nepean, and clients across Canada.',
         'email' => CmsCompany::email(),
         'telephone' => CmsCompany::phoneSchema(),
         'priceRange' => '$$',

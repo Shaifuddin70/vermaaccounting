@@ -30,6 +30,9 @@ final class CmsServiceAreas
     /** @return list<array{path: string, name: string, region: string}> */
     public static function all(): array
     {
+        if (class_exists('StaticPage') && !StaticPage::cmsPublicEnabled()) {
+            return StaticPage::serviceAreas();
+        }
         // Heal legacy /locations/{city} URLs once so links match /service-area/{city}.
         if (!self::$normalized && class_exists('CmsContentService')) {
             self::$normalized = true;

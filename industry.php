@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/lib/bootstrap.php';
@@ -6,28 +7,28 @@ require_once __DIR__ . '/lib/bootstrap.php';
 $slug = strtolower(trim((string) ($_GET['slug'] ?? '')));
 $path = $slug !== '' ? IndustryCatalog::path($slug) : '';
 
-// Published CMS pages take priority over the PHP catalog (fixes 404s for CMS-only industries).
-if ($path !== '') {
-    try {
-        $cms = (new CmsContentRepository())->findByPath($path);
-        if ($cms !== null && CmsContentRepository::isLive($cms)) {
-            while (ob_get_level() > 0) {
-                ob_end_clean();
-            }
-            CmsRouter::emit(CmsRouter::resolve((string) ($_SERVER['REQUEST_URI'] ?? $path), $_GET, (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')));
-            exit;
-        }
-    } catch (Throwable $e) {
-        error_log('industry CMS resolve failed: ' . $e->getMessage());
-    }
+$page = ($slug !== '' && preg_match('/^[a-z0-9-]+$/', $slug))
+    ? StaticPage::load('industries/' . $slug)
+    : null;
+
+if ($page !== null) {
+    extract(StaticPage::applySeo($page), EXTR_OVERWRITE);
+    $siteCrumbs = [
+        ['name' => 'Home', 'path' => '/'],
+        ['name' => 'Industries', 'path' => IndustryCatalog::HUB_PATH],
+        ['name' => (string) ($page['h1'] ?? $page['title'] ?? $slug), 'path' => (string) $page['path']],
+    ];
+    include __DIR__ . '/components/header.php';
+    include __DIR__ . '/components/static-industry.php';
+    include __DIR__ . '/components/footer.php';
+    exit;
 }
 
 $industry = $slug !== '' ? IndustryCatalog::find($slug) : null;
 
 if ($industry === null) {
     http_response_code(404);
-    $response = CmsRenderer::notFound();
-    CmsRouter::emit($response);
+    require __DIR__ . '/404.php';
     exit;
 }
 
@@ -57,7 +58,7 @@ include __DIR__ . '/components/header.php';
     </div>
   </section>
 
-  <?php foreach ($industry['sections'] as $i => $section): ?>
+  <?php foreach ($industry['sections'] as $section): ?>
     <section class="common-section">
       <div class="container">
         <div class="scroll-animate">
@@ -94,15 +95,6 @@ include __DIR__ . '/components/header.php';
         </div>
       </div>
     </section>
-    <script type="application/ld+json"><?= json_encode([
-      '@context' => 'https://schema.org',
-      '@type' => 'FAQPage',
-      'mainEntity' => array_map(static fn (array $item): array => [
-          '@type' => 'Question',
-          'name' => $item['q'],
-          'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
-      ], $industry['faq']),
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
   <?php endif; ?>
 
   <section class="common-section text-center">

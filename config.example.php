@@ -91,6 +91,12 @@ return [
         ],
     ],
 
+    // Public site: when false, hard-coded /pages files are served (Admin Website UI still works).
+    'cms' => [
+        'public_enabled' => false,
+        'page_cache' => true,
+    ],
+
     // Public form anti-spam (honeypot + timing + HMAC token + IP/global rate limits)
     'form_spam' => [
         'per_ip_limit' => 5,

@@ -46,6 +46,18 @@
     toggleScrollUp();
   }
 
+  // Calendly popup when available; keep href fallback for booking links.
+  document.querySelectorAll('[data-calendly-url]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      var url = link.getAttribute('data-calendly-url') || '';
+      if (!url || typeof window.Calendly === 'undefined' || !window.Calendly.initPopupWidget) {
+        return;
+      }
+      event.preventDefault();
+      window.Calendly.initPopupWidget({ url: url });
+    });
+  });
+
   // Site inquiry form
   var form = document.getElementById('my-form');
   if (form) {
@@ -61,12 +73,38 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       showStatus('', '');
-      if (button) button.disabled = true;
+
+      if (form.getAttribute('data-require-phone-or-email') === '1') {
+        var phoneEl = form.querySelector('[name="phone"]');
+        var emailEl = form.querySelector('[name="email"]');
+        var phoneVal = phoneEl && 'value' in phoneEl ? String(phoneEl.value || '').trim() : '';
+        var emailVal = emailEl && 'value' in emailEl ? String(emailEl.value || '').trim() : '';
+        if (!phoneVal && !emailVal) {
+          showStatus('error', 'Please provide a phone number or an email address so we can reach you.');
+          if (phoneEl && typeof phoneEl.focus === 'function') phoneEl.focus();
+          return;
+        }
+      }
+
+      if (button) {
+        if (button.getAttribute('data-submitting') === '1') {
+          return;
+        }
+        button.setAttribute('data-submitting', '1');
+        button.disabled = true;
+      }
+
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timeoutId = null;
+      if (controller) {
+        timeoutId = setTimeout(function () { controller.abort(); }, 30000);
+      }
 
       fetch(form.action, {
         method: form.method || 'POST',
         body: new FormData(form),
         headers: { Accept: 'application/json' },
+        signal: controller ? controller.signal : undefined,
       })
         .then(function (response) {
           return response.json().then(function (data) {
@@ -78,6 +116,9 @@
         .then(function (result) {
           if (result.ok && result.data.ok) {
             showStatus('success', result.data.message || 'Thanks for your submission!');
+            if (window.VermaTrackLead) {
+              window.VermaTrackLead('enquiry_form');
+            }
             form.reset();
             return;
           }
@@ -92,13 +133,18 @@
               .filter(Boolean)
               .join(' ');
           }
+          // Keep typed values on error / timeout paths (do not reset).
           showStatus('error', message || fail);
         })
         .catch(function () {
           showStatus('error', fail);
         })
         .finally(function () {
-          if (button) button.disabled = false;
+          if (timeoutId) clearTimeout(timeoutId);
+          if (button) {
+            button.disabled = false;
+            button.removeAttribute('data-submitting');
+          }
         });
     });
   }

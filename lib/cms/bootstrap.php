@@ -39,6 +39,10 @@ function cms_takeover_legacy_page(): void
     if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true) || PHP_SAPI === 'cli') {
         return;
     }
+    // Public site serves hard-coded /pages files; leave Admin → Website alone.
+    if (class_exists('StaticPage') && !StaticPage::cmsPublicEnabled()) {
+        return;
+    }
     try {
         $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
         $rawPath = (string) (parse_url($uri, PHP_URL_PATH) ?: '/');

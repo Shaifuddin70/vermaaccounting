@@ -8,7 +8,7 @@ RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
 RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
 # Internal folders and files are never served
-RewriteRule ^(lib|templates|tests|docs|database|data)(/|$) - [F,L]
+RewriteRule ^(lib|templates|tests|docs|database|data|pages|scripts)(/|$) - [F,L]
 RewriteRule ^nginx\.servbay\.conf$ - [F,L]
 RewriteRule \.md$ - [F,L]
 RewriteRule ^config\.(local|example)\.php$ - [F,L]
@@ -18,6 +18,12 @@ RewriteRule ^home/?$ / [R=301,L]
 RewriteRule ^contact-us/?$ /contact [R=301,L]
 RewriteRule ^our-services/?$ /services [R=301,L]
 RewriteRule ^about-us/?$ /about [R=301,L]
+# Legacy service-area / blog entry URLs (keep indexed links working)
+RewriteRule ^service-areas/?$ /service-area [R=301,L]
+RewriteRule ^locations/([a-z0-9-]+)/?$ /service-area/$1 [R=301,L]
+RewriteRule ^locations/?$ /service-area [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)slug=([a-z0-9-]+)(&|$)
+RewriteRule ^blog-post/?$ /blog/%2? [R=301,L]
 
 # Redirect index.php to root first (single redirect)
 RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
@@ -44,9 +50,16 @@ RewriteRule ^(.*)$ / [R=301,L]
 # Custom forms: /form/client-intake -> form.php?slug=client-intake
 RewriteRule ^form/([a-zA-Z0-9_-]+)/?$ form.php?slug=$1 [L,QSA]
 
+# Blog articles (hard-coded pages/blog/{slug}.php via blog-post.php)
+RewriteRule ^blog/([a-z0-9-]+)/?$ blog-post.php?slug=$1 [L,QSA]
+
 # Industry SEO: /industries/{slug} and location landings /ottawa|ontario/{slug}
 RewriteRule ^industries/([a-z0-9-]+)/?$ industry.php?slug=$1 [L,QSA]
 RewriteRule ^(ottawa|ontario)/([a-z0-9-]+)/?$ location-seo.php?city=$1&slug=$2 [L,QSA]
+
+# Service areas hub + city landings (hard-coded pages/service-area/)
+RewriteRule ^service-area/?$ service-areas.php [L,QSA]
+RewriteRule ^service-area/([a-z0-9-]+)/?$ service-area.php?slug=$1 [L,QSA]
 
 # Dynamic sitemap index and parts, and robots.txt
 RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
@@ -73,15 +86,15 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.php -f
 RewriteRule ^([^\.]+)$ $1.php [L]
 
-# Everything else (CMS pages, articles, city pages, redirects, 404s) goes to the CMS
+# Unknown public paths → hard-coded 404 (CMS admin UI remains; public CMS is off)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ cms.php [L,QSA]
+RewriteRule ^ 404.php [L,QSA]
 </IfModule>
 
-# Custom Error Pages (the CMS returns a real 404 status with the site design)
-ErrorDocument 404 /cms.php
-ErrorDocument 403 /cms.php
+# Custom Error Pages
+ErrorDocument 404 /404.php
+ErrorDocument 403 /404.php
 
 # Set default charset
 AddDefaultCharset UTF-8

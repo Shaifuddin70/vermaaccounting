@@ -10,6 +10,9 @@ if ($siteCta['nav_label'] !== '') {
 
 $sitePhoneHref = $siteMenu['phone_href'];
 $sitePhoneLabel = $siteMenu['phone_label'];
+$siteBookLabel = $siteMenu['button_label'] !== '' ? $siteMenu['button_label'] : 'Book consultation';
+$siteBookUrl = 'https://calendly.com/vermaaccounting-info/30min';
+$siteBookPopup = $siteBookUrl . '?hide_gdpr_banner=1';
 $siteLinkAttrs = static fn (array $item): string => !empty($item['external']) ? ' target="_blank" rel="noopener"' : '';
 $siteCrumbs = $siteCrumbs ?? CmsNavigation::breadcrumbs($canonicalPath);
 ?>
@@ -58,12 +61,17 @@ $siteCrumbs = $siteCrumbs ?? CmsNavigation::breadcrumbs($canonicalPath);
             <span class="sh-phone-text"><small>Call us</small><?= e($sitePhoneLabel) ?></span>
           </a>
         <?php endif; ?>
-        <?php if ($siteMenu['button_label'] !== ''): ?>
-          <a href="<?= e($siteMenu['button_url']) ?>" class="sh-btn sh-btn-primary sh-book" aria-label="<?= e($siteMenu['button_label']) ?>">
-            <i class="fas fa-calendar-check" aria-hidden="true"></i>
-            <span class="sh-book-text"><?= e($siteMenu['button_label']) ?></span>
-          </a>
-        <?php endif; ?>
+        <a
+          href="<?= e($siteBookUrl) ?>"
+          class="sh-btn sh-btn-primary sh-book"
+          target="_blank"
+          rel="noopener"
+          aria-label="<?= e($siteBookLabel) ?>"
+          data-calendly-url="<?= e($siteBookPopup) ?>"
+          data-track-placement="header">
+          <i class="fas fa-calendar-check" aria-hidden="true"></i>
+          <span class="sh-book-text"><?= e($siteBookLabel) ?></span>
+        </a>
         <button type="button" class="sh-burger" aria-controls="shDrawer" aria-expanded="false" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -122,9 +130,15 @@ $siteCrumbs = $siteCrumbs ?? CmsNavigation::breadcrumbs($canonicalPath);
       <?php endforeach; ?>
     </nav>
     <div class="sh-drawer-foot">
-      <?php if ($siteMenu['button_label'] !== ''): ?>
-        <a href="<?= e($siteMenu['button_url']) ?>" class="sh-btn sh-btn-primary sh-btn-block"><i class="fas fa-calendar-check" aria-hidden="true"></i> <?= e($siteMenu['button_label']) ?></a>
-      <?php endif; ?>
+      <a
+        href="<?= e($siteBookUrl) ?>"
+        class="sh-btn sh-btn-primary sh-btn-block"
+        target="_blank"
+        rel="noopener"
+        data-calendly-url="<?= e($siteBookPopup) ?>"
+        data-track-placement="header_drawer">
+        <i class="fas fa-calendar-check" aria-hidden="true"></i> <?= e($siteBookLabel) ?>
+      </a>
       <div class="sh-drawer-contact">
         <?php if ($sitePhoneHref !== ''): ?>
           <a href="<?= e($sitePhoneHref) ?>"><i class="fas fa-phone" aria-hidden="true"></i> <?= e($sitePhoneLabel) ?></a>

@@ -17,7 +17,7 @@
     </div>
     <h2 id="verma-engagement-title" class="verma-engagement-modal__title">Need help with taxes or accounting?</h2>
     <p class="verma-engagement-modal__text">
-      Speak with Verma Accounting today. Call us, book an appointment, or send a message — we’re here to help across Ontario and Canada.
+      Call us, book a free 30-minute consultation, or send a message. Discuss bookkeeping, tax, payroll, or switching accountants — Mon–Sun 9:00 AM–6:00 PM.
     </p>
     <div class="verma-engagement-modal__actions">
       <a href="<?= e(company_phone_href()) ?>" class="cta-button primary verma-engagement-modal__btn">

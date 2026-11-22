@@ -18,9 +18,14 @@
           <span id="typing-text">Payroll?</span>
         </div>
         <div class="cta-action">
-          <a href="/contact" class="appointment-button">
-            <i class="fas fa-calendar-alt"></i>
-            Book Appointment
+          <a
+            class="appointment-button"
+            href="https://calendly.com/vermaaccounting-info/30min"
+            target="_blank"
+            rel="noopener"
+            data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">
+            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+            Book free 30-min consultation
           </a>
         </div>
       </div>
@@ -41,25 +46,28 @@
           <div class="col-lg-8">
             <h2>Who We Are</h2>
             <p>
-              At Verma Accounting, expertise, integrity, and precision define all our work.
-              We provide clear guidance and practical solutions that help individuals and
-              businesses across Canada make informed financial decisions at every step.
+              Verma Accounting &amp; Financial Services helps individuals and businesses with
+              bookkeeping, payroll, personal and corporate tax, GST/HST, and business registration support.
+            </p>
+            <h3>Rishabh Verma</h3>
+            <p>
+              Rishabh Verma leads client work at Verma Accounting. Public site copy previously mixed
+              “Rishab” and “Rishabh”; we use <strong>Rishabh Verma</strong> as the stable public name pending any legal-name update from the owner.
+              He brings 7+ years of experience with Canadian bookkeeping, payroll, and tax-related work for Ottawa-area clients and remote clients across Canada.
             </p>
             <p>
-              One Goal: Perfect Numbers, Every Time. Verma Accounting delivers accurate
-              bookkeeping, payroll, tax, and business registration services for individuals
-              and businesses across Canada. Our team of certified professionals is committed
-              to helping you navigate the complex world of accounting and taxes, ensuring
-              compliance with all regulations while maximizing your financial benefits.
+              Services include monthly and catch-up bookkeeping, payroll support, GST/HST filing support,
+              personal tax preparation, corporate T2 support, and CRA registration guidance. Software commonly used with clients includes QuickBooks, Xero, and FreshBooks.
             </p>
             <p>
-              By staying current with regulations and leveraging modern accounting technology,
-              we provide reliable, timely information that supports growth. We understand that
-              every client has unique needs, and we tailor our services accordingly.
+              Specific professional designations (for example CPA) are listed only when the owner confirms them for publication.
+              Reviewer identity for blog and service content is Rishabh Verma unless a page names another reviewer.
             </p>
             <p>
-              Our team is based in the Ottawa area and works with clients across
+              The team is based in the Ottawa area (public address on this site: Les Emmerson Drive, Nepean, ON K2J 7L6)
+              and works with clients across
               <a href="/service-area">Ottawa and nearby service areas</a>, as well as elsewhere in Canada online.
+              A third-party directory lists a different Ottawa street address; the authoritative public address for the website remains owner-confirmed before any schema change.
             </p>
           </div>
 
@@ -67,19 +75,19 @@
         <div class="about-stats">
           <div class="stat-item">
             <h4>7+</h4>
-            <p>Years Experience</p>
+            <p>Years experience</p>
           </div>
           <div class="stat-item">
-            <h4>100+</h4>
-            <p>Audits Cleared</p>
+            <h4>Ottawa</h4>
+            <p>Local focus + remote Canada</p>
           </div>
           <div class="stat-item">
-            <h4>$1M+</h4>
-            <p>In Tax Savings</p>
+            <h4>30 min</h4>
+            <p>Free consultation</p>
           </div>
           <div class="stat-item">
-            <h4>43%</h4>
-            <p>Growth in Revenue</p>
+            <h4>1 day</h4>
+            <p>Typical enquiry response target</p>
           </div>
         </div>
       </div>

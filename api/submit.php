@@ -182,6 +182,14 @@ if ($slug === document_submission_form_slug()) {
     }
 }
 
+if ($slug === contact_form_slug()) {
+    contact_form_validate_lead($data, $errors);
+    if ($errors) {
+        upload_journal_rollback();
+        json_response(['error' => implode(' ', $errors), 'errors' => $errors], 422);
+    }
+}
+
 try {
     $submissionId = $repo->saveSubmission((int) $form['id'], $data, $filesMeta, $taxYear > 0 ? $taxYear : null);
 } catch (Throwable $e) {

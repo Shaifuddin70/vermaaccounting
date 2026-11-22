@@ -81,7 +81,38 @@ final class CmsSiteConfig
         if (is_file($file)) {
             return (string) preg_replace('#^(\s*Sitemap:\s*)https?://[^/\s]+#mi', '$1{{base_url}}', (string) file_get_contents($file));
         }
-        return "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /data/\nDisallow: /pay\nDisallow: /pay-wait\nDisallow: /pay-return\n\nSitemap: {{base_url}}/sitemap.xml\n";
+        return "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /data/\nDisallow: /pay$\nDisallow: /pay?\nDisallow: /pay/\nDisallow: /pay-wait\nDisallow: /pay-return\n\nSitemap: {{base_url}}/sitemap.xml\n";
+    }
+
+    /**
+     * Rewrite known crawl-conflict rules without broadly unblocking private areas.
+     * Bare "Disallow: /pay" prefix-matches /payroll; "Disallow: /*.php$" hides .php→clean redirects.
+     */
+    public static function sanitizeRobotsTxt(string $txt): string
+    {
+        $out = [];
+        $paymentScoped = false;
+        foreach (preg_split('/\R/', $txt) ?: [] as $line) {
+            $trimmed = trim($line);
+            $bare = trim(preg_replace('/#.*/', '', $trimmed) ?? '');
+            if (preg_match('/^disallow:\s*\/\*\.php\$\s*$/i', $bare)) {
+                continue;
+            }
+            if (preg_match('/^disallow:\s*\/pay\s*$/i', $bare)) {
+                if (!$paymentScoped) {
+                    $out[] = 'Disallow: /pay$';
+                    $out[] = 'Disallow: /pay?';
+                    $out[] = 'Disallow: /pay/';
+                    $paymentScoped = true;
+                }
+                continue;
+            }
+            if (preg_match('/^disallow:\s*\/pay(\$|\?|\/)\s*$/i', $bare)) {
+                $paymentScoped = true;
+            }
+            $out[] = $line;
+        }
+        return implode("\n", $out);
     }
 
     public static function get(): array

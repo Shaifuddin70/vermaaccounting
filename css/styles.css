@@ -37,6 +37,39 @@
   z-index: 1001;
 }
 
+@media (max-width: 767.98px) {
+  .social-fab {
+    right: 12px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .social-fab-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+.hero-cta-note {
+  margin: 0.85rem auto 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  max-width: 36rem;
+  text-align: center;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .social-fab-toggle {
   width: 50px;
   height: 50px;
@@ -4971,6 +5004,13 @@ a .services-title:hover {
   font-weight: 600;
   font-size: 0.95rem;
   margin: 0;
+}
+
+#my-form .inquiry-consult-note {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #4a5568;
 }
 
 #my-form .inquiry-optional {

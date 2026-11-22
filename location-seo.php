@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 require_once __DIR__ . '/lib/bootstrap.php';
@@ -7,26 +8,34 @@ $city = strtolower(trim((string) ($_GET['city'] ?? '')));
 $slug = strtolower(trim((string) ($_GET['slug'] ?? '')));
 $path = ($city !== '' && $slug !== '') ? ('/' . $city . '/' . $slug) : '';
 
-if ($path !== '') {
-    try {
-        $cms = (new CmsContentRepository())->findByPath($path);
-        if ($cms !== null && CmsContentRepository::isLive($cms)) {
-            while (ob_get_level() > 0) {
-                ob_end_clean();
-            }
-            CmsRouter::emit(CmsRouter::resolve((string) ($_SERVER['REQUEST_URI'] ?? $path), $_GET, (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')));
-            exit;
-        }
-    } catch (Throwable $e) {
-        error_log('location-seo CMS resolve failed: ' . $e->getMessage());
+$page = null;
+if (in_array($city, ['ottawa', 'ontario'], true) && $slug !== '' && preg_match('/^[a-z0-9-]+$/', $slug)) {
+    $page = StaticPage::load($city . '/' . $slug);
+}
+
+if ($page !== null) {
+    extract(StaticPage::applySeo($page), EXTR_OVERWRITE);
+    $template = (string) ($page['template'] ?? 'industry');
+    $siteCrumbs = [
+        ['name' => 'Home', 'path' => '/'],
+        ['name' => 'Industries', 'path' => IndustryCatalog::HUB_PATH],
+        ['name' => (string) ($page['h1'] ?? $page['title'] ?? $slug), 'path' => (string) $page['path']],
+    ];
+    include __DIR__ . '/components/header.php';
+    if ($template === 'industry') {
+        include __DIR__ . '/components/static-industry.php';
+    } else {
+        include __DIR__ . '/components/static-full-width.php';
     }
+    include __DIR__ . '/components/footer.php';
+    exit;
 }
 
 $loc = ($city !== '' && $slug !== '') ? IndustryCatalog::findLocation($city, $slug) : null;
 
 if ($loc === null) {
     http_response_code(404);
-    CmsRouter::emit(CmsRenderer::notFound());
+    require __DIR__ . '/404.php';
     exit;
 }
 
@@ -35,7 +44,6 @@ $seoTitle = (string) $loc['title'];
 $seoDescription = (string) $loc['description'];
 $seoCanonicalPath = $path;
 $breadcrumbTitle = (string) $loc['h1'];
-$cityLabel = $city === 'ontario' ? 'Ontario' : ucfirst($city);
 $siteCrumbs = [
     ['name' => 'Home', 'path' => '/'],
     ['name' => 'Industries', 'path' => IndustryCatalog::HUB_PATH],
@@ -76,14 +84,6 @@ include __DIR__ . '/components/header.php';
           <li><a href="<?= e($link['url']) ?>"><?= e($link['label']) ?></a></li>
         <?php endforeach; ?>
       </ul>
-    </div>
-  </section>
-
-  <section class="common-section text-center">
-    <div class="container">
-      <h2 class="section-title">Talk with Verma Accounting</h2>
-      <p class="industries-intro mx-auto">We help <?= e($cityLabel) ?> businesses with accounting, bookkeeping, payroll, and tax.</p>
-      <a href="/contact" class="cta-button primary">Get in touch</a>
     </div>
   </section>
 </main>

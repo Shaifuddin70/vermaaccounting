@@ -38,17 +38,17 @@ $homeIndustryImageAttrs = [
         <div class="hero-text scroll-animate">
           <div class="hero-badge">
             <i class="fas fa-award" aria-hidden="true"></i>
-            <span>Trusted by 10,000+ Clients</span>
+            <span>Ottawa &amp; Nepean accounting team</span>
           </div>
 
           <h1 class="hero-title">
-            <span class="title-highlight">Accounting Done Right,</span>
-            <br>Every Time
+            <span class="title-highlight">Accounting &amp; Tax Services</span>
+            <br>in Ottawa
           </h1>
 
           <p class="hero-description">
-            One Goal: Perfect Numbers, Every Time. We deliver accurate bookkeeping, payroll, tax, and business
-            registration help for people and companies across Canada.
+            Bookkeeping, personal and corporate tax, GST/HST, and payroll for Ottawa and Nepean businesses and individuals.
+            Remote support is also available across Canada when you need help outside the National Capital Region.
           </p>
 
           <!-- Trust Indicators -->
@@ -65,17 +65,23 @@ $homeIndustryImageAttrs = [
           </div>
 
 
-          <!-- CTA Buttons -->
+          <!-- CTA Buttons: phone primary, booking secondary -->
           <div class="hero-cta">
-            <a href="<?= e(site_cta_url()) ?>" class="cta-button primary">
-              <span><?= e(site_cta_hero_label()) ?></span>
-              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            <a href="<?= e(company_phone_href()) ?>" class="cta-button primary hero-cta-phone">
+              <i class="fas fa-phone" aria-hidden="true"></i>
+              <span>Call <?= e(company_phone()) ?></span>
             </a>
-            <a href="/services" class="cta-button secondary">
-              <i class="fas fa-calculator" aria-hidden="true"></i>
-              <span>Explore Our Services</span>
+            <a
+              class="cta-button secondary hero-cta-book"
+              href="https://calendly.com/vermaaccounting-info/30min"
+              target="_blank"
+              rel="noopener"
+              onclick="Calendly.initPopupWidget({url: 'https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1'});return false;">
+              <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+              <span>Book free 30-min consultation</span>
             </a>
           </div>
+          <p class="hero-cta-note">Speak with our team about bookkeeping, tax, payroll, or switching accountants. Hours: Mon–Sun 9:00 AM–6:00 PM.</p>
         </div>
       </div>
     </div>
@@ -91,7 +97,7 @@ $homeIndustryImageAttrs = [
         </div>
 
         <div class="cta-action">
-          <a class="appointment-button" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1'});return false;"> <i class="fas fa-calendar-alt" aria-hidden="true"></i>Book an Appointment</a>
+          <a class="appointment-button" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1'});return false;"> <i class="fas fa-calendar-alt" aria-hidden="true"></i>Book free 30-min consultation</a>
         </div>
       </div>
     </div>
@@ -100,7 +106,7 @@ $homeIndustryImageAttrs = [
   <section class="partner-section">
     <div class="container">
       <div class="section-header scroll-animate animate-in">
-        <h2>Our Partners</h2>
+        <h2>Software we work with</h2>
       </div>
       <div class="partner-grid">
         <?php
@@ -213,40 +219,42 @@ $homeIndustryImageAttrs = [
       <div class="row mt-4">
         <div class="col-lg-4 col-md-6 mb-5">
           <div class="services scroll-animate-scale">
-            <a class="services-thumbnail" href="/bookkeeping">
+            <a class="services-thumbnail" href="/ottawa/bookkeeping-services">
               <?= site_image('/images/book-keeping.jpg', 'Bookkeeper reconciling a ledger', ['class' => 'thumb', 'sizes' => '(min-width: 992px) 350px, (min-width: 768px) 50vw, 100vw']) ?>
               <strong class="services-title">Bookkeeping</strong>
             </a>
             <p class="services-description">
-              Organized ledgers and monthly reconciliations. We track and sort
-              every transaction, so your reports are clear and ready for audits,
-              filing season, and smart decisions.
+              Organized ledgers and monthly reconciliations for Ottawa businesses.
+              See our <a href="/ottawa/bookkeeping-services">monthly bookkeeping in Ottawa</a>
+              or the broader <a href="/bookkeeping">bookkeeping overview</a>.
             </p>
           </div>
         </div>
 
         <div class="col-lg-4 col-md-6 mb-5">
           <div class="services scroll-animate-scale">
-            <a class="services-thumbnail" href="/accounting">
+            <a class="services-thumbnail" href="/ottawa/small-business-accountant">
               <?= site_image('/images/financial-accounting.jpg', 'Financial statements on a desk', ['class' => 'thumb', 'sizes' => '(min-width: 992px) 350px, (min-width: 768px) 50vw, 100vw']) ?>
               <strong class="services-title">Financial Accounting</strong>
             </a>
             <p class="services-description">
-              Clear financial statements, including balance sheets and income
-              statements. See how your business is doing and where it can grow.
+              Clear financial statements for growing Ottawa companies.
+              Start with our <a href="/ottawa/small-business-accountant">small business accountant in Ottawa</a>
+              or <a href="/accounting">accounting services</a>.
             </p>
           </div>
         </div>
 
         <div class="col-lg-4 col-md-6 mb-5">
           <div class="services scroll-animate-scale">
-            <a class="services-thumbnail" href="/payroll">
+            <a class="services-thumbnail" href="/ontario/payroll-services">
               <?= site_image('/images/payroll.jpg', 'Payroll calculations and pay stubs', ['class' => 'thumb', 'sizes' => '(min-width: 992px) 350px, (min-width: 768px) 50vw, 100vw']) ?>
               <strong class="services-title">Payroll</strong>
             </a>
             <p class="services-description">
-              Accurate pay runs, deductions, and T4 slips that follow Canadian
-              rules. Your team gets paid on time and your records stay precise.
+              Accurate pay runs, remittances, and T4s.
+              Explore <a href="/ontario/payroll-services">outsourced payroll for Ontario</a>
+              or our <a href="/payroll">payroll overview</a>.
             </p>
           </div>
         </div>
@@ -258,21 +266,22 @@ $homeIndustryImageAttrs = [
               <strong class="services-title">Personal Tax</strong>
             </a>
             <p class="services-description">
-              Personal returns filed in line with CRA rules. We claim every
-              deduction and credit you qualify for to get you the best refund.
+              Personal returns for Ottawa residents and remote clients across Canada,
+              prepared in line with CRA rules.
             </p>
           </div>
         </div>
 
         <div class="col-lg-4 col-md-6 mb-5 mb-md-0">
           <div class="services scroll-animate-scale">
-            <a class="services-thumbnail" href="/corporate-tax">
+            <a class="services-thumbnail" href="/ottawa/corporate-tax-accountant">
               <?= site_image('/images/corporate-tax.jpg', 'Reviewing a corporate T2 return', ['class' => 'thumb', 'sizes' => '(min-width: 992px) 350px, (min-width: 768px) 50vw, 100vw']) ?>
               <strong class="services-title">Corporate Tax</strong>
             </a>
             <p class="services-description">
-              Corporate planning and filing that follows the rules, protects
-              your profits, and finds credits and savings.
+              T2 planning and filing for Ottawa corporations.
+              See our <a href="/ottawa/corporate-tax-accountant">corporate tax accountant in Ottawa</a>
+              or the <a href="/corporate-tax">corporate tax hub</a>.
             </p>
           </div>
         </div>
@@ -281,13 +290,14 @@ $homeIndustryImageAttrs = [
           <div class="services scroll-animate-scale">
             <a
               class="services-thumbnail"
-              href="/business-registration">
+              href="/ottawa/gst-hst-filing">
               <?= site_image('/images/business-registration.jpg', 'Registering a new Canadian business', ['class' => 'thumb', 'sizes' => '(min-width: 992px) 350px, (min-width: 768px) 50vw, 100vw']) ?>
-              <strong class="services-title">Business Registration</strong>
+              <strong class="services-title">GST/HST &amp; Registration</strong>
             </a>
             <p class="services-description">
-              Help with your CRA business number, GST/HST account, and the
-              other setup steps, so your business is ready to operate.
+              GST/HST filing support and CRA setup help.
+              Review <a href="/ottawa/gst-hst-filing">GST/HST filing in Ottawa</a>
+              or <a href="/business-registration">business registration</a>.
             </p>
           </div>
         </div>

@@ -21,8 +21,9 @@ final class CmsPath
     /** Root PHP files that are application endpoints, not replaceable website pages. */
     public const PROTECTED_LEGACY = [
         'form', 'submit-documents', 'tax-intake', 'sitemap', 'robots', 'cms', 'blog-post',
-        'email-asset', 'email-open', 'email-unsubscribe', 'pay', 'pay-return', 'index',
-        'industry', 'location-seo',
+        'email-asset', 'email-open', 'email-unsubscribe', 'pay', 'pay-return', 'pay-wait',
+        'index', 'industry', 'location-seo', 'service-area', 'service-areas', '404',
+        'config.example', 'config.local',
     ];
 
     /**

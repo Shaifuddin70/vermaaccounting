@@ -3,15 +3,28 @@
 declare(strict_types=1);
 
 /**
- * Front controller for every public URL that is not a real file or hand-written page:
- * CMS pages, articles, city pages, redirects, previews and the 404 page.
+ * CMS front controller — admin preview when public CMS is off.
+ * Also falls back to hard-coded /pages when rewrite rules miss a nested URL.
  */
 
 require_once __DIR__ . '/lib/bootstrap.php';
 
+$uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+$path = (string) (parse_url($uri, PHP_URL_PATH) ?: '/');
+$isPreview = str_starts_with($path, '/cms/preview');
+
+if (!$isPreview && class_exists('StaticPage') && !StaticPage::cmsPublicEnabled()) {
+    if (static_dispatch_request($uri)) {
+        exit;
+    }
+    http_response_code(404);
+    require __DIR__ . '/404.php';
+    exit;
+}
+
 try {
     $response = CmsRouter::resolve(
-        (string) ($_SERVER['REQUEST_URI'] ?? '/'),
+        $uri,
         $_GET,
         (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')
     );

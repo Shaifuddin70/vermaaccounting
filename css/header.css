@@ -560,8 +560,7 @@ body.sh-menu-open {
     height: 38px;
   }
 
-  .sh-nav,
-  .sh-book {
+  .sh-nav {
     display: none;
   }
 
@@ -571,6 +570,25 @@ body.sh-menu-open {
 
   .sh-phone-text {
     display: none;
+  }
+
+  .sh-book {
+    display: inline-flex;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    padding: 0;
+    border-radius: 50%;
+    box-shadow: 0 6px 14px -8px rgba(234, 88, 12, 0.7);
+  }
+
+  .sh-book-text {
+    display: none;
+  }
+
+  .sh-book i {
+    margin: 0;
+    font-size: 0.9rem;
   }
 
   .sh-crumbs .sh-bar {

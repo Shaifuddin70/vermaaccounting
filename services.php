@@ -97,7 +97,8 @@
           </div>
         </div>
         <div class="text-center mt-4">
-          <a href="/bookkeeping" class="cta-button primary">Learn More About Bookkeeping</a>
+          <a href="/ottawa/bookkeeping-services" class="cta-button primary">Ottawa bookkeeping services</a>
+          <a href="/bookkeeping" class="cta-button secondary">Bookkeeping overview</a>
         </div>
       </div>
 

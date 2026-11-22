@@ -16,9 +16,10 @@ include 'components/header.php';
           <h1 class="section-title">Professional Bookkeeping Services in Canada | Expert Bookkeepers</h1>
           <p>Organized records. Clear insights. Smart growth. We keep your books accurate, up-to-date, and audit-ready so you always know where your finances stand. Serving businesses across Ontario, Toronto, Vancouver, Montreal, and all of Canada with comprehensive bookkeeping services.</p>
           <div class="cta-buttons left">
-            <a href="/contact" class="cta-button primary">Get Free Consultation</a>
-            <a href="<?= e(company_phone_href()) ?>" class="cta-button orange"><i class="fas fa-phone"></i> <?= e(company_phone()) ?></a>
+            <a href="<?= e(company_phone_href()) ?>" class="cta-button primary"><i class="fas fa-phone" aria-hidden="true"></i> Call <?= e(company_phone()) ?></a>
+            <a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1'});return false;"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Book free 30-min consultation</a>
           </div>
+          <p class="mt-3 mb-0">Looking for Ottawa-specific monthly bookkeeping scope and handoff details? See <a href="/ottawa/bookkeeping-services">monthly bookkeeping services in Ottawa</a>.</p>
         </div>
       </div>
     </div>
@@ -32,7 +33,7 @@ include 'components/header.php';
           <span id="typing-text">Bookkeeping?</span>
         </div>
         <div class="cta-action">
-          <a class="appointment-button" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1'});return false;"><i class="fas fa-calendar-alt"></i> Book an Appointment</a>
+          <a class="appointment-button" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1'});return false;"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Book free 30-min consultation</a>
         </div>
       </div>
     </div>

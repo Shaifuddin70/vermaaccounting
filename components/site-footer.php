@@ -128,4 +128,5 @@ $footerAddress = CmsCompany::addressLine();
 
  <?php include __DIR__ . '/engagement-modal.php'; ?>
 
+ <script src="<?= e(asset_versioned('components/js/conversion-events.js')) ?>"></script>
  <script src="<?= e(asset_versioned('components/js/site-footer.js')) ?>"></script>
