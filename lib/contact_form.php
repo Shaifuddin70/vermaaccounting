@@ -80,6 +80,7 @@ function contact_form_default_schema(): array
         'settings' => [
             'successMessage' => 'Thanks — we received your message. We typically reply within one business day. For faster help, call +1 (613) 318-6478 or book a free 30-minute consultation.',
             'requirePhoneOrEmail' => true,
+            'turnstile' => true,
         ],
     ];
 }

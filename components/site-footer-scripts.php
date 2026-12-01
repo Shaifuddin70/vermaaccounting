@@ -10,4 +10,3 @@
  <!-- JavaScript -->
  <script src="<?= e(asset_versioned('components/js/site-header.js')) ?>"></script>
  <script src="<?= e(asset_versioned('components/js/engagement-modal.js')) ?>"></script>
- <script src="https://elfsightcdn.com/platform.js" async></script>

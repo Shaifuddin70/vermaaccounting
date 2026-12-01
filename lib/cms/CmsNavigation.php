@@ -54,7 +54,14 @@ final class CmsNavigation
                         $link('Blog', '/blog'),
                     ],
                 ],
-                ['key' => 'about', 'label' => 'About Us', 'url' => '/about', 'visible' => true, 'new_tab' => false, 'source' => '', 'all_label' => '', 'children' => []],
+                [
+                    'key' => 'about', 'label' => 'About Us', 'url' => '/about', 'visible' => true, 'new_tab' => false,
+                    'source' => '', 'all_label' => 'About Verma Accounting',
+                    'children' => [
+                        $link('About Us', '/about'),
+                        $link('Reviews', '/reviews'),
+                    ],
+                ],
             ],
             'show_phone' => true,
             'button_label' => 'Book Appointment',
@@ -75,8 +82,54 @@ final class CmsNavigation
                 $stored['show_phone'] = trim((string) $stored['phone']) !== '';
             }
             self::$cache = is_array($stored) && isset($stored['items']) ? array_merge(self::defaults(), $stored) : self::defaults();
+            self::ensureReviewsUnderAbout(self::$cache);
         }
         return self::$cache;
+    }
+
+    /**
+     * Make sure customized menus also expose Reviews under About Us.
+     *
+     * @param array<string, mixed> $config
+     */
+    private static function ensureReviewsUnderAbout(array &$config): void
+    {
+        if (!isset($config['items']) || !is_array($config['items'])) {
+            return;
+        }
+        $changed = false;
+        foreach ($config['items'] as &$item) {
+            if (!is_array($item) || ($item['key'] ?? '') !== 'about') {
+                continue;
+            }
+            $children = is_array($item['children'] ?? null) ? $item['children'] : [];
+            foreach ($children as $child) {
+                if (is_array($child) && self::pathOf((string) ($child['url'] ?? '')) === '/reviews') {
+                    return;
+                }
+            }
+            if ($children === []) {
+                $children = [
+                    ['label' => 'About Us', 'url' => '/about', 'visible' => true, 'new_tab' => false],
+                ];
+                if (trim((string) ($item['all_label'] ?? '')) === '') {
+                    $item['all_label'] = 'About Verma Accounting';
+                }
+            }
+            $children[] = ['label' => 'Reviews', 'url' => '/reviews', 'visible' => true, 'new_tab' => false];
+            $item['children'] = $children;
+            $changed = true;
+            break;
+        }
+        unset($item);
+        if (!$changed || !self::isCustomised()) {
+            return;
+        }
+        try {
+            (new SettingsRepository())->set(self::SETTING_KEY, $config);
+        } catch (Throwable) {
+            // Non-fatal: defaults/render still include Reviews for this request.
+        }
     }
 
     public static function isCustomised(): bool

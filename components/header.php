@@ -57,11 +57,13 @@ if (isset($seoCanonicalPath) && is_string($seoCanonicalPath) && $seoCanonicalPat
   <?php if (!empty($preloadImage) && is_array($preloadImage)): ?>
   <link rel="preload" as="image" href="<?= e($preloadImage['href']) ?>"<?php if (!empty($preloadImage['srcset'])): ?> imagesrcset="<?= e($preloadImage['srcset']) ?>" imagesizes="<?= e($preloadImage['sizes'] ?? '100vw') ?>"<?php endif; ?> fetchpriority="high" />
   <?php endif; ?>
-  <!-- Favicon (square PNG/ICO — Google requires 1:1, prefers ≥48px) -->
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="192x192" href="<?= asset('images/verma-accounting-favicon-192.png') ?>" />
-  <link rel="icon" type="image/png" sizes="48x48" href="<?= asset('images/verma-accounting-favicon-48.png') ?>" />
+  <!-- Favicon: lead with ≥48px PNG (Google Search guideline). Do not noindex these files. -->
+  <link rel="icon" href="/images/verma-accounting-favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="icon" href="/images/verma-accounting-favicon-96.png" type="image/png" sizes="96x96" />
+  <link rel="icon" href="/images/verma-accounting-favicon-192.png" type="image/png" sizes="192x192" />
+  <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="<?= asset('images/apple-touch-icon.png') ?>" />
+  <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Additional SEO Meta Tags -->
   <meta name="geo.region" content="CA-ON" />

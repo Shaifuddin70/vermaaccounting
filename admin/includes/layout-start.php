@@ -109,7 +109,7 @@ if (function_exists('app_begin_output_filter')) {
         <?php endforeach; ?>
       <?php endif; ?>
 
-      <?php if (Auth::can('forms.view') || Auth::can('files.view')): ?>
+      <?php if (Auth::can('forms.view') || Auth::can('files.view') || Auth::can('reviews.manage')): ?>
         <span class="admin-nav-section">Content</span>
         <?php if (Auth::can('forms.view')): ?>
         <a href="/admin/forms" class="admin-nav-item <?= $activeNav === 'forms' ? 'active' : '' ?>">
@@ -121,6 +121,12 @@ if (function_exists('app_begin_output_filter')) {
         <a href="/admin/files" class="admin-nav-item <?= $activeNav === 'files' ? 'active' : '' ?>">
           <span class="admin-nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></span>
           <span class="admin-nav-label">Files</span>
+        </a>
+        <?php endif; ?>
+        <?php if (Auth::can('reviews.manage')): ?>
+        <a href="/admin/reviews" class="admin-nav-item <?= $activeNav === 'reviews' ? 'active' : '' ?>">
+          <span class="admin-nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+          <span class="admin-nav-label">Reviews</span>
         </a>
         <?php endif; ?>
       <?php endif; ?>

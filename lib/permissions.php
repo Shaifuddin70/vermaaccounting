@@ -139,6 +139,11 @@ function permission_catalog(): array
             'description' => 'Upload, download zip, and delete files',
             'group' => 'Content',
         ],
+        'reviews.manage' => [
+            'label' => 'Manage reviews',
+            'description' => 'Add, edit, publish, and delete homepage reviews',
+            'group' => 'Content',
+        ],
 
         'cms.view' => [
             'label' => 'View website content',

@@ -172,13 +172,7 @@ $homeIndustryImageAttrs = [
       </div>
     </div>
   </section>
-  <div class="py-5">
-    <div class="container scroll-animate-left">
-      <div class="widget-container ">
-        <div class="elfsight-app-a9eff633-ffca-4ea6-bbac-14d16ba7f88f"></div>
-      </div>
-    </div>
-  </div>
+  <?php require __DIR__ . '/components/home-reviews.php'; ?>
   <section class="common-section">
     <div class="container">
       <div class="row align-items-center">
@@ -306,42 +300,44 @@ $homeIndustryImageAttrs = [
   </section>
 
   <?php if ($homeIndustries !== []): ?>
-  <section class="common-section home-industries-section text-center" id="industries">
+  <section class="common-section home-industries-section" id="industries">
     <div class="container">
-      <div class="scroll-animate">
+      <div class="home-industries-header scroll-animate">
         <h2 class="section-title">Industries We Serve</h2>
         <p>
           From trucking and construction to restaurants and rentals, we set up the books
           the way your business actually works.
         </p>
       </div>
-      <div class="row mt-4 justify-content-center home-industries-row">
+      <div class="home-industries-grid">
         <?php foreach ($homeIndustries as $item): ?>
-          <div class="col-lg-3 col-md-6 mb-4">
-            <article class="services home-industry-card scroll-animate-scale">
-              <a class="services-thumbnail" href="<?= e($item['path']) ?>">
+          <article class="home-industry-card scroll-animate-scale">
+            <a class="home-industry-card-link" href="<?= e($item['path']) ?>">
+              <span class="home-industry-card-media">
                 <?= site_image($item['image'], $item['image_alt'], $homeIndustryImageAttrs) ?>
-                <strong class="services-title"><?= e($item['name']) ?></strong>
-              </a>
-              <?php if (($item['summary'] ?? '') !== ''): ?>
-                <p class="services-description"><?= e($item['summary']) ?></p>
-              <?php endif; ?>
-            </article>
-          </div>
+              </span>
+              <span class="home-industry-card-body">
+                <strong class="home-industry-card-title"><?= e($item['name']) ?></strong>
+                <?php if (($item['summary'] ?? '') !== ''): ?>
+                  <span class="home-industry-card-summary"><?= e($item['summary']) ?></span>
+                <?php endif; ?>
+              </span>
+            </a>
+          </article>
         <?php endforeach; ?>
       </div>
-      <div class="cta-buttons">
+      <div class="cta-buttons home-industries-cta">
         <a href="/industries" class="cta-button primary">View all industries</a>
       </div>
     </div>
   </section>
   <?php endif; ?>
 
-  <section class="py-70">
+  <section class="home-canada-section py-70">
     <div class="container">
-      <div class="row align-items-center">
+      <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6 order-lg-last">
-          <div class="img-box scroll-animate-right">
+          <div class="home-canada-media scroll-animate-right">
             <video class="canada-svg" width="800" height="550" autoplay muted loop playsinline preload="none" poster="/images/canada-poster.webp" aria-label="Animated map of major Canadian cities we serve">
               <source src="/images/canada.webm" type="video/webm">
               <source src="/images/canada.mp4" type="video/mp4">
@@ -349,31 +345,30 @@ $homeIndustryImageAttrs = [
             </video>
           </div>
         </div>
-        <div class="col-lg-6 ">
-          <div class="scroll-animate-left">
+        <div class="col-lg-6">
+          <div class="home-canada-copy scroll-animate-left">
             <h2 class="section-title">We Serve Clients Across Canada</h2>
-            <p>Based in the Ottawa area, we help businesses and individuals keep their finances in order — online across Canada, with local focus on the National Capital Region.</p>
-            <div class="location-features">
-              <div class="location-feature">
+            <p class="home-canada-intro">Ottawa-based accounting for businesses and individuals — online across Canada, with deep roots in the National Capital Region.</p>
+            <ul class="home-canada-highlights">
+              <li>
                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                <span>Ottawa &amp; nearby communities</span>
-              </div>
-              <div class="location-feature">
+                <span>Ottawa &amp; nearby</span>
+              </li>
+              <li>
                 <i class="fas fa-users" aria-hidden="true"></i>
-                <span>Local Expertise</span>
-              </div>
-              <div class="location-feature">
+                <span>Local expertise</span>
+              </li>
+              <li>
                 <i class="fas fa-clock" aria-hidden="true"></i>
-                <span>Flexible Scheduling</span>
-              </div>
-            </div>
+                <span>Flexible scheduling</span>
+              </li>
+            </ul>
             <?php
               $serviceAreasVariant = 'home';
               $serviceAreasLimit = 8;
               include __DIR__ . '/components/service-areas-links.php';
             ?>
-            <p>We also work with clients elsewhere in Canada online. Don’t see your city? <a href="/contact">Contact us</a> to ask about your area.</p>
-            <div class="cta-action">
+            <div class="home-canada-cta">
               <a href="/contact" class="appointment-button">
                 <i class="fas fa-calendar-alt" aria-hidden="true"></i>
                 Book Appointment

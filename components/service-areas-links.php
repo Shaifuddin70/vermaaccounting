@@ -24,7 +24,7 @@ $indexPath = CmsServiceAreas::indexPath();
 $indexLabel = CmsServiceAreas::INDEX_LABEL;
 
 $areas = match ($variant) {
-    'footer' => CmsServiceAreas::all(),
+    'footer' => CmsServiceAreas::featured(max(6, min(10, $limit > 0 ? $limit : 8))),
     'nearby' => CmsServiceAreas::nearby($currentPath, max(4, $limit)),
     'service' => CmsServiceAreas::forService($serviceLabel !== '' ? $serviceLabel : null, max(4, $limit)),
     'contact' => CmsServiceAreas::featured(max(4, min(10, $limit))),
@@ -45,13 +45,11 @@ $e = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBS
         <li><a href="<?= $e($indexPath) ?>"><?= $e($indexLabel) ?></a></li>
       </ul>
     <?php else: ?>
-      <div class="footer-areas-scroll" tabindex="0" role="region" aria-label="Cities we serve">
-        <ul class="footer-links footer-areas-list">
-          <?php foreach ($areas as $area): ?>
-            <li><a href="<?= $e($area['path']) ?>"><?= $e($area['name']) ?></a></li>
-          <?php endforeach; ?>
-        </ul>
-      </div>
+      <ul class="footer-links footer-areas-list">
+        <?php foreach ($areas as $area): ?>
+          <li><a href="<?= $e($area['path']) ?>"><?= $e($area['name']) ?></a></li>
+        <?php endforeach; ?>
+      </ul>
       <p class="footer-areas-more"><a href="<?= $e($indexPath) ?>">View all service areas</a></p>
     <?php endif; ?>
   </nav>
@@ -99,12 +97,16 @@ $e = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_SUBS
   </section>
 <?php else: /* home */ ?>
   <div class="home-service-areas">
-    <p class="home-service-areas-lead">We work with clients in Ottawa and communities across the National Capital Region:</p>
+    <p class="home-service-areas-lead">Communities we serve</p>
     <ul class="service-areas-chip-list service-areas-chip-list--home">
       <?php foreach ($areas as $area): ?>
         <li><a href="<?= $e($area['path']) ?>"><?= $e($area['name']) ?></a></li>
       <?php endforeach; ?>
     </ul>
-    <p class="home-service-areas-more"><a href="<?= $e($indexPath) ?>">View all service areas</a></p>
+    <p class="home-service-areas-more">
+      <a href="<?= $e($indexPath) ?>">View all service areas</a>
+      <span class="home-service-areas-sep" aria-hidden="true">·</span>
+      <span>Online elsewhere in Canada — <a href="/contact">ask about your city</a></span>
+    </p>
   </div>
 <?php endif; ?>

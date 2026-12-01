@@ -111,24 +111,24 @@ include __DIR__ . '/components/header.php';
           <a href="/contact">book a call</a>.
         </p>
       </div>
-      <div class="row mt-4 justify-content-center industries-card-row">
+      <div class="industries-hub-grid">
         <?php foreach ($featured as $row):
           $href = IndustryCatalog::path($row['slug']);
           $img = (string) ($row['image'] ?? '/images/calculation.jpg');
           $alt = (string) ($row['image_alt'] ?? $row['name']);
           ?>
-          <div class="col-xl-3 col-lg-3 col-md-6 mb-4">
-            <article class="services scroll-animate-scale">
-              <a class="services-thumbnail" href="<?= e($href) ?>">
+          <article class="industries-hub-card scroll-animate-scale">
+            <a class="industries-hub-card-link" href="<?= e($href) ?>">
+              <span class="industries-hub-card-media">
                 <?= site_image($img, $alt, $cardImageAttrs) ?>
-                <strong class="services-title"><?= e($row['name']) ?></strong>
-              </a>
-              <p class="services-description"><?= e($row['summary']) ?></p>
-              <p class="industries-card-link">
-                <a href="<?= e($href) ?>">Read more</a>
-              </p>
-            </article>
-          </div>
+              </span>
+              <span class="industries-hub-card-body">
+                <strong class="industries-hub-card-title"><?= e($row['name']) ?></strong>
+                <span class="industries-hub-card-summary"><?= e($row['summary']) ?></span>
+                <span class="industries-hub-card-cta">Read more</span>
+              </span>
+            </a>
+          </article>
         <?php endforeach; ?>
       </div>
     </div>
@@ -143,24 +143,24 @@ include __DIR__ . '/components/header.php';
           We also work with these groups. The links take you to the main service that fits best.
         </p>
       </div>
-      <div class="row mt-4 justify-content-center industries-card-row">
+      <div class="industries-hub-grid">
         <?php foreach ($more as $row):
           $href = (string) ($row['service'] ?? '/services');
           $img = (string) ($row['image'] ?? '/images/calculation.jpg');
           $alt = (string) ($row['image_alt'] ?? $row['name']);
           ?>
-          <div class="col-xl-3 col-lg-3 col-md-6 mb-4">
-            <article class="services scroll-animate-scale">
-              <a class="services-thumbnail" href="<?= e($href) ?>">
+          <article class="industries-hub-card scroll-animate-scale">
+            <a class="industries-hub-card-link" href="<?= e($href) ?>">
+              <span class="industries-hub-card-media">
                 <?= site_image($img, $alt, $cardImageAttrs) ?>
-                <strong class="services-title"><?= e($row['name']) ?></strong>
-              </a>
-              <p class="services-description"><?= e($row['summary']) ?></p>
-              <p class="industries-card-link">
-                <a href="<?= e($href) ?>">See related service</a>
-              </p>
-            </article>
-          </div>
+              </span>
+              <span class="industries-hub-card-body">
+                <strong class="industries-hub-card-title"><?= e($row['name']) ?></strong>
+                <span class="industries-hub-card-summary"><?= e($row['summary']) ?></span>
+                <span class="industries-hub-card-cta">See related service</span>
+              </span>
+            </a>
+          </article>
         <?php endforeach; ?>
       </div>
     </div>
@@ -176,43 +176,30 @@ include __DIR__ . '/components/header.php';
           You can also browse our <a href="/service-area">service areas</a>.
         </p>
       </div>
-      <div class="row mt-4 justify-content-center industries-card-row">
+      <div class="industries-hub-grid industries-hub-grid--locations">
         <?php foreach ($locations as $loc):
           $href = (string) $loc['path'];
           $img = (string) ($loc['image'] ?? '/images/calculation.jpg');
           $alt = (string) ($loc['image_alt'] ?? $loc['h1']);
           $blurb = (string) ($loc['hub_blurb'] ?? $loc['description']);
+          $cardName = (string) ($loc['card_name'] ?? $loc['h1']);
           ?>
-          <div class="col-xl-3 col-lg-3 col-md-6 mb-4">
-            <article class="services scroll-animate-scale">
-              <a class="services-thumbnail" href="<?= e($href) ?>">
+          <article class="industries-hub-card scroll-animate-scale">
+            <a class="industries-hub-card-link" href="<?= e($href) ?>">
+              <span class="industries-hub-card-media">
                 <?= site_image($img, $alt, $cardImageAttrs) ?>
-                <strong class="services-title"><?= e($loc['h1']) ?></strong>
-              </a>
-              <p class="services-description"><?= e($blurb) ?></p>
-              <p class="industries-card-link">
-                <a href="<?= e($href) ?>">Read more</a>
-              </p>
-            </article>
-          </div>
+              </span>
+              <span class="industries-hub-card-body">
+                <strong class="industries-hub-card-title"><?= e($cardName) ?></strong>
+                <span class="industries-hub-card-summary"><?= e($blurb) ?></span>
+                <span class="industries-hub-card-cta">Read more</span>
+              </span>
+            </a>
+          </article>
         <?php endforeach; ?>
       </div>
     </div>
   </section>
 
-  <section class="common-section text-center">
-    <div class="container">
-      <h2 class="section-title">Tell us what you do</h2>
-      <p class="industries-intro mx-auto">
-        We will tell you what bookkeeping, payroll, and tax help makes sense for your business.
-      </p>
-      <div class="cta-buttons">
-        <a href="/contact" class="cta-button primary">Get a free consultation</a>
-        <a href="<?= e(company_phone_href()) ?>" class="cta-button orange">
-          <i class="fas fa-phone"></i> <?= e(company_phone()) ?>
-        </a>
-      </div>
-    </div>
-  </section>
 </main>
 <?php include __DIR__ . '/components/footer.php'; ?>

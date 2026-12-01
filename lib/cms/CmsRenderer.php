@@ -198,7 +198,21 @@ final class CmsRenderer
                 ? $repo->published('page', 200, 0, (int) $landingFolder['id'])
                 : [];
             usort($children, static fn (array $a, array $b): int => ((int) ($a['sort_order'] ?? 0)) <=> ((int) ($b['sort_order'] ?? 0)) ?: strcasecmp((string) $a['title'], (string) $b['title']));
+            $industryCardNames = [];
+            $locationCardNames = [];
+            if (class_exists('IndustryCatalog')) {
+                foreach (IndustryCatalog::dedicated() as $row) {
+                    $industryCardNames[IndustryCatalog::path((string) $row['slug'])] = (string) $row['name'];
+                }
+                foreach (IndustryCatalog::locations() as $loc) {
+                    $locationCardNames[(string) $loc['path']] = (string) ($loc['card_name'] ?? $loc['h1'] ?? '');
+                }
+            }
             foreach ($children as $child) {
+                $childPath = (string) ($child['path'] ?? '');
+                if ($childPath !== '' && isset($industryCardNames[$childPath])) {
+                    $child['card_name'] = $industryCardNames[$childPath];
+                }
                 if ((int) ($child['sort_order'] ?? 0) >= 100) {
                     $industryCards['more'][] = $child;
                 } else {
@@ -211,6 +225,10 @@ final class CmsRenderer
                     continue;
                 }
                 foreach ($repo->published('page', 50, 0, (int) $locFolder['id']) as $locPage) {
+                    $pathKey = (string) ($locPage['path'] ?? '');
+                    if ($pathKey !== '' && isset($locationCardNames[$pathKey]) && $locationCardNames[$pathKey] !== '') {
+                        $locPage['card_name'] = $locationCardNames[$pathKey];
+                    }
                     $industryCards['locations'][] = $locPage;
                 }
             }
@@ -378,10 +396,12 @@ final class CmsRenderer
         foreach ($schema as $item) {
             $out[] = '<script type="application/ld+json">' . CmsStructuredData::encode($item) . '</script>';
         }
-        $out[] = '<link rel="icon" href="/favicon.ico" sizes="any">';
-        $out[] = '<link rel="icon" type="image/png" sizes="192x192" href="/images/verma-accounting-favicon-192.png">';
-        $out[] = '<link rel="icon" type="image/png" sizes="48x48" href="/images/verma-accounting-favicon-48.png">';
+        $out[] = '<link rel="icon" href="/images/verma-accounting-favicon-48.png" type="image/png" sizes="48x48">';
+        $out[] = '<link rel="icon" href="/images/verma-accounting-favicon-96.png" type="image/png" sizes="96x96">';
+        $out[] = '<link rel="icon" href="/images/verma-accounting-favicon-192.png" type="image/png" sizes="192x192">';
+        $out[] = '<link rel="shortcut icon" href="/favicon.ico">';
         $out[] = '<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">';
+        $out[] = '<link rel="manifest" href="/site.webmanifest">';
         $out[] = '<meta name="theme-color" content="#1e3a8a">';
         $styles = array_values(array_unique(CmsSiteConfig::lines((string) $config['shared_styles'])));
         $origins = [];

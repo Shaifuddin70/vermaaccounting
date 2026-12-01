@@ -104,6 +104,7 @@ AddType image/webp .webp
 AddType text/vtt .vtt
 AddType video/webm .webm
 AddType video/mp4 .mp4
+AddType application/manifest+json .webmanifest
 
 # Security headers
 <IfModule mod_headers.c>
@@ -156,9 +157,11 @@ AddType video/mp4 .mp4
     Header set Cache-Control "public, max-age=31536000, immutable"
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
+  # Images/videos must remain crawlable (especially favicons — Googlebot-Image
+  # will not use a favicon served with X-Robots-Tag: noindex).
   <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|mp4|webm|pdf)$">
     Header set Cache-Control "public, max-age=15552000"
-    Header set X-Robots-Tag "noindex"
+    Header unset X-Robots-Tag
   </FilesMatch>
 </IfModule>
 

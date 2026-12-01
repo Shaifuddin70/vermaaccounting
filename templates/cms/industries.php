@@ -70,25 +70,28 @@ $phoneHref = class_exists('CmsCompany') ? CmsCompany::phoneHref() : 'tel:';
           <a href="/contact">book a call</a>.
         </p>
       </div>
-      <div class="row mt-4 justify-content-center industries-card-row">
+      <div class="industries-hub-grid">
         <?php foreach ($featured as $row):
           $href = (string) $row['path'];
           $img = CmsRenderer::featuredImage($row);
           $imgUrl = $img['url'] ?? '/images/calculation.jpg';
           $imgAlt = ($img['alt'] ?? '') !== '' ? (string) $img['alt'] : (string) $row['title'];
+          $cardTitle = trim((string) ($row['card_name'] ?? '')) !== '' ? (string) $row['card_name'] : (string) $row['title'];
           ?>
-          <div class="col-xl-3 col-lg-3 col-md-6 mb-4">
-            <article class="services">
-              <a class="services-thumbnail" href="<?= $e($href) ?>">
+          <article class="industries-hub-card">
+            <a class="industries-hub-card-link" href="<?= $e($href) ?>">
+              <span class="industries-hub-card-media">
                 <img class="thumb" src="<?= $e($imgUrl) ?>" alt="<?= $e($imgAlt) ?>" loading="lazy" decoding="async" width="800" height="450">
-                <strong class="services-title"><?= $e((string) $row['title']) ?></strong>
-              </a>
-              <?php if (trim((string) ($row['excerpt'] ?? '')) !== ''): ?>
-                <p class="services-description"><?= $e((string) $row['excerpt']) ?></p>
-              <?php endif; ?>
-              <p class="industries-card-link"><a href="<?= $e($href) ?>">Read more</a></p>
-            </article>
-          </div>
+              </span>
+              <span class="industries-hub-card-body">
+                <strong class="industries-hub-card-title"><?= $e($cardTitle) ?></strong>
+                <?php if (trim((string) ($row['excerpt'] ?? '')) !== ''): ?>
+                  <span class="industries-hub-card-summary"><?= $e((string) $row['excerpt']) ?></span>
+                <?php endif; ?>
+                <span class="industries-hub-card-cta">Read more</span>
+              </span>
+            </a>
+          </article>
         <?php endforeach; ?>
       </div>
     </div>
@@ -102,25 +105,28 @@ $phoneHref = class_exists('CmsCompany') ? CmsCompany::phoneHref() : 'tel:';
         <h2 class="section-title">Other businesses we help</h2>
         <p class="industries-intro">We also work with these groups.</p>
       </div>
-      <div class="row mt-4 justify-content-center industries-card-row">
+      <div class="industries-hub-grid">
         <?php foreach ($more as $row):
           $href = (string) $row['path'];
           $img = CmsRenderer::featuredImage($row);
           $imgUrl = $img['url'] ?? '/images/calculation.jpg';
           $imgAlt = ($img['alt'] ?? '') !== '' ? (string) $img['alt'] : (string) $row['title'];
+          $cardTitle = trim((string) ($row['card_name'] ?? '')) !== '' ? (string) $row['card_name'] : (string) $row['title'];
           ?>
-          <div class="col-xl-3 col-lg-3 col-md-6 mb-4">
-            <article class="services">
-              <a class="services-thumbnail" href="<?= $e($href) ?>">
+          <article class="industries-hub-card">
+            <a class="industries-hub-card-link" href="<?= $e($href) ?>">
+              <span class="industries-hub-card-media">
                 <img class="thumb" src="<?= $e($imgUrl) ?>" alt="<?= $e($imgAlt) ?>" loading="lazy" decoding="async" width="800" height="450">
-                <strong class="services-title"><?= $e((string) $row['title']) ?></strong>
-              </a>
-              <?php if (trim((string) ($row['excerpt'] ?? '')) !== ''): ?>
-                <p class="services-description"><?= $e((string) $row['excerpt']) ?></p>
-              <?php endif; ?>
-              <p class="industries-card-link"><a href="<?= $e($href) ?>">Read more</a></p>
-            </article>
-          </div>
+              </span>
+              <span class="industries-hub-card-body">
+                <strong class="industries-hub-card-title"><?= $e($cardTitle) ?></strong>
+                <?php if (trim((string) ($row['excerpt'] ?? '')) !== ''): ?>
+                  <span class="industries-hub-card-summary"><?= $e((string) $row['excerpt']) ?></span>
+                <?php endif; ?>
+                <span class="industries-hub-card-cta">Read more</span>
+              </span>
+            </a>
+          </article>
         <?php endforeach; ?>
       </div>
     </div>
@@ -137,45 +143,34 @@ $phoneHref = class_exists('CmsCompany') ? CmsCompany::phoneHref() : 'tel:';
           You can also browse our <a href="/service-area">service areas</a>.
         </p>
       </div>
-      <div class="row mt-4 justify-content-center industries-card-row">
+      <div class="industries-hub-grid industries-hub-grid--locations">
         <?php foreach ($locations as $row):
           $href = (string) $row['path'];
           $img = CmsRenderer::featuredImage($row);
           $imgUrl = $img['url'] ?? '/images/calculation.jpg';
           $imgAlt = ($img['alt'] ?? '') !== '' ? (string) $img['alt'] : (string) $row['title'];
+          $cardTitle = trim((string) ($row['card_name'] ?? '')) !== ''
+              ? (string) $row['card_name']
+              : (string) ($row['h1'] ?: $row['title']);
           ?>
-          <div class="col-xl-3 col-lg-3 col-md-6 mb-4">
-            <article class="services">
-              <a class="services-thumbnail" href="<?= $e($href) ?>">
+          <article class="industries-hub-card">
+            <a class="industries-hub-card-link" href="<?= $e($href) ?>">
+              <span class="industries-hub-card-media">
                 <img class="thumb" src="<?= $e($imgUrl) ?>" alt="<?= $e($imgAlt) ?>" loading="lazy" decoding="async" width="800" height="450">
-                <strong class="services-title"><?= $e((string) ($row['h1'] ?: $row['title'])) ?></strong>
-              </a>
-              <?php if (trim((string) ($row['excerpt'] ?? '')) !== ''): ?>
-                <p class="services-description"><?= $e((string) $row['excerpt']) ?></p>
-              <?php endif; ?>
-              <p class="industries-card-link"><a href="<?= $e($href) ?>">Read more</a></p>
-            </article>
-          </div>
+              </span>
+              <span class="industries-hub-card-body">
+                <strong class="industries-hub-card-title"><?= $e($cardTitle) ?></strong>
+                <?php if (trim((string) ($row['excerpt'] ?? '')) !== ''): ?>
+                  <span class="industries-hub-card-summary"><?= $e((string) $row['excerpt']) ?></span>
+                <?php endif; ?>
+                <span class="industries-hub-card-cta">Read more</span>
+              </span>
+            </a>
+          </article>
         <?php endforeach; ?>
       </div>
     </div>
   </section>
   <?php endif; ?>
 
-  <section class="common-section text-center">
-    <div class="container">
-      <h2 class="section-title">Tell us what you do</h2>
-      <p class="industries-intro mx-auto">
-        We will tell you what bookkeeping, payroll, and tax help makes sense for your business.
-      </p>
-      <div class="cta-buttons">
-        <a href="/contact" class="cta-button primary">Get a free consultation</a>
-        <?php if ($phone !== ''): ?>
-          <a href="<?= $e($phoneHref) ?>" class="cta-button orange">
-            <i class="fas fa-phone" aria-hidden="true"></i> <?= $e($phone) ?>
-          </a>
-        <?php endif; ?>
-      </div>
-    </div>
-  </section>
 </main>

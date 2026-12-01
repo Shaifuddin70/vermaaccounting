@@ -79,6 +79,7 @@ $documentSubmissionMode = !empty($documentSubmissionMode);
     <?php endforeach; ?>
   </div>
 
+  <?= function_exists('turnstile_widget_html') ? turnstile_widget_html($schema) : '' ?>
   <div class="custom-form-actions<?= $multiPage ? ' custom-form-actions--paged' : '' ?>">
     <div class="custom-form-nav">
       <?php if ($multiPage): ?>

@@ -25,6 +25,11 @@ if (!$form) {
 }
 
 $schema = $repo->decodeSchema($form);
+
+$turnstileReason = turnstile_verify_reject_reason($_POST, $schema);
+if ($turnstileReason !== null) {
+    json_response(['error' => $turnstileReason], 429);
+}
 $config = app_config();
 $maxBytes = (int) ($config['max_upload_bytes'] ?? 10485760);
 $allowedMimes = $config['allowed_upload_mimes'] ?? [];

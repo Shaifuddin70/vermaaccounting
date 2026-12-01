@@ -108,6 +108,27 @@ return [
         'staging_ttl_seconds' => 21600,
     ],
 
+    // Cloudflare Turnstile (https://dash.cloudflare.com → Turnstile).
+    // Leave enabled false until site_key + secret_key are set in config.local.php.
+    // See docs/turnstile.md for widget setup.
+    'turnstile' => [
+        'enabled' => false,
+        'site_key' => '',
+        'secret_key' => '',
+    ],
+
+    // Google Places (Place Details) for Admin → Reviews → Fetch from Google.
+    // Uses Google's free monthly API credit. Place Details only returns ~5 newest reviews.
+    // Enable Places API on a Google Cloud project, create an API key, and paste your Place ID.
+    // lat/lng/place_cid are used to build Maps “Share review” permalinks for imported reviews.
+    'google_reviews' => [
+        'api_key' => '',
+        'place_id' => '',
+        'lat' => 45.4429942,
+        'lng' => -75.519832,
+        'place_cid' => '0xfa1edb69119efa85',
+    ],
+
     // Elavon Converge card payments for invoices (Hosted Payment Page).
     // environment: 'demo' (api.demo.convergepay.com, no real charges) or 'live'.
     'elavon' => [

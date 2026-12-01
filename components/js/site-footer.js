@@ -86,6 +86,16 @@
         }
       }
 
+      var turnstileWidget = form.querySelector('.cf-turnstile');
+      if (turnstileWidget) {
+        var turnstileTokenEl = form.querySelector('[name="cf-turnstile-response"]');
+        var turnstileToken = turnstileTokenEl ? String(turnstileTokenEl.value || '').trim() : '';
+        if (!turnstileToken) {
+          showStatus('error', 'Please complete the security check and try again.');
+          return;
+        }
+      }
+
       if (button) {
         if (button.getAttribute('data-submitting') === '1') {
           return;
@@ -120,6 +130,9 @@
               window.VermaTrackLead('enquiry_form');
             }
             form.reset();
+            if (turnstileWidget && window.turnstile && typeof window.turnstile.reset === 'function') {
+              try { window.turnstile.reset(turnstileWidget); } catch (e) { /* ignore */ }
+            }
             return;
           }
           var message = fail;
@@ -135,9 +148,15 @@
           }
           // Keep typed values on error / timeout paths (do not reset).
           showStatus('error', message || fail);
+          if (turnstileWidget && window.turnstile && typeof window.turnstile.reset === 'function') {
+            try { window.turnstile.reset(turnstileWidget); } catch (e) { /* ignore */ }
+          }
         })
         .catch(function () {
           showStatus('error', fail);
+          if (turnstileWidget && window.turnstile && typeof window.turnstile.reset === 'function') {
+            try { window.turnstile.reset(turnstileWidget); } catch (e) { /* ignore */ }
+          }
         })
         .finally(function () {
           if (timeoutId) clearTimeout(timeoutId);

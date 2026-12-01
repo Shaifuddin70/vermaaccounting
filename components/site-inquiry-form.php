@@ -12,12 +12,16 @@ $includeService = !empty($includeService);
 $withLabels = !empty($withLabels);
 
 $schemaFields = null;
+$inquirySchema = null;
 $successHint = 'Free initial consultation. We typically reply within one business day.';
 try {
     if (!class_exists('FormRepository', false)) {
         require_once __DIR__ . '/../lib/bootstrap.php';
     } elseif (!function_exists('form_spam_guard_fields_html')) {
         require_once __DIR__ . '/../lib/form_spam_guard.php';
+    }
+    if (!function_exists('turnstile_widget_html')) {
+        require_once __DIR__ . '/../lib/turnstile.php';
     }
     if (function_exists('ensure_contact_form')) {
         ensure_contact_form();
@@ -26,6 +30,7 @@ try {
     $contactForm = $repo->findBySlug(contact_form_slug(), true);
     if ($contactForm) {
         $decoded = $repo->decodeSchema($contactForm);
+        $inquirySchema = $decoded;
         $schemaFields = $decoded['fields'] ?? null;
         $msg = trim((string) ($decoded['settings']['successMessage'] ?? ''));
         if ($msg !== '') {
@@ -34,6 +39,7 @@ try {
     }
 } catch (Throwable) {
     $schemaFields = null;
+    $inquirySchema = null;
 }
 
 /**
@@ -174,6 +180,7 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
     <textarea id="inquiry-message" name="message" rows="4" placeholder="How can we help? (optional)"<?= $withLabels ? '' : ' aria-label="Message (optional)"' ?>></textarea>
   <?php endif; ?>
 
+  <?= function_exists('turnstile_widget_html') ? turnstile_widget_html(is_array($inquirySchema) ? $inquirySchema : null) : '' ?>
   <button type="submit" id="my-form-button">Send message</button>
   <p id="my-form-status" role="status" aria-live="polite"></p>
 </form>

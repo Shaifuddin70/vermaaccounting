@@ -57,7 +57,6 @@ final class CmsSiteConfig
                 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js',
                 '/components/js/site-header.js?v=1',
                 '/components/js/engagement-modal.js?v=3',
-                'https://elfsightcdn.com/platform.js',
             ]),
             'not_found_title' => 'Page not found',
             'not_found_html' => '<p>Sorry, we could not find that page. It may have moved or no longer exists.</p>'
@@ -126,8 +125,25 @@ final class CmsSiteConfig
         } catch (Throwable) {
             $stored = [];
         }
-        self::$cache = array_merge(self::defaults(), is_array($stored) ? $stored : []);
+        $merged = array_merge(self::defaults(), is_array($stored) ? $stored : []);
+        if (isset($merged['shared_scripts'])) {
+            $merged['shared_scripts'] = self::stripElfsightScripts((string) $merged['shared_scripts']);
+        }
+        self::$cache = $merged;
         return self::$cache;
+    }
+
+    /** Drop legacy Elfsight platform script lines from stored/shared script lists. */
+    private static function stripElfsightScripts(string $scripts): string
+    {
+        $kept = [];
+        foreach (self::lines($scripts) as $line) {
+            if (stripos($line, 'elfsightcdn.com') !== false || stripos($line, 'elfsight.com') !== false) {
+                continue;
+            }
+            $kept[] = $line;
+        }
+        return implode("\n", $kept);
     }
 
     public static function value(string $key, mixed $default = null): mixed

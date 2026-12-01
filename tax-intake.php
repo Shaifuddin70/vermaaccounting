@@ -108,5 +108,5 @@ include __DIR__ . '/components/header.php';
 <script>
   window.CUSTOM_FORM_SCHEMA = <?= json_encode($schema, JSON_UNESCAPED_UNICODE) ?>;
 </script>
-<script src="/components/js/custom-form.js?v=32"></script>
+<script src="/components/js/custom-form.js?v=33"></script>
 <?php include __DIR__ . '/components/footer.php'; ?>

@@ -23,6 +23,12 @@
   pointer-events: none !important;
 }
 
+.cf-turnstile-wrap {
+  margin: 1rem 0 0.5rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
 .vf-container {
   max-width: 1080px;
   margin: 0 auto;

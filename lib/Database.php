@@ -226,6 +226,7 @@ final class Database
         $this->ensureOnlinePaymentsTable();
         $this->ensureInvoiceRecurringSchedulesTable();
         $this->ensureEmailTrackingTable();
+        $this->ensureReviewsTable();
         $this->ensureContactForm();
         $this->ensureDocumentSubmissionForm();
         $this->ensureTaxIntakeForm();
@@ -327,6 +328,7 @@ final class Database
         $this->ensureOnlinePaymentsTable();
         $this->ensureInvoiceRecurringSchedulesTable();
         $this->ensureEmailTrackingTable();
+        $this->ensureReviewsTable();
         $this->ensureContactForm();
         $this->ensureDocumentSubmissionForm();
         $this->ensureTaxIntakeForm();
@@ -1695,5 +1697,61 @@ final class Database
             }
         }
         return false;
+    }
+
+    private function ensureReviewsTable(): void
+    {
+        if ($this->driver === 'mysql') {
+            $this->pdo->exec('
+                CREATE TABLE IF NOT EXISTS reviews (
+                    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                    author_name VARCHAR(191) NOT NULL,
+                    author_photo_url VARCHAR(1000) DEFAULT NULL,
+                    rating TINYINT UNSIGNED NOT NULL DEFAULT 5,
+                    review_text TEXT NOT NULL,
+                    reviewed_at DATE DEFAULT NULL,
+                    review_url VARCHAR(1000) DEFAULT NULL,
+                    source VARCHAR(32) NOT NULL DEFAULT "manual",
+                    external_id VARCHAR(191) DEFAULT NULL,
+                    is_published TINYINT(1) NOT NULL DEFAULT 1,
+                    sort_order INT NOT NULL DEFAULT 0,
+                    created_at DATETIME NOT NULL,
+                    updated_at DATETIME NOT NULL,
+                    UNIQUE KEY uk_reviews_external_id (external_id),
+                    KEY idx_reviews_published (is_published),
+                    KEY idx_reviews_sort (sort_order),
+                    KEY idx_reviews_reviewed_at (reviewed_at)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ');
+            if (!$this->columnExists('reviews', 'review_url')) {
+                $this->pdo->exec('ALTER TABLE reviews ADD COLUMN review_url VARCHAR(1000) DEFAULT NULL AFTER reviewed_at');
+            }
+            return;
+        }
+
+        $this->pdo->exec('
+            CREATE TABLE IF NOT EXISTS reviews (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                author_name TEXT NOT NULL,
+                author_photo_url TEXT,
+                rating INTEGER NOT NULL DEFAULT 5,
+                review_text TEXT NOT NULL,
+                reviewed_at TEXT,
+                review_url TEXT,
+                source TEXT NOT NULL DEFAULT "manual",
+                external_id TEXT,
+                is_published INTEGER NOT NULL DEFAULT 1,
+                sort_order INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+        ');
+        if (!$this->sqliteColumnExists('reviews', 'review_url')) {
+            $this->pdo->exec('ALTER TABLE reviews ADD COLUMN review_url TEXT');
+        }
+        $this->pdo->exec('CREATE UNIQUE INDEX IF NOT EXISTS uk_reviews_external_id ON reviews(external_id)');
+        $this->pdo->exec('CREATE INDEX IF NOT EXISTS idx_reviews_published ON reviews(is_published)');
+        $this->pdo->exec('CREATE INDEX IF NOT EXISTS idx_reviews_sort ON reviews(sort_order)');
+        $this->pdo->exec('CREATE INDEX IF NOT EXISTS idx_reviews_reviewed_at ON reviews(reviewed_at)');
     }
 }

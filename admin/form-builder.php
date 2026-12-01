@@ -128,6 +128,18 @@ require __DIR__ . '/includes/layout-start.php';
         </label>
         <small class="admin-field-hint">Header menu. Must be published.</small>
       </div>
+      <div class="admin-field fb-field-cta">
+        <label class="admin-checkbox-label fb-checkbox-compact">
+          <?php
+            // Default on when unset so existing forms stay protected once Turnstile keys are configured.
+            $turnstileChecked = !array_key_exists('turnstile', $schema['settings'] ?? [])
+                || !empty($schema['settings']['turnstile']);
+          ?>
+          <input type="checkbox" id="form-turnstile" <?= $turnstileChecked ? 'checked' : '' ?>>
+          <span>Require CAPTCHA</span>
+        </label>
+        <small class="admin-field-hint">Cloudflare Turnstile. Needs keys in config.</small>
+      </div>
     </div>
     <div class="admin-field fb-cta-label-wrap" id="form-cta-label-wrap">
       <label for="form-cta-label">Website button label <span class="fb-optional">(optional)</span></label>
@@ -293,5 +305,5 @@ require __DIR__ . '/includes/layout-start.php';
     activePartners: <?= json_encode((new UserRepository())->activePartners(), JSON_UNESCAPED_UNICODE) ?>
   };
 </script>
-<script src="/admin/js/form-builder.js?v=34"></script>
+<script src="/admin/js/form-builder.js?v=35"></script>
 <?php require __DIR__ . '/includes/layout-end.php'; ?>

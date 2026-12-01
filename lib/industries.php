@@ -77,6 +77,7 @@ final class IndustryCatalog
                 'slug' => 'small-business-accountant',
                 'path' => '/ottawa/small-business-accountant',
                 'h1' => 'Small Business Accountant in Ottawa',
+                'card_name' => 'Small Business Accountant',
                 'title' => 'Small Business Accountant in Ottawa | Verma Accounting',
                 'description' => 'Ottawa small business accountant for bookkeeping, GST/HST, payroll, and tax filing.',
                 'hub_blurb' => 'Bookkeeping, tax, and payroll help for Ottawa small businesses.',
@@ -102,6 +103,7 @@ final class IndustryCatalog
                 'slug' => 'bookkeeping-services',
                 'path' => '/ottawa/bookkeeping-services',
                 'h1' => 'Bookkeeping Services in Ottawa',
+                'card_name' => 'Bookkeeping Services',
                 'title' => 'Bookkeeping Services in Ottawa | Verma Accounting',
                 'description' => 'Ottawa bookkeeping services with monthly bank checks and records ready for tax season.',
                 'hub_blurb' => 'Monthly books and bank checks for Ottawa businesses.',
@@ -127,6 +129,7 @@ final class IndustryCatalog
                 'slug' => 'corporate-tax-accountant',
                 'path' => '/ottawa/corporate-tax-accountant',
                 'h1' => 'Corporate Tax Accountant in Ottawa',
+                'card_name' => 'Corporate Tax Accountant',
                 'title' => 'Corporate Tax Accountant in Ottawa | Verma Accounting',
                 'description' => 'Ottawa corporate tax accountant for T2 filings and year-end planning for Ontario companies.',
                 'hub_blurb' => 'T2 filings and year-end tax help for Ottawa corporations.',
@@ -152,6 +155,7 @@ final class IndustryCatalog
                 'slug' => 'gst-hst-filing',
                 'path' => '/ottawa/gst-hst-filing',
                 'h1' => 'GST/HST Filing Services in Ottawa',
+                'card_name' => 'GST/HST Filing',
                 'title' => 'GST/HST Filing Services in Ottawa | Verma Accounting',
                 'description' => 'GST/HST filing services in Ottawa for accurate returns and on-time CRA payments.',
                 'hub_blurb' => 'GST/HST returns and payments for Ottawa businesses.',
@@ -177,6 +181,7 @@ final class IndustryCatalog
                 'slug' => 'payroll-services',
                 'path' => '/ontario/payroll-services',
                 'h1' => 'Payroll Services for Ontario Businesses',
+                'card_name' => 'Payroll Services',
                 'title' => 'Payroll Services for Ontario Businesses | Verma Accounting',
                 'description' => 'Payroll services for Ontario businesses: pay runs, remittances, ROEs, and T4s.',
                 'hub_blurb' => 'Pay runs, CRA remittances, ROEs, and T4s for Ontario employers.',
@@ -478,7 +483,8 @@ final class IndustryCatalog
                                 $image = (string) ($fallback['image'] ?? '/images/calculation.jpg');
                             }
                             $out[] = [
-                                'name' => (string) $child['title'],
+                                // Prefer short catalog names on the homepage; CMS titles are often long SEO headlines.
+                                'name' => (string) ($fallback['name'] ?? $child['title']),
                                 'path' => $path,
                                 'image' => $image,
                                 'image_alt' => trim((string) ($child['featured_alt'] ?? '')) ?: (string) ($fallback['image_alt'] ?? $child['title']),

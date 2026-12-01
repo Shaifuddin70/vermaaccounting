@@ -68,6 +68,10 @@ function seo_meta_for_path(string $path): array
             'title' => 'About Verma Accounting | Ontario Tax Accountants',
             'description' => 'Meet Verma Accounting in Nepean/Ottawa. Bookkeeping, tax, and payroll support for individuals and businesses. Call 613-318-6478.',
         ],
+        '/reviews' => [
+            'title' => 'Client Reviews | Verma Accounting Google Reviews',
+            'description' => 'Read Google reviews for Verma Accounting in Ottawa. See what clients say about our bookkeeping, tax, and payroll services.',
+        ],
         '/privacy' => [
             'title' => 'Privacy Policy | Verma Accounting',
             'description' => 'Learn how Verma Accounting collects, uses, and protects personal information for tax, bookkeeping, payroll, and related services in Ontario.',
@@ -447,6 +451,27 @@ function seo_local_business_schema(): array
 {
     $base = seo_site_base_url();
     $logo = seo_absolute_url(brand_logo_url());
+    $icon = seo_absolute_url('/images/verma-accounting-favicon-512.png');
+
+    $aggregateRating = null;
+    try {
+        if (class_exists('ReviewRepository')) {
+            $repo = new ReviewRepository();
+            $count = $repo->count(null, true);
+            $avg = $repo->averageRating(true);
+            if ($count > 0 && $avg > 0) {
+                $aggregateRating = [
+                    '@type' => 'AggregateRating',
+                    'ratingValue' => round($avg, 1),
+                    'bestRating' => 5,
+                    'worstRating' => 1,
+                    'ratingCount' => $count,
+                ];
+            }
+        }
+    } catch (Throwable) {
+        $aggregateRating = null;
+    }
 
     return array_filter([
         '@context' => 'https://schema.org',
@@ -455,7 +480,7 @@ function seo_local_business_schema(): array
         'name' => 'Verma Accounting & Financial Services',
         'alternateName' => 'Verma Accounting',
         'url' => $base . '/',
-        'image' => $logo,
+        'image' => [$logo, $icon],
         'logo' => $logo,
         'description' => 'Personal tax, corporate tax, bookkeeping, payroll, and business registration services for Ottawa, Nepean, and clients across Canada.',
         'email' => CmsCompany::email(),
@@ -464,6 +489,7 @@ function seo_local_business_schema(): array
         'currenciesAccepted' => 'CAD',
         'paymentAccepted' => 'Cash, Credit Card, Debit Card, Interac e-Transfer',
         'address' => CmsCompany::postalAddressSchema(),
+        'aggregateRating' => $aggregateRating,
         'geo' => [
             '@type' => 'GeoCoordinates',
             'latitude' => 45.2691,

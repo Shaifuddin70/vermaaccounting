@@ -1941,6 +1941,7 @@
     state.schema.settings.successMessage =
       el('success-message').value.trim() || 'Thank you! Your response has been received.';
     state.schema.settings.showInSubmitMenu = !!el('form-submit-menu')?.checked;
+    state.schema.settings.turnstile = !!el('form-turnstile')?.checked;
     const taxYear = syncTaxYearSettings();
     const dataMatch = syncDataMatchSettings();
     if (dataMatch.enabled && (dataMatch.fieldIds || []).length < 2) {

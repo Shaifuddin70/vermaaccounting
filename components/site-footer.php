@@ -49,6 +49,7 @@ $footerAddress = CmsCompany::addressLine();
            <li><a href="/resources">Resources</a></li>
            <li><a href="/blog">Blog</a></li>
            <li><a href="/about">About Us</a></li>
+           <li><a href="/reviews">Reviews</a></li>
            <li><a href="/service-area">Service Areas</a></li>
            <li><a href="/contact">Contact</a></li>
          </ul>
@@ -71,17 +72,18 @@ $footerAddress = CmsCompany::addressLine();
 
        <?php
          $serviceAreasVariant = 'footer';
+         $serviceAreasLimit = 8;
          include __DIR__ . '/service-areas-links.php';
        ?>
 
        <!-- Contact Info -->
-       <div class="footer-col">
+       <div class="footer-col footer-contact-col">
          <h3 class="footer-heading">Get In Touch</h3>
          <ul class="footer-contact">
-           <?php if ($footerAddress !== ''): ?><li><i class="fas fa-map-marker-alt"></i><span><?= e($footerAddress) ?></span></li><?php endif; ?>
-           <?php if (CmsCompany::hours() !== ''): ?><li><i class="fas fa-clock"></i><span><?= e(CmsCompany::hours()) ?></span></li><?php endif; ?>
-           <li><i class="fas fa-envelope"></i><a href="<?= e(company_email_href()) ?>"><?= e(company_email()) ?></a></li>
-           <li><i class="fas fa-phone"></i><a href="<?= e(company_phone_href()) ?>"><?= e(company_phone()) ?></a></li>
+           <?php if ($footerAddress !== ''): ?><li><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span><?= e($footerAddress) ?></span></li><?php endif; ?>
+           <?php if (CmsCompany::hours() !== ''): ?><li><i class="fas fa-clock" aria-hidden="true"></i><span><?= e(CmsCompany::hours()) ?></span></li><?php endif; ?>
+           <li><i class="fas fa-envelope" aria-hidden="true"></i><a href="<?= e(company_email_href()) ?>"><?= e(company_email()) ?></a></li>
+           <li><i class="fas fa-phone" aria-hidden="true"></i><a href="<?= e(company_phone_href()) ?>"><?= e(company_phone()) ?></a></li>
          </ul>
        </div>
      </div>

@@ -1443,6 +1443,23 @@
       return;
     }
 
+    const turnstileWidget = form.querySelector('.cf-turnstile');
+    if (turnstileWidget) {
+      const turnstileTokenEl = form.querySelector('[name="cf-turnstile-response"]');
+      const turnstileToken = turnstileTokenEl ? String(turnstileTokenEl.value || '').trim() : '';
+      if (!turnstileToken) {
+        statusEl.textContent = 'Please complete the security check and try again.';
+        statusEl.className = 'custom-form-status is-error';
+        return;
+      }
+    }
+
+    const resetTurnstile = () => {
+      if (turnstileWidget && window.turnstile && typeof window.turnstile.reset === 'function') {
+        try { window.turnstile.reset(turnstileWidget); } catch (e) { /* ignore */ }
+      }
+    };
+
     statusEl.textContent = 'Submitting…';
     statusEl.className = 'custom-form-status';
 
@@ -1464,9 +1481,11 @@
           payUnavailable: json.pay_unavailable || '',
         }
       );
+      resetTurnstile();
     } catch (err) {
       statusEl.textContent = err.message;
       statusEl.className = 'custom-form-status is-error';
+      resetTurnstile();
     }
   });
 })();

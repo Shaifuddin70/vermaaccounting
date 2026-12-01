@@ -40,6 +40,7 @@ final class CmsCompany
             'facebook' => 'https://www.facebook.com/profile.php?id=61570236688782',
             'instagram' => 'https://www.instagram.com/vermaaccounting.ca/',
             'whatsapp' => 'https://wa.me/16133186478',
+            'google' => 'https://maps.app.goo.gl/4f3pGrYeMYmz8nJBA',
         ];
         foreach (array_keys(self::SOCIAL) as $key) {
             $out['social_' . $key . '_on'] = isset($urls[$key]) ? 1 : 0;
@@ -192,6 +193,11 @@ final class CmsCompany
             if (!in_array($link['key'], self::NOT_PROFILES, true)) {
                 $out[] = $link['url'];
             }
+        }
+        // Always include Google Business when configured, even if the footer icon is off.
+        $google = self::value('social_google_url');
+        if ($google !== '' && !in_array($google, $out, true)) {
+            $out[] = $google;
         }
         return $out;
     }
