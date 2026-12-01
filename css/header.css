@@ -680,6 +680,12 @@ body.sh-menu-open {
     gap: 0.25rem;
   }
 
+  .sh-drow {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
   .sh-dlink {
     display: flex;
     align-items: center;
@@ -697,8 +703,17 @@ body.sh-menu-open {
     transition: background 0.18s ease, color 0.18s ease;
   }
 
+  .sh-drow .sh-dparent {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sh-dparent--static {
+    cursor: default;
+  }
+
   .sh-dlink:hover,
-  .sh-dtoggle[aria-expanded="true"] {
+  .sh-drow:has(.sh-dtoggle[aria-expanded="true"]) .sh-dparent {
     background: #fff;
     color: var(--sh-navy);
     text-decoration: none;
@@ -711,6 +726,26 @@ body.sh-menu-open {
 
   .sh-dlabel {
     flex: 1 1 auto;
+  }
+
+  .sh-dtoggle {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--sh-text);
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .sh-dtoggle:hover,
+  .sh-dtoggle[aria-expanded="true"] {
+    background: #fff;
+    color: var(--sh-navy);
   }
 
   .sh-dtoggle[aria-expanded="true"] .sh-caret {

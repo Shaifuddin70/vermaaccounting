@@ -5,8 +5,9 @@ declare(strict_types=1);
 /**
  * The site header menu, edited under Website → Navigation and rendered by components/site-nav.php.
  *
- * A top-level item with links under it (or with a dynamic source) opens a dropdown; its own URL then becomes
- * the "View all" link at the bottom of that dropdown. Hidden items stay saved but are not shown, and links to
+ * A top-level item with links under it (or with a dynamic source) opens a dropdown. When it also has a URL,
+ * that label is a real link (desktop click follows it; mobile uses a separate expand control) — no duplicate
+ * "View all" footer or self-link under the parent. Hidden items stay saved but are not shown, and links to
  * CMS pages that are not live (drafts, scheduled, expired) are left out until the page is published.
  */
 final class CmsNavigation
@@ -32,7 +33,7 @@ final class CmsNavigation
                 ['key' => 'home', 'label' => 'Home', 'url' => '/', 'visible' => true, 'new_tab' => false, 'source' => '', 'all_label' => '', 'children' => []],
                 [
                     'key' => 'services', 'label' => 'Our Services', 'url' => '/services', 'visible' => true, 'new_tab' => false,
-                    'source' => '', 'all_label' => 'View all services',
+                    'source' => '', 'all_label' => '',
                     'children' => [
                         $link('Accounting', '/accounting'),
                         $link('Bookkeeping', '/bookkeeping'),
@@ -46,20 +47,14 @@ final class CmsNavigation
                     ],
                 ],
                 ['key' => 'submit', 'label' => 'Submit Document', 'url' => '', 'visible' => true, 'new_tab' => false, 'source' => 'submit_forms', 'all_label' => '', 'children' => []],
-                [
-                    'key' => 'resources', 'label' => 'Resources', 'url' => '', 'visible' => true, 'new_tab' => false,
-                    'source' => '', 'all_label' => '',
-                    'children' => [
-                        $link('Resources', '/resources'),
-                        $link('Blog', '/blog'),
-                    ],
-                ],
+                ['key' => 'resources', 'label' => 'Resources', 'url' => '/resources', 'visible' => true, 'new_tab' => false, 'source' => '', 'all_label' => '', 'children' => []],
                 [
                     'key' => 'about', 'label' => 'About Us', 'url' => '/about', 'visible' => true, 'new_tab' => false,
-                    'source' => '', 'all_label' => 'About Verma Accounting',
+                    'source' => '', 'all_label' => '',
                     'children' => [
-                        $link('About Us', '/about'),
                         $link('Reviews', '/reviews'),
+                        $link('Contact Us', '/contact'),
+                        $link('Blog', '/blog'),
                     ],
                 ],
             ],
@@ -82,43 +77,62 @@ final class CmsNavigation
                 $stored['show_phone'] = trim((string) $stored['phone']) !== '';
             }
             self::$cache = is_array($stored) && isset($stored['items']) ? array_merge(self::defaults(), $stored) : self::defaults();
-            self::ensureReviewsUnderAbout(self::$cache);
+            self::ensureAboutChildren(self::$cache);
         }
         return self::$cache;
     }
 
     /**
-     * Make sure customized menus also expose Reviews under About Us.
+     * Make sure customized menus expose Reviews, Contact Us, and Blog under About Us.
      *
      * @param array<string, mixed> $config
      */
-    private static function ensureReviewsUnderAbout(array &$config): void
+    private static function ensureAboutChildren(array &$config): void
     {
         if (!isset($config['items']) || !is_array($config['items'])) {
             return;
         }
+        $required = [
+            ['label' => 'Reviews', 'url' => '/reviews'],
+            ['label' => 'Contact Us', 'url' => '/contact'],
+            ['label' => 'Blog', 'url' => '/blog'],
+        ];
         $changed = false;
         foreach ($config['items'] as &$item) {
             if (!is_array($item) || ($item['key'] ?? '') !== 'about') {
                 continue;
             }
             $children = is_array($item['children'] ?? null) ? $item['children'] : [];
+            $parentPath = self::pathOf((string) ($item['url'] ?? ''));
+            $paths = [];
+            $filtered = [];
             foreach ($children as $child) {
-                if (is_array($child) && self::pathOf((string) ($child['url'] ?? '')) === '/reviews') {
-                    return;
+                if (!is_array($child)) {
+                    continue;
                 }
+                $childPath = self::pathOf((string) ($child['url'] ?? ''));
+                // Parent label already links to /about — drop the duplicate child.
+                if ($parentPath !== '' && $childPath === $parentPath) {
+                    $changed = true;
+                    continue;
+                }
+                $filtered[] = $child;
+                $paths[$childPath] = true;
             }
-            if ($children === []) {
-                $children = [
-                    ['label' => 'About Us', 'url' => '/about', 'visible' => true, 'new_tab' => false],
+            $children = $filtered;
+            foreach ($required as $link) {
+                if (isset($paths[$link['url']])) {
+                    continue;
+                }
+                $children[] = [
+                    'label' => $link['label'],
+                    'url' => $link['url'],
+                    'visible' => true,
+                    'new_tab' => false,
                 ];
-                if (trim((string) ($item['all_label'] ?? '')) === '') {
-                    $item['all_label'] = 'About Verma Accounting';
-                }
+                $changed = true;
             }
-            $children[] = ['label' => 'Reviews', 'url' => '/reviews', 'visible' => true, 'new_tab' => false];
             $item['children'] = $children;
-            $changed = true;
             break;
         }
         unset($item);
@@ -128,7 +142,7 @@ final class CmsNavigation
         try {
             (new SettingsRepository())->set(self::SETTING_KEY, $config);
         } catch (Throwable) {
-            // Non-fatal: defaults/render still include Reviews for this request.
+            // Non-fatal: defaults/render still include the About links for this request.
         }
     }
 
@@ -284,9 +298,14 @@ final class CmsNavigation
             }
             $children = [];
             foreach ($item['children'] ?? [] as $child) {
-                if ($show($child)) {
-                    $children[] = ['url' => $child['url'], 'title' => $child['label'], 'external' => !empty($child['new_tab'])];
+                if (!$show($child)) {
+                    continue;
                 }
+                // Parent label already links here — skip duplicate entries like "About Us" under About.
+                if ($path !== '' && self::pathOf((string) $child['url']) === $path) {
+                    continue;
+                }
+                $children[] = ['url' => $child['url'], 'title' => $child['label'], 'external' => !empty($child['new_tab'])];
             }
             if (($item['source'] ?? '') === 'submit_forms' && function_exists('site_submit_menu_forms')) {
                 foreach (site_submit_menu_forms() as $f) {
@@ -301,10 +320,15 @@ final class CmsNavigation
                 continue;
             }
             $nav[] = [
-                'type' => 'mega', 'id' => $item['key'], 'label' => $item['label'],
+                'type' => 'mega',
+                'id' => $item['key'],
+                'label' => $item['label'],
+                'url' => $urlLive ? (string) $item['url'] : '',
+                'external' => !empty($item['new_tab']),
                 'compact' => count($children) <= 4,
                 'items' => $children,
-                'all' => $urlLive ? ['url' => $item['url'], 'label' => $item['all_label'] !== '' ? $item['all_label'] : 'View all'] : null,
+                // Parent is already a link when $urlLive; no extra "View all" footer.
+                'all' => null,
             ];
         }
         $showPhone = !empty($config['show_phone']);

@@ -880,8 +880,14 @@ test('header menu: defaults, editing, hiding and validation', function () {
     CmsNavigation::restoreDefaults();
     $html = header_html();
     contains($html, 'aria-controls="sh-mega-services"', 'default services dropdown');
-    contains($html, 'href="/blog"', 'default blog link');
-    contains($html, 'href="/services" class="sh-mega-all"', 'view all link');
+    contains($html, 'href="/services" class="sh-link sh-trigger"', 'parent services link');
+    contains($html, 'href="/about" class="sh-link sh-trigger"', 'parent about link');
+    contains($html, 'href="/reviews"', 'default reviews link under About');
+    contains($html, 'href="/contact"', 'default contact link under About');
+    contains($html, 'href="/blog"', 'default blog link under About');
+    contains($html, 'href="/resources" class="sh-link"', 'resources as top-level link');
+    lacks($html, 'sh-mega-all', 'redundant view-all footer when parent is linked');
+    lacks($html, 'sh-mega-title">About Us', 'duplicate About Us under About dropdown');
 
     $items = CmsNavigation::get()['items'];
     $items[] = ['label' => 'Pricing', 'url' => '/pricing/', 'visible' => true, 'children' => []];
@@ -947,10 +953,11 @@ test('a page can have sub-pages and show them under it in the menu', function ()
     same([], CmsNavigation::place('/our-team/jane-doe', 'Jane Doe', CmsNavigation::topKeyFor('/our-team')));
     $html = header_html();
     contains($html, 'href="/our-team/jane-doe"', 'sub-page missing from dropdown');
-    contains($html, 'href="/our-team" class="sh-mega-all">Our Team', 'parent page not kept as the dropdown link');
+    contains($html, 'href="/our-team" class="sh-link sh-trigger"', 'parent page kept as the dropdown label link');
+    lacks($html, 'sh-mega-all', 'linked parent still shows view-all footer');
     same('top', CmsNavigation::placement('/our-team'));
     same([], CmsNavigation::place('/our-team', 'Our Team', 'top'), 'saving the parent again');
-    same(1, substr_count(header_html(), 'href="/our-team" class="sh-mega-all"'), 'parent duplicated');
+    same(1, substr_count(header_html(), 'href="/our-team" class="sh-link sh-trigger"'), 'parent duplicated');
     check(CmsNavigation::place('/our-team', 'Our Team', '') !== [], 'removing a page that heads a dropdown should explain');
 
     $repo->delete($childId);

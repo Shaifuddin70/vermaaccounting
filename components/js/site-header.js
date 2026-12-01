@@ -86,10 +86,22 @@
     var trigger = item.querySelector(".sh-trigger");
     if (!trigger) return;
 
-    trigger.addEventListener("click", function () {
+    trigger.addEventListener("click", function (e) {
+      var isLink = trigger.tagName === "A";
       var isOpen = item.classList.contains("is-open");
+
+      // Desktop hover menus: follow the parent link. Touch: first tap opens, second follows.
+      if (isLink && hoverMq.matches) {
+        return;
+      }
+      if (isLink && isOpen) {
+        return;
+      }
+      if (isLink) {
+        e.preventDefault();
+      }
       closeAll(item);
-      setOpen(item, hoverMq.matches ? true : !isOpen);
+      setOpen(item, !isOpen);
     });
 
     trigger.addEventListener("keydown", function (e) {
@@ -244,6 +256,8 @@
       }
       var group = link.closest(".sh-dgroup");
       if (group) {
+        var parent = group.querySelector(".sh-dparent");
+        if (parent) parent.classList.add("is-active");
         var toggle = group.querySelector(".sh-dtoggle");
         if (toggle) toggle.classList.add("is-active");
       }

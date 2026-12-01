@@ -30,10 +30,17 @@ $siteCrumbs = $siteCrumbs ?? CmsNavigation::breadcrumbs($canonicalPath);
               <li><a href="<?= e($item['url']) ?>" class="sh-link"<?= $siteLinkAttrs($item) ?>><?= e($item['label']) ?></a></li>
             <?php else: ?>
               <li class="sh-item">
-                <button type="button" class="sh-link sh-trigger" aria-expanded="false" aria-controls="sh-mega-<?= e($item['id']) ?>">
-                  <?= e($item['label']) ?>
-                  <i class="fas fa-chevron-down sh-caret" aria-hidden="true"></i>
-                </button>
+                <?php if (!empty($item['url'])): ?>
+                  <a href="<?= e($item['url']) ?>" class="sh-link sh-trigger" aria-expanded="false" aria-controls="sh-mega-<?= e($item['id']) ?>"<?= $siteLinkAttrs($item) ?>>
+                    <?= e($item['label']) ?>
+                    <i class="fas fa-chevron-down sh-caret" aria-hidden="true"></i>
+                  </a>
+                <?php else: ?>
+                  <button type="button" class="sh-link sh-trigger" aria-expanded="false" aria-controls="sh-mega-<?= e($item['id']) ?>">
+                    <?= e($item['label']) ?>
+                    <i class="fas fa-chevron-down sh-caret" aria-hidden="true"></i>
+                  </button>
+                <?php endif; ?>
                 <div class="sh-mega<?= !empty($item['compact']) ? ' sh-mega--compact' : '' ?>" id="sh-mega-<?= e($item['id']) ?>">
                   <div class="sh-mega-main">
                     <div class="sh-mega-grid">
@@ -111,10 +118,20 @@ $siteCrumbs = $siteCrumbs ?? CmsNavigation::breadcrumbs($canonicalPath);
           </a>
         <?php else: ?>
           <div class="sh-dgroup">
-            <button type="button" class="sh-dlink sh-dtoggle" aria-expanded="false" aria-controls="sh-d-<?= e($item['id']) ?>">
-              <span class="sh-dlabel"><?= e($item['label']) ?></span>
-              <i class="fas fa-chevron-down sh-caret" aria-hidden="true"></i>
-            </button>
+            <div class="sh-drow">
+              <?php if (!empty($item['url'])): ?>
+                <a href="<?= e($item['url']) ?>" class="sh-dlink sh-dparent"<?= $siteLinkAttrs($item) ?>>
+                  <span class="sh-dlabel"><?= e($item['label']) ?></span>
+                </a>
+              <?php else: ?>
+                <span class="sh-dlink sh-dparent sh-dparent--static">
+                  <span class="sh-dlabel"><?= e($item['label']) ?></span>
+                </span>
+              <?php endif; ?>
+              <button type="button" class="sh-dtoggle" aria-expanded="false" aria-controls="sh-d-<?= e($item['id']) ?>" aria-label="Show <?= e($item['label']) ?> links">
+                <i class="fas fa-chevron-down sh-caret" aria-hidden="true"></i>
+              </button>
+            </div>
             <div class="sh-dsub" id="sh-d-<?= e($item['id']) ?>" hidden>
               <?php foreach ($item['items'] as $sub): ?>
                 <a href="<?= e($sub['url']) ?>" class="sh-dsub-link"<?= $siteLinkAttrs($sub) ?>>
