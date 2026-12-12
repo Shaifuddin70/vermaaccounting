@@ -11,6 +11,7 @@ return [
     'h1' => 'How to Reconcile a Bank Statement: Checklist for Canadian Businesses',
     'excerpt' => 'How to reconcile a bank statement step by step: match ledger and bank activity, investigate differences, document adjustments, and keep books review-ready.',
     'body_html' => <<<'HTML'
+<p><strong>Also useful:</strong> <a href="/blog/bookkeeping-reconciliations-guide">Bookkeeping reconciliations guide</a> · <a href="/ottawa/bookkeeping-services">Ottawa bookkeeping services</a></p>
 <p>Learning how to reconcile a bank statement means comparing your accounting records with the bank statement for the same account and period. The goal is not simply to make the numbers agree. It is to explain every difference, record supported adjustments, and retain enough evidence for another person to follow your work—so banking transactions stay aligned with your ledger.</p>
 <p>This checklist is a practical bookkeeping control for Canadian businesses, freelancers, and administrators. It is not an official CRA form or prescribed Ontario template, but it can help identify problems before tax preparation or year-end.</p>
 

@@ -11,6 +11,7 @@ return [
     'h1' => 'T4 filing timeline for employers',
     'excerpt' => 'Clear timeline for employers to prepare, issue, and file T4 slips and the T4 Summary with the CRA, including electronic filing steps and safeguards.',
     'body_html' => <<<'HTML'
+<p><strong>Related guide:</strong> For the full prepare–review–submit steps, use the <a href="/blog/t4-filing-checklist-prepare-review-submit-t4-slips">T4 filing checklist</a>.</p>
 <p><strong>Direct answer:</strong> For most employers, T4 slips for employees and the T4 Summary filed with the CRA are due by the <strong>last day of February</strong> following the calendar year the amounts relate to (for example, 2025 slips are generally due by the last day of February 2026). Confirm the applicable tax year, any exceptions, and electronic-filing thresholds on the CRA page <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/completing-filing-information-returns.html" target="_blank" rel="noopener noreferrer">Completing and filing information returns</a> before you act. A qualified tax professional should re-check those rules for your filing season.</p>
 <p>Need help with pay runs, remittances, or year-end slips? See our <a href="/ontario/payroll-services">Ontario payroll services</a> or <a href="tel:+16133186478">call +1 (613) 318-6478</a>.</p>
 
@@ -100,7 +101,7 @@ return [
 
 <div class="blog-faq faq-container"><h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>When do I give T4 slips to employees and when must I file the T4 Summary with CRA?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>Give employees their T4 slips in time for them to file personal returns. File the T4 Summary and information returns with CRA by the official filing deadline. Confirm the exact dates and any changes each year in the CRA guidance on when to file information returns.</p></div></div><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>How do I file T4 slips and a T4 Summary electronically?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>Use CRA-certified payroll software or an approved transmitter to create and transmit files in the required format. Review the CRA guidance on filing information returns electronically for instructions on testing, file formats, and registration steps before you transmit.</p></div></div><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>What should I do if I miss the T4 filing deadline?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>File as soon as possible, issue corrected slips to employees, and reconcile all payroll remittances. Contact CRA or consult the Employers' Guide RC4120 for the correct amendment process and to understand next steps for reporting and potential penalties.</p></div></div><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>Do I have to file T4 slips electronically?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>Many employers must file electronically, and the CRA encourages electronic filing for accuracy and speed. Check the CRA electronic filing guidance to confirm whether your organization is required to file electronically or may file paper returns under specific conditions.</p></div></div><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>How can an accountant help with T4 corrections and audit-ready payroll records?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>An accountant or payroll service can perform year-end reconciliations, prepare and transmit CRA-compatible files, correct and reissue slips, and maintain documented records for audits. If you want professional assistance, Verma Accounting &amp; Financial Services offers payroll processing, T4 preparation, and electronic filing support with cloud-based recordkeeping and a free consultation to assess your needs; see Verma Accounting's personal tax service page for related information.</p>
 
-<p>Key takeaway for employers: start your year-end reconciliation early, validate employee data, and confirm your electronic filing setup well before the CRA deadline. If you prefer hands-on payroll support, contact <a href="https://vermaaccounting.ca/">Verma Accounting &amp; Financial Services</a> for a free consultation and secure, cloud-based payroll and T4 filing assistance.</p></div></div></div>
+<p>Key takeaway for employers: start year-end reconciliation early, validate employee data, and confirm electronic filing before the CRA deadline. Use the full <a href="/blog/t4-filing-checklist-prepare-review-submit-t4-slips">T4 filing checklist</a> for prepare–review–submit steps, or see <a href="/ontario/payroll-services">Ontario payroll services</a> if you want help with pay runs and year-end slips.</p></div></div></div>
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-08-29 12:00:00',
@@ -132,25 +133,25 @@ HTML,
     ],
     'related' => [
         [
-            'path' => '/blog/prepare-audit-support-documentation-cra-tax-audit',
-            'title' => 'How do you prepare audit support documentation for a CRA tax audit?',
-            'excerpt' => 'Step-by-step checklist to assemble audit support documentation for a CRA tax audit: folder and file naming templates, secure delivery methods, verification.',
+            'path' => '/blog/t4-filing-checklist-prepare-review-submit-t4-slips',
+            'title' => 'T4 Filing Checklist: Prepare, Review, and Submit',
+            'excerpt' => 'Reconcile payroll, review slips, deliver employee copies, file with the CRA, and retain complete records.',
             'featured_image_url' => '',
-            'published_at' => '2026-08-31 12:00:00',
+            'published_at' => '2026-12-12 12:00:00',
         ],
         [
-            'path' => '/blog/cra-business-number-setup-guide-ontario',
-            'title' => 'CRA business number setup guide for Ontario businesses',
-            'excerpt' => 'Step-by-step CRA business number setup guide for Ontario: copyable checklist, Business Registration Online steps, RC1 fallback, My Business Account linking.',
+            'path' => '/blog/t4-filing-process-employer-review-checklist',
+            'title' => 'T4 filing process for Canadian employers',
+            'excerpt' => 'Employer review checklist for the T4 process before year-end filing.',
             'featured_image_url' => '',
-            'published_at' => '2026-08-30 12:00:00',
+            'published_at' => '2026-12-12 12:00:00',
         ],
         [
-            'path' => '/blog/financial-statements-explained',
-            'title' => 'How can financial statements explained help Canadian small business owners?',
-            'excerpt' => 'Financial statements explained: what balance sheets, income statements, cash flow and notes show, and why they matter for Canadian small businesses.',
+            'path' => '/ontario/payroll-services',
+            'title' => 'Payroll services for Ontario businesses',
+            'excerpt' => 'Pay runs, remittance support, ROEs, and T4 coordination for employers.',
             'featured_image_url' => '',
-            'published_at' => '2026-08-28 12:00:00',
+            'published_at' => '2026-12-12 12:00:00',
         ],
     ],
     'city_name' => '',
@@ -161,6 +162,6 @@ HTML,
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',
-        'canonical' => 'http://vermaaccounting.host/blog/t4-filing-timeline',
+        'canonical' => 'https://vermaaccounting.ca/blog/t4-filing-timeline',
     ],
 ];

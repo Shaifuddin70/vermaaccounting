@@ -11,6 +11,7 @@ return [
     'h1' => 'Understanding the T4 Filing Process for Canadian Employers',
     'excerpt' => 'Follow the T4 filing process from payroll records to employee copies, with review steps, reconciliation checks, and guidance on getting support.',
     'body_html' => <<<'HTML'
+<p><strong>Related guide:</strong> Pair this process overview with the detailed <a href="/blog/t4-filing-checklist-prepare-review-submit-t4-slips">T4 filing checklist</a>.</p>
 <p>The T4 filing process moves from organized payroll records to reviewed employee slips, an employer summary, submission, and employee copies. A careful workflow helps employers identify incomplete information, unexplained adjustments, or totals that do not agree before the information is finalized.</p>
 <p>This article explains what to prepare, what to verify at each stage, and when payroll or T4 filing support may be useful. It does not replace current authoritative requirements for deadlines, penalties, filing thresholds, or specialized tax treatment.</p>
 
@@ -137,7 +138,7 @@ return [
 
 <h2>Make the next T4 filing review deliberate and documented</h2>
 <p>A reliable T4 filing process starts before slips are prepared. Organize payroll records, confirm employee and employer information, reconcile totals, review every slip against source records, and retain evidence of submission and employee distribution. Resolve unexplained discrepancies before treating the file as complete.</p>
-<p>If your business needs help with payroll processing, deductions, organized records, or T4 filings, contact <a href="https://vermaaccounting.ca/">Verma Accounting &amp; Financial Services</a> to discuss a consultation.</p>
+<p>Use the detailed <a href="/blog/t4-filing-checklist-prepare-review-submit-t4-slips">T4 filing checklist</a> for slip preparation and CRA submission. For ongoing payroll processing and remittance support, see <a href="/ontario/payroll-services">Ontario payroll services</a> or <a href="/contact">request a consultation</a>.</p>
 HTML,
     'author_name' => 'Verma Accounting & Financial Services',
     'published_at' => '2026-09-17 12:00:00',
@@ -192,6 +193,6 @@ HTML,
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',
-        'canonical' => 'http://vermaaccounting.host/blog/t4-filing-process-employer-review-checklist',
+        'canonical' => 'https://vermaaccounting.ca/blog/t4-filing-process-employer-review-checklist',
     ],
 ];

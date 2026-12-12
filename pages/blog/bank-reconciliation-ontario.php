@@ -11,6 +11,7 @@ return [
     'h1' => 'Bank reconciliation Ontario explained',
     'excerpt' => 'Clear, jurisdiction-aware explanation of bank reconciliation in Ontario with a copy-ready template, checklist, common fixes, platform notes, and next steps.',
     'body_html' => <<<'HTML'
+<p><strong>Related guide:</strong> Use the practical <a href="/blog/bank-reconciliation-checklist-canadian-businesses">bank reconciliation checklist</a> for the control steps.</p>
 <h2 id="what-bank-reconciliation-means-and-why-it-matters">What bank reconciliation means and why it matters</h2>
 
 <p>Bank reconciliation is the process of comparing the transactions recorded in your accounting records with the transactions on your bank statement to confirm that the balances match and to surface missing payments or bookkeeping errors. The immediate goal is a reconciled bank balance that both your ledger and the bank statement agree on. For a concise technical description of the mechanics and purpose of reconciliation see the Microsoft guidance on reconciling bank accounts.</p>
@@ -161,7 +162,7 @@ return [
 
 <p>References: Microsoft documentation on reconciling bank accounts (Reconcile bank accounts - Business Central | Microsoft Learn), the Ontario guide for collection agencies (<a href="https://www.ontario.ca/page/guide-collection-agencies" target="_blank" rel="nofollow noopener noreferrer">guide collection agencies</a>) and an Ontario sample reconciliation schedule (<a href="https://files.ontario.ca/mpbsd-cpo-rb/mpbsd-cdssa-registrars-bulletin-june-1-1992-en-2023-08-18.pdf" target="_blank" rel="nofollow noopener noreferrer">ontario.ca PDF</a>) provide the foundation for the formats and compliance notes above.</p>
 
-<p><a href="https://vermaaccounting.ca/bookkeeping">Verma Accounting bookkeeping services</a></p></div></div></div><section class="next-step"><h2 id="contact-verma-accounting-financial-services">Talk with Verma Accounting &amp; Financial Services</h2><p>Contact <a href="https://vermaaccounting.ca/">Verma Accounting &amp; Financial Services</a> to ask about the next step and confirm which options fit your needs.</p></section>
+<p><a href="https://vermaaccounting.ca/bookkeeping">Verma Accounting bookkeeping services</a></p></div></div></div><section class="next-step"><h2 id="contact-verma-accounting-financial-services">Talk with Verma Accounting &amp; Financial Services</h2><p>For a step-by-step control checklist, use <a href="/blog/bank-reconciliation-checklist-canadian-businesses">How to reconcile a bank statement</a>. If reconciliations are behind, see <a href="/ottawa/bookkeeping-services">Ottawa bookkeeping services</a> or <a href="/contact">request a quote</a>.</p></section>
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-08-26 12:00:00',
@@ -222,6 +223,6 @@ HTML,
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',
-        'canonical' => 'http://vermaaccounting.host/blog/bank-reconciliation-ontario',
+        'canonical' => 'https://vermaaccounting.ca/blog/bank-reconciliation-ontario',
     ],
 ];

@@ -11,6 +11,7 @@ return [
     'h1' => 'T4 Filing Checklist: How to Prepare, Review, and Submit T4 Slips',
     'excerpt' => 'Follow this T4 filing checklist to reconcile payroll, review slips, deliver employee copies, file with the CRA, and retain complete records.',
     'body_html' => <<<'HTML'
+<p><strong>Also useful:</strong> <a href="/blog/t4-filing-timeline">T4 filing timeline</a> · <a href="/ontario/payroll-services">Ontario payroll services</a></p>
 <p>A reliable T4 filing starts before the slips are created. Close and reconcile your year-end payroll, verify employee information, prepare the T4 slips and T4 Summary, complete a documented review, deliver slips to employees, and confirm the CRA submission.</p>
 <p>Current CRA instructions for the applicable remuneration year take priority, particularly for taxable benefits, unusual deductions, amended information, or other non-standard payroll circumstances. A T4 slip reports remuneration paid by an employer to an employee during a calendar year, subject to the CRA's applicable conditions. <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/completing-filing-information-returns/t4-information-employers/t4-slip.html" target="_blank" rel="nofollow noopener noreferrer">Review the CRA's T4 slip guidance</a> before finalizing your process.</p>
 <h2 id="quick-summary">Quick summary</h2><figure class="blog-content-image"><img decoding="async" src="https://uplift-ai-images.b-cdn.net/blog-pipeline-v2/af31b639-5b6a-488e-b96e-d55472806114/b689a796-bd7e-48a4-80fa-25fc726db3ba.png" alt="Payroll reconciliation worksheet beside calculator and year-end records" width="1200" height="1024" loading="lazy"></figure>
@@ -118,6 +119,6 @@ HTML,
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',
-        'canonical' => 'http://vermaaccounting.host/blog/t4-filing-checklist-prepare-review-submit-t4-slips',
+        'canonical' => 'https://vermaaccounting.ca/blog/t4-filing-checklist-prepare-review-submit-t4-slips',
     ],
 ];

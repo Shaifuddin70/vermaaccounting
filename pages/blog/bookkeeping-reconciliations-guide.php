@@ -11,6 +11,7 @@ return [
     'h1' => 'A Practical Guide to Bookkeeping Reconciliations Guide',
     'excerpt' => 'Explore bookkeeping reconciliations guide with practical guidance, key questions, and clear next steps before you contact a provider or make a decision.',
     'body_html' => <<<'HTML'
+<p><strong>Related guide:</strong> For bank accounts specifically, use the <a href="/blog/bank-reconciliation-checklist-canadian-businesses">bank reconciliation checklist</a>.</p>
 <p>Reconciliations are the backbone of trustworthy books. They connect what third parties say you owe or have collected (banks, card processors, lenders, vendors, payroll providers) with what your general ledger (GL) shows. Done well, reconciliations prevent small posting errors from snowballing into misstated financial statements, cash surprises, or year‑end delays.</p>
   <p>Important limitation: This guide is for general information only. It is not accounting, tax, or legal advice. For your specific situation, consult a qualified professional.</p>
 
@@ -263,6 +264,6 @@ HTML,
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',
-        'canonical' => 'http://vermaaccounting.host/blog/bookkeeping-reconciliations-guide',
+        'canonical' => 'https://vermaaccounting.ca/blog/bookkeeping-reconciliations-guide',
     ],
 ];

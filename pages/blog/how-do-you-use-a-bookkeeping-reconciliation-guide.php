@@ -11,6 +11,7 @@ return [
     'h1' => 'How do you use a bookkeeping reconciliation guide?',
     'excerpt' => 'Step-by-step bookkeeping reconciliation guide for Ontario small businesses: monthly workflow, troubleshooting, QuickBooks/Xero tips, and a checklist.',
     'body_html' => <<<'HTML'
+<p><strong>Related guide:</strong> Start with the <a href="/blog/bank-reconciliation-checklist-canadian-businesses">bank reconciliation checklist</a> before expanding to other accounts.</p>
 <p>Bank reconciliation is the monthly check that makes sure the cash numbers in your books match the bank’s records. When done correctly it catches timing differences, bookkeeping mistakes, and signs of fraud before they become larger problems. For a straightforward explanation of what reconciliation is and why it matters, see the Hivebooks guide and QuickBooks Canada’s guide. For a worked stepwise method and checklist, consult the BookkeepingFlow resource.</p>
 
 <h2 id="why-reconcile-your-bank-accounts-and-how-often-to-run-reconciliation">Why reconcile your bank accounts and how often to run reconciliation</h2>
@@ -138,7 +139,7 @@ return [
 
 <div class="blog-faq faq-container"><h2 id="frequently-asked-questions">Frequently asked questions</h2><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>How often should I reconcile my business bank account?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>Monthly is the minimum for most small businesses. Reconcile weekly if you have frequent transactions or reconcile each payroll cycle when payroll is material to your cash flow.</p></div></div><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>What do I do with uncleared cheques and outstanding deposits?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>List them as reconciling items on your working paper and monitor clearance in the next statement period. Do not write off uncleared items unless you have evidence the item was voided, cancelled, or reversed.</p></div></div><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>Can I reconcile accounts if my bank feed is missing transactions?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>Yes. Import a PDF bank statement and match manually, or re-establish the feed. Always attach copies of the bank statement lines used to reconcile those items for audit evidence.</p></div></div><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>Will reconciling prevent a CRA audit or guarantee there are no errors?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>No. Reconciliation reduces the risk of errors and strengthens your audit trail, but it does not guarantee you will avoid an audit. It does make responding to a CRA inquiry simpler because you keep audit-ready records.</p></div></div><div class="faq-item"><button type="button" class="faq-question" onclick="toggleFAQ(this)"><span>What information should I have ready before I ask an accountant for help?</span><i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="faq-answer"><p>Provide your bank statement, reconciliation report, trial balance, and supporting source documents (deposit slips, invoices, and payroll reports). That will help the accountant diagnose issues quickly.</p>
 
-<p>If you would like Verma Accounting &amp; Financial Services to review a reconciliation or provide a free consultation on bookkeeping and audit-ready records, visit <a href="https://vermaaccounting.ca/">Verma Accounting &amp; Financial Services</a> or the firm’s <a href="https://vermaaccounting.ca/bookkeeping">bookkeeping page</a>.</p></div></div></div>
+<p>Start with the <a href="/blog/bank-reconciliation-checklist-canadian-businesses">bank reconciliation checklist</a> for the control steps, then use <a href="/blog/bookkeeping-reconciliations-guide">bookkeeping reconciliations guide</a> for broader account types. For catch-up or monthly support, see <a href="/ottawa/bookkeeping-services">Ottawa bookkeeping services</a>.</p></div></div></div>
 HTML,
     'author_name' => 'Verma Accounting & Financial Services',
     'published_at' => '2026-08-18 12:00:00',
@@ -196,6 +197,6 @@ HTML,
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',
-        'canonical' => 'http://vermaaccounting.host/blog/how-do-you-use-a-bookkeeping-reconciliation-guide',
+        'canonical' => 'https://vermaaccounting.ca/blog/how-do-you-use-a-bookkeeping-reconciliation-guide',
     ],
 ];

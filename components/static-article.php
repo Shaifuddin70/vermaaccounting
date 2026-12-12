@@ -79,8 +79,14 @@ $body = (string) preg_replace('#<figure[^>]*recovery-inline-image[^>]*>\s*</figu
             <div class="blog-aside-card blog-aside-card--cta">
               <span class="blog-aside-eyebrow">Next step</span>
               <h2>Need help with your books or taxes?</h2>
-              <p>Verma Accounting supports individuals and businesses across Ontario with clear, CRA-ready guidance.</p>
-              <a href="/contact" class="cta-button primary">Book a consultation</a>
+              <p>Tell us what you need and get a clear scope and quote. Free 30-minute consultation.</p>
+              <a
+                class="cta-button primary"
+                href="https://calendly.com/vermaaccounting-info/30min"
+                target="_blank"
+                rel="noopener"
+                data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book a free accounting consultation</a>
+              <a href="/contact" class="cta-button secondary">Request a quote</a>
               <a href="<?= e(company_phone_href()) ?>" class="cta-button orange"><i class="fas fa-phone" aria-hidden="true"></i> <?= e(company_phone()) ?></a>
             </div>
             <div class="blog-aside-card">
