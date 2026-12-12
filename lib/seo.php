@@ -492,8 +492,8 @@ function seo_local_business_schema(): array
         'aggregateRating' => $aggregateRating,
         'geo' => [
             '@type' => 'GeoCoordinates',
-            'latitude' => 45.2691,
-            'longitude' => -75.7518,
+            'latitude' => 45.4429942,
+            'longitude' => -75.519832,
         ],
         'contactPoint' => [
             [

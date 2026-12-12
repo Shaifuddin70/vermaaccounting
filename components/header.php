@@ -67,9 +67,9 @@ if (isset($seoCanonicalPath) && is_string($seoCanonicalPath) && $seoCanonicalPat
 
   <!-- Additional SEO Meta Tags -->
   <meta name="geo.region" content="CA-ON" />
-  <meta name="geo.placename" content="Nepean, Ontario" />
-  <meta name="geo.position" content="45.2691;-75.7518" />
-  <meta name="ICBM" content="45.2691, -75.7518" />
+  <meta name="geo.placename" content="Ottawa, Ontario" />
+  <meta name="geo.position" content="45.4429942;-75.519832" />
+  <meta name="ICBM" content="45.4429942, -75.519832" />
   <meta name="author" content="Verma Accounting & Financial Services" />
   <link rel="me" href="<?= e(company_phone_href()) ?>" />
   <link rel="me" href="<?= e(company_email_href()) ?>" />
