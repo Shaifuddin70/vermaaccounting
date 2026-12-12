@@ -4956,6 +4956,11 @@ a .services-title:hover {
 .home-reviews-footer-link {
   margin-top: 1.1rem;
   text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem 0.7rem;
 }
 
 .home-reviews-footer-link a {
@@ -4970,6 +4975,10 @@ a .services-title:hover {
 .home-reviews-footer-link a:hover {
   color: #174ea6;
   text-decoration: underline;
+}
+
+.home-reviews-footer-sep {
+  color: #94a3b8;
 }
 
 .reviews-page-section {
