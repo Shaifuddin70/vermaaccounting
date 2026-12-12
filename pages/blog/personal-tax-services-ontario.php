@@ -138,7 +138,7 @@ return [
   <p><em>Important: This article is for general information only. It is not tax, legal, or financial advice. For guidance about your specific situation, speak with a qualified professional.</em></p>
 
   <h2 id="next-steps">Next steps</h2>
-  <p>If you’re ready to evaluate options for personal tax services in Ontario, shortlist providers using the comparison questions above, gather your core documents, and set expectations for communication and timelines. To explore your next step with a professional firm, visit Verma Accounting &amp; Financial Services at <a href="https://vermaaccounting.ca/">https://vermaaccounting.ca/</a>.</p>
+  <p>If you’re ready to evaluate personal tax help in Ontario, gather your slips and use our <a href="/personal-tax">Ottawa personal tax preparation</a> checklist and quote path, or <a href="/contact">request a free consultation</a>.</p>
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-07-24 12:00:00',

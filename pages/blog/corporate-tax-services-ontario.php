@@ -149,7 +149,7 @@ return [
   <p>Cloud tools centralize documents, improve status visibility, and reduce email attachments. With structured folders and access controls, your team and provider can collaborate in real time, which tends to shorten review cycles and improve documentation quality.</p>
 
   <h2 id="next-steps">Next steps</h2>
-  <p>If you’re ready to streamline your year‑end and want a clear, documented process for corporate tax services Ontario, your next move is simple: shortlist providers, align on scope and timelines, and set up a shared, well‑labeled workspace before your fiscal year‑end. For a factual next step, visit Verma Accounting &amp; Financial Services to request a consultation: <a href="https://vermaaccounting.ca/">https://vermaaccounting.ca/</a>.</p>
+  <p>If you’re ready to streamline year-end, start with our <a href="/ottawa/corporate-tax-accountant">Ottawa corporate tax accountant</a> page for T2 process, documents, and quote factors, or <a href="/contact">request a free consultation</a>.</p>
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-07-25 12:00:00',

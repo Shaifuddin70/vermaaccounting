@@ -114,7 +114,7 @@ return [
 
 <p>For hands-on registration help and CRA business number setup, contact Verma Accounting &amp; Financial Services at our business registration page <a href="https://vermaaccounting.ca/business-registration">business registration</a>.</p>
 
-<p>Need help now? Verma Accounting &amp; Financial Services can review your situation and register you with the CRA when appropriate. Visit our website to start a free consultation <a href="https://vermaaccounting.ca/">Verma Accounting &amp; Financial Services</a>.</p></div></div></div>
+<p>Need help now? Review <a href="/ottawa/gst-hst-filing">Ottawa GST/HST filing support</a> for registration and filing next steps, or <a href="/contact">request a free consultation</a>.</p></div></div></div>
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-08-06 12:00:00',

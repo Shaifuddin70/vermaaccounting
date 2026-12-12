@@ -10,16 +10,18 @@ include 'components/header.php';
     <div class="container">
       <div class="row align-items-center">
         <div class="col-lg-6 order-lg-last">
-          <div class="img-box scroll-animate-right"><img src="/images/rishab-verma-3.jpg" alt="Rishab Verma" /></div>
+          <div class="img-box scroll-animate-right"><img src="/images/rishab-verma-3.jpg" alt="Rishabh Verma" /></div>
         </div>
         <div class="col-lg-6">
           <h1 class="section-title">Personal tax preparation in Ottawa</h1>
-          <p>We prepare and file personal income tax returns for Ottawa and Nepean residents, with remote support available elsewhere in Canada. Tell us your situation — employment, self-employment, rental, student, newcomer, or retiree — and we will confirm documents, deductions to review, and next steps.</p>
+          <p>We prepare and file personal income tax returns for Ottawa and Nepean residents, with remote support available elsewhere in Canada. Tell us your situation — employment, self-employment, rental, student, newcomer, or retiree — and we will confirm documents, deductions to review, scope, and a clear quote.</p>
+          <p><strong>First contact stays simple:</strong> no SIN or tax slips required on the public enquiry form. Secure intake and document upload are used only after we confirm the engagement.</p>
           <div class="cta-buttons left">
-            <a href="<?= e(company_phone_href()) ?>" class="cta-button primary"><i class="fas fa-phone" aria-hidden="true"></i> Call <?= e(company_phone()) ?></a>
-            <a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Book free 30-min consultation</a>
-            <a href="/contact" class="cta-button orange">Request a quote</a>
+            <a class="cta-button primary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Book a free accounting consultation</a>
+            <a href="<?= e(company_phone_href()) ?>" class="cta-button secondary"><i class="fas fa-phone" aria-hidden="true"></i> Call <?= e(company_phone()) ?></a>
+            <a href="/contact" class="cta-button orange">Request a personal tax quote</a>
           </div>
+          <p class="mt-3 mb-0">Self-employed and need books cleaned up first? See <a href="/ottawa/bookkeeping-services">Ottawa bookkeeping services</a>.</p>
         </div>
       </div>
     </div>
@@ -27,17 +29,19 @@ include 'components/header.php';
 
   <section class="common-section">
     <div class="container">
-      <h2 class="section-title">Simple document checklist</h2>
-      <p>Bring what applies to you. Do not upload SINs or tax slips through the public enquiry form — use the secure intake or document upload after we confirm your engagement.</p>
+      <h2 class="section-title">Preparation checklist</h2>
+      <p>Bring what applies to you. Use this list for your consultation — do not upload SINs or tax slips through the public enquiry form.</p>
       <ul class="ul-list">
         <li>Government ID and personal details for the return</li>
-<li>T4, T4A, T4E, T5, T3, T5008, and other slips you received</li>
+        <li>T4, T4A, T4E, T5, T3, T5008, and other slips you received</li>
         <li>RRSP / FHSA contribution receipts</li>
         <li>Tuition (T2202), medical, childcare, donation, and moving receipts if claiming</li>
         <li>Rental or self-employment income and expense summaries</li>
         <li>Prior-year notice of assessment if available</li>
       </ul>
-      <p>Existing clients can continue through <a href="/tax-intake">tax intake</a> or <a href="/submit-documents">document upload</a> when directed.</p>
+      <p><a href="/contact" class="cta-button primary">Request a quote with this checklist</a>
+      <a href="/blog/personal-tax-filing-checklist" class="cta-button secondary">Full personal tax checklist</a></p>
+      <p class="mt-3 mb-0">Existing clients can continue through <a href="/tax-intake">tax intake</a> or <a href="/submit-documents">document upload</a> when directed.</p>
     </div>
   </section>
 
@@ -45,11 +49,11 @@ include 'components/header.php';
     <div class="container">
       <div class="cta-appointment-content">
         <div class="cta-text">
-          <span class="cta-prefix">Looking for help with</span>
+          <span class="cta-prefix">Ready for a clear personal tax quote?</span>
           <span id="typing-text">Personal Tax?</span>
         </div>
         <div class="cta-action">
-          <a class="appointment-button" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1'});return false;"><i class="fas fa-calendar-alt"></i> Book an Appointment</a>
+          <a class="appointment-button" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Book a free accounting consultation</a>
         </div>
       </div>
     </div>
@@ -66,12 +70,12 @@ include 'components/header.php';
         </div>
         <div class="col-lg-6">
           <div class="scroll-animate-left">
-            <h2 class="section-title">Professional Personal Tax Services</h2>
+            <h2 class="section-title">What personal tax preparation includes</h2>
             <p>
-              Prepare personal tax returns with full CRA compliance, maximizing eligible deductions and credits to ensure accurate filings and optimized refunds. We know the tax code inside and out.
+              We prepare personal income tax returns with CRA-compliant reporting, review eligible deductions and credits that apply to your situation, and explain the filing next steps before anything is submitted.
             </p>
             <p>
-              Our personal tax services ensure you get every credit and deduction you're entitled to, while maintaining full compliance with CRA regulations. Let us handle the complexity so you can enjoy peace of mind.
+              The goal is an accurate return you understand — not inflated promises. Refund amounts and timing depend on your slips, credits, and CRA processing.
             </p>
           </div>
         </div>
@@ -126,7 +130,7 @@ include 'components/header.php';
             </p>
             <ul class="ul-list">
               <li><strong>Expert Tax Preparers:</strong> Our team consists of experienced tax professionals with extensive knowledge of Canadian tax laws, CRA requirements, and all available credits and deductions.</li>
-              <li><strong>Maximum Refund Optimization:</strong> We strategically identify and optimize all eligible tax credits and deductions including medical expenses, charitable donations, tuition credits, RRSP contributions, and more.</li>
+              <li><strong>Credits and deductions review:</strong> We check common items that may apply — such as medical expenses, donations, tuition, RRSP/FHSA contributions, and employment or self-employment costs — based on the records you provide.</li>
               <li><strong>Electronic Filing:</strong> We file personal returns electronically with the CRA using the firm’s professional e-filing process (distinct from individual NETFILE). Confirm the exact filing method for your return during consultation.</li>
               <li><strong>CRA Representation:</strong> We professionally handle all correspondence with the Canada Revenue Agency on your behalf, including responding to notices and representing you during audits.</li>
             </ul>
@@ -303,7 +307,7 @@ include 'components/header.php';
           <i class="fas fa-chevron-down"></i>
         </button>
         <div class="faq-answer">
-          <p>Personal tax returns are due by April 30th each year. If you or your spouse are self-employed, the deadline is June 15th, but any taxes owing are still due by April 30th. We recommend filing early to maximize your refund.</p>
+          <p>Personal tax returns are generally due by April 30 each year. If you or your spouse are self-employed, the filing deadline is often June 15, but any taxes owing are still typically due by April 30. Confirm current CRA dates for your tax year during consultation.</p>
         </div>
       </div>
 

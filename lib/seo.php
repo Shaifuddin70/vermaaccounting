@@ -29,8 +29,8 @@ function seo_meta_for_path(string $path): array
             'description' => 'Stress-free payroll for Ontario businesses: accurate pay runs, remittances, and year-end T4s handled by experienced payroll professionals.',
         ],
         '/personal-tax' => [
-            'title' => 'Personal Tax Preparation in Ottawa | Verma Accounting',
-            'description' => 'Personal tax preparation for Ottawa and Nepean residents, with remote help across Canada. Call 613-318-6478 or book a free consultation.',
+            'title' => 'Personal Tax Preparation Ottawa | Verma Accounting',
+            'description' => 'Personal tax preparation for Ottawa and Nepean. Clear document checklist, quote request, and free consultation. Sensitive intake stays separate from first contact.',
         ],
         '/corporate-tax' => [
             'title' => 'Corporate Tax Filing in Ontario | Verma Accounting',
