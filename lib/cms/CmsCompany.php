@@ -30,10 +30,10 @@ final class CmsCompany
             'company_phone' => '+1 (613) 318-6478',
             'company_email' => 'info@vermaaccounting.ca',
             'company_hours' => 'Mon – Sun: 9:00 AM – 6:00 PM',
-            'company_street' => 'Les Emmerson Drive',
-            'company_city' => 'Nepean',
+            'company_street' => 'Vennecy Tsse.',
+            'company_city' => 'Ottawa',
             'company_region' => 'ON',
-            'company_postal_code' => 'K2J 7L6',
+            'company_postal_code' => 'K1W 0N3',
             'company_country' => 'CA',
         ];
         $urls = [
@@ -143,7 +143,7 @@ final class CmsCompany
         ];
     }
 
-    /** One line, e.g. "Les Emmerson Drive, Nepean, ON K2J 7L6". */
+    /** One line, e.g. "Vennecy Tsse., Ottawa, ON K1W 0N3". */
     public static function addressLine(): string
     {
         $a = self::address();

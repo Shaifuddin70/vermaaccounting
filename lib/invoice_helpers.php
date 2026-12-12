@@ -355,8 +355,8 @@ function invoice_company_defaults(): array
 {
     return [
         'name' => 'Verma Accounting and Financial Services',
-        'street' => 'Vennecy Terrace',
-        'city_line' => 'Orleans, Ontario K1W0N3',
+        'street' => 'Vennecy Tsse.',
+        'city_line' => 'Ottawa, ON K1W 0N3',
         'country' => 'Canada',
         'phone' => '6133186478',
         'website' => 'www.vermaaccounting.ca',
