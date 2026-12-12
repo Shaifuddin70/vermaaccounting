@@ -202,7 +202,7 @@ return [
   
 
 
-<section class="next-step"><h2 id="next-step">A practical next step</h2><p>To discuss the options that apply to your situation, contact <a href="https://vermaaccounting.ca/">Verma Accounting &amp; Financial Services</a> and request the relevant details before moving forward.</p></section>
+<section class="next-step"><h2 id="next-step">A practical next step</h2><p>If reconciliations are behind or you want them handled as part of a monthly close, see <a href="/ottawa/bookkeeping-services">monthly and catch-up bookkeeping in Ottawa</a> or <a href="/contact">request a consultation</a>.</p></section>
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-07-20 12:00:00',

@@ -44,7 +44,7 @@ return [
 <h2>Conclusion: Use the checklist to choose your next step</h2>
 <p>This seven-point corporate tax filing checklist creates an orderly path: establish the filing period, assemble records, reconcile accounts, review statements, assess tax treatment, confirm Ontario considerations, and complete a documented final review. It does not replace current CRA instructions or fact-specific tax advice, but it helps identify what is ready and what needs attention.</p>
 <p>Self-preparation may be reasonable when books are current, reconciliations are complete, transactions are straightforward, and the owner is comfortable with T2 requirements. Coordinated support may be appropriate when records are incomplete, payroll or GST/HST information does not agree, shareholder transactions are difficult to classify, or unusual activity requires closer review.</p>
-<p>Verma Accounting &amp; Financial Services provides corporate tax filing, bookkeeping, financial accounting, and secure cloud-based remote support across Ontario and Canada. <a href="https://vermaaccounting.ca/contact">Request a free consultation</a> to discuss your corporation’s filing needs.</p>
+<p>For T2 year-end preparation in the National Capital Region, see our <a href="/ottawa/corporate-tax-accountant">Ottawa corporate tax accountant</a> page for documents, process, and quote next steps, or <a href="/contact">request a free consultation</a>.</p>
 HTML,
     'author_name' => 'Verma Accounting & Financial Services',
     'published_at' => '2026-09-02 12:00:00',
