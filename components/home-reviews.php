@@ -6,7 +6,8 @@ if (!class_exists('ReviewRepository')) {
 }
 
 $reviewRepo = new ReviewRepository();
-$homeReviews = $reviewRepo->publishedForHome(100);
+// Keep the homepage light: a small carousel sample, with the full set on /reviews.
+$homeReviews = $reviewRepo->publishedForHome(12);
 if ($homeReviews === []) {
     return;
 }
@@ -66,7 +67,9 @@ $googleUrl = review_google_business_url();
       </div>
 
       <div class="home-reviews-footer-link">
-        <a href="/reviews">Browse all <?= (int) $reviewCount ?> reviews <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="/reviews">See all <?= (int) $reviewCount ?> reviews <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <span class="home-reviews-footer-sep" aria-hidden="true">·</span>
+        <a href="/contact">Request a quote</a>
       </div>
     </div>
   </div>

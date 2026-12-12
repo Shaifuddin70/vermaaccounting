@@ -36,9 +36,10 @@ final class ReviewRepository
     }
 
     /** @return list<array<string, mixed>> */
-    public function publishedForHome(int $limit = 50): array
+    public function publishedForHome(int $limit = 12): array
     {
-        return $this->all(null, true, max(1, min(100, $limit)), 0);
+        // Homepage carousel only — full catalog stays on /reviews.
+        return $this->all(null, true, max(1, min(24, $limit)), 0);
     }
 
     public function find(int $id): ?array
