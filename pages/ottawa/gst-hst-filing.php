@@ -8,17 +8,22 @@ return [
     'template' => 'industry',
     'title' => 'GST/HST filing services in Ottawa',
     'h1' => 'GST/HST filing services in Ottawa',
-    'excerpt' => 'Filing and remittance support for Ottawa businesses: periods, reconciliations, documents, and quote factors.',
+    'excerpt' => 'GST/HST filing for Ottawa businesses — including overdue periods. Reconcile invoices, review a draft, then file with clear remittance notes.',
     'body_html' => <<<'HTML'
 <div class="container industry-cms">
-<p>Verma Accounting helps Ottawa businesses prepare GST/HST returns that match sales records and expense invoices for the correct CRA period. This page distinguishes filing support from remittance responsibility and explains what you bring.</p>
+<p>Verma Accounting helps Ottawa businesses prepare GST/HST returns that match sales records and expense invoices for the correct CRA period — including catch-up for overdue periods when books and invoices can be reconciled. This page distinguishes filing support from remittance responsibility and explains what you bring.</p>
+<p><strong>Next step:</strong> <a href="/contact">Discuss your GST/HST filing</a> or <a href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">book a free accounting consultation</a>.</p>
 
 <h2>Who this is for</h2>
 <ul>
 <li>Ottawa registrants filing monthly, quarterly, or annually</li>
 <li>Businesses whose books and prior returns do not agree</li>
-<li>Owners with overdue periods who need an organized catch-up plan</li>
+<li>Owners with overdue periods who need an organized catch-up plan before the next CRA deadline</li>
+<li>Businesses that already keep books and need filing preparation only</li>
 </ul>
+
+<h2>Overdue or catch-up periods</h2>
+<p>When periods are late, we start with CRA notices, the last return filed, and available sales/purchase records. We list gaps before drafting so you know what can be filed now versus what needs missing invoices first. Catch-up is quoted by the number of periods and record condition — not as an open-ended cleanup.</p>
 
 <h2>What filing support includes</h2>
 <ul>
@@ -72,7 +77,7 @@ return [
 </ul>
 
 <p><a class="cta-button primary" href="tel:+16133186478">Call +1 (613) 318-6478</a>
-<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book free 30-min consultation</a>
+<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book a free accounting consultation</a>
 <a class="cta-button orange" href="/contact">Discuss my GST/HST filing</a></p>
 
 <h2>Explore next</h2>
@@ -84,7 +89,7 @@ return [
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-11-11 18:48:56',
-    'updated_at' => '2026-11-23 00:00:00',
+    'updated_at' => '2026-12-12 00:00:00',
     'faqs' => [
         [
             'question' => 'What if my books disagree with the last return?',
@@ -111,8 +116,8 @@ HTML,
     'city_name' => '',
     'city_region' => '',
     'seo' => [
-        'title' => 'GST/HST filing services in Ottawa | Verma Accounting',
-        'description' => 'Ottawa GST/HST filing support: period setup, invoice reconciliation, draft review, and remittance notes. Call 613-318-6478 or book a consultation.',
+        'title' => 'GST/HST Filing Ottawa | Overdue Periods | Verma Accounting',
+        'description' => 'GST/HST filing support for Ottawa businesses, including overdue periods. Invoice reconciliation, draft review, and remittance notes. Book a free consultation.',
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',

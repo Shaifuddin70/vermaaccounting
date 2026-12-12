@@ -8,10 +8,11 @@ return [
     'template' => 'industry',
     'title' => 'Corporate tax accountant in Ottawa',
     'h1' => 'Corporate tax accountant in Ottawa',
-    'excerpt' => 'T2 year-end process, client approval steps, documents, and quote factors for Ottawa corporations.',
+    'excerpt' => 'T2 corporate tax preparation for Ottawa businesses. Review the year-end process, documents, draft approval, and quote next steps.',
     'body_html' => <<<'HTML'
 <div class="container industry-cms">
 <p>Ottawa corporations engage Verma Accounting for year-end accounting support and T2 corporate tax return preparation. This page outlines the process, what you approve, what we need from you, and how scope is quoted.</p>
+<p><strong>Next step:</strong> <a href="/contact">Discuss your corporate year-end</a> or <a href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">book a free accounting consultation</a>. Bring your trial balance and prior T2 if you have them.</p>
 
 <h2>Who this is for</h2>
 <ul>
@@ -60,8 +61,9 @@ return [
 <h2>Software</h2>
 <p>We work from QuickBooks, Xero, FreshBooks, or agreed accounting exports that support a reliable trial balance.</p>
 
-<h2>Illustrative handoff path</h2>
-<p><em>Illustrative example — not a guaranteed timeline.</em> After books are closed, a draft return is prepared for review, filed when approved, and confirmation is shared. Timing depends on when complete records arrive.</p>
+<h2>What you receive after filing</h2>
+<p>After you approve the draft and we file, you receive a confirmation package with the filed return details and next-step notes (including payment or instalment reminders where relevant). Filing confirmation is separate from any CRA assessment that arrives later.</p>
+<p><em>Timing note:</em> Draft preparation starts after complete books and documents arrive. We do not file before your written approval.</p>
 
 <h2>Bring to your first meeting</h2>
 <ul>
@@ -72,7 +74,7 @@ return [
 </ul>
 
 <p><a class="cta-button primary" href="tel:+16133186478">Call +1 (613) 318-6478</a>
-<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book free 30-min consultation</a>
+<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book a free accounting consultation</a>
 <a class="cta-button orange" href="/contact">Discuss my corporate year-end</a></p>
 
 <h2>Explore next</h2>
@@ -85,7 +87,7 @@ return [
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-11-11 18:48:56',
-    'updated_at' => '2026-11-23 00:00:00',
+    'updated_at' => '2026-12-12 00:00:00',
     'faqs' => [
         [
             'question' => 'Can you prepare a T2 from my bookkeeper’s file?',
@@ -112,8 +114,8 @@ HTML,
     'city_name' => '',
     'city_region' => '',
     'seo' => [
-        'title' => 'Corporate tax accountant in Ottawa | Verma Accounting',
-        'description' => 'Ottawa T2 year-end process: documents, draft approval, filing steps, and quote factors. Call 613-318-6478 or book a free consultation.',
+        'title' => 'Corporate Tax Accountant Ottawa | T2 Filing | Verma',
+        'description' => 'T2 corporate tax preparation for Ottawa businesses. Review your year-end process, documents and quote. Book a free 30-minute consultation.',
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',

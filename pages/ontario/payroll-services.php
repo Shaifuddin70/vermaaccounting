@@ -8,10 +8,11 @@ return [
     'template' => 'industry',
     'title' => 'Payroll services for Ontario businesses',
     'h1' => 'Payroll services for Ontario businesses',
-    'excerpt' => 'Pay runs, remittance support, ROEs, T4s, midyear switching, and quote factors for Ontario employers.',
+    'excerpt' => 'Payroll for Ontario employers: setup, pay runs, remittance support, ROEs, T4s, and a clear midyear switch path.',
     'body_html' => <<<'HTML'
 <div class="container industry-cms">
-<p>Ontario employers use Verma Accounting for payroll setup, recurring pay runs, remittance support, and year-end slips. This page clarifies what we process, what you approve, and how a midyear switch works.</p>
+<p>Ontario employers use Verma Accounting for payroll setup, recurring pay runs, remittance support, and year-end slips. This page is for employers — not paycheck explanations for employees. It clarifies what we process, what you approve, and how a midyear switch works.</p>
+<p><strong>Next step:</strong> <a href="/contact">Discuss Ontario payroll</a> or <a href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">book a free accounting consultation</a>. Bring your last payroll register if you are switching providers.</p>
 
 <h2>Who this is for</h2>
 <ul>
@@ -69,7 +70,7 @@ return [
 </ul>
 
 <p><a class="cta-button primary" href="tel:+16133186478">Call +1 (613) 318-6478</a>
-<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book free 30-min consultation</a>
+<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book a free accounting consultation</a>
 <a class="cta-button orange" href="/contact">Discuss my Ontario payroll</a></p>
 
 <h2>Explore next</h2>
@@ -82,7 +83,7 @@ return [
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-11-11 18:48:56',
-    'updated_at' => '2026-11-23 00:00:00',
+    'updated_at' => '2026-12-12 00:00:00',
     'faqs' => [
         [
             'question' => 'Can I switch payroll providers midyear?',
@@ -109,8 +110,8 @@ HTML,
     'city_name' => '',
     'city_region' => '',
     'seo' => [
-        'title' => 'Payroll services for Ontario businesses | Verma Accounting',
-        'description' => 'Ontario payroll: onboarding, pay runs, remittance support, ROEs and T4s. See switch steps and quote factors. Call 613-318-6478.',
+        'title' => 'Payroll Services Ontario | Employers | Verma Accounting',
+        'description' => 'Outsourced payroll for Ontario employers: setup, pay runs, remittance support, ROEs and T4s. Clear midyear switch steps. Book a free consultation.',
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',

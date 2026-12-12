@@ -25,21 +25,23 @@ $body = (string) preg_replace('#</div>\s*$#i', '', $body, 1);
         <p class="industries-hero-lead"><?= e($excerpt) ?></p>
       <?php endif; ?>
       <div class="industries-hero-cta">
-        <a href="<?= e(company_phone_href()) ?>" class="cta-button primary">
-          <i class="fas fa-phone" aria-hidden="true"></i>
-          Call <?= e(company_phone()) ?>
-        </a>
         <a
-          class="cta-button secondary"
+          class="cta-button industry-hero-book"
           href="https://calendly.com/vermaaccounting-info/30min"
           target="_blank"
           rel="noopener"
           data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">
           <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-          Book free 30-min consultation
+          Book a free accounting consultation
         </a>
+        <a href="<?= e(company_phone_href()) ?>" class="cta-button primary">
+          <i class="fas fa-phone" aria-hidden="true"></i>
+          Call <?= e(company_phone()) ?>
+        </a>
+        <a href="/contact" class="cta-button secondary">Request a quote</a>
       </div>
-      <a class="industries-hero-scroll" href="#industry-content">Read more</a>
+      <p class="industries-hero-note">Free 30-minute phone consultation. We aim to reply to new enquiries within one business day.</p>
+      <a class="industries-hero-scroll" href="#industry-content">See what’s included</a>
     </div>
   </section>
 
@@ -47,8 +49,8 @@ $body = (string) preg_replace('#</div>\s*$#i', '', $body, 1);
     <div class="container">
       <div class="cta-appointment-content">
         <div class="cta-text">
-          <span class="cta-prefix">Looking for help with</span>
-          <span id="typing-text">your Business?</span>
+          <span class="cta-prefix">Ready for a clear scope and quote?</span>
+          <span id="typing-text">Bookkeeping?</span>
         </div>
         <div class="cta-action">
           <a
@@ -58,7 +60,7 @@ $body = (string) preg_replace('#</div>\s*$#i', '', $body, 1);
             rel="noopener"
             data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">
             <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-            Book free 30-min consultation
+            Book a free accounting consultation
           </a>
         </div>
       </div>
@@ -77,12 +79,21 @@ $body = (string) preg_replace('#</div>\s*$#i', '', $body, 1);
 
   <section class="common-section text-center industry-detail-footer-cta">
     <div class="container">
-      <h2 class="section-title">Ready to talk it through?</h2>
-      <p class="industries-intro mx-auto">Tell us what you do and we will map the bookkeeping, payroll, and tax help that fits.</p>
+      <h2 class="section-title">Ready for a clear scope and quote?</h2>
+      <p class="industries-intro mx-auto">Tell us what you need. We’ll confirm what’s included, what you should prepare, and the next step — without a pressure pitch.</p>
       <div class="cta-buttons">
-        <a href="/contact" class="cta-button primary">Get a free consultation</a>
-        <a href="/industries" class="cta-button secondary">All industries</a>
+        <a
+          class="cta-button primary"
+          href="https://calendly.com/vermaaccounting-info/30min"
+          target="_blank"
+          rel="noopener"
+          data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">
+          Book a free accounting consultation
+        </a>
+        <a href="/contact" class="cta-button secondary">Request a quote</a>
+        <a href="<?= e(company_phone_href()) ?>" class="cta-button secondary">Call <?= e(company_phone()) ?></a>
       </div>
+      <p class="industries-intro mx-auto" style="margin-top:1rem"><a href="/reviews">Read client reviews</a> · Typical enquiry response target: one business day</p>
     </div>
   </section>
 </main>

@@ -99,6 +99,33 @@
   color: #fff;
 }
 
+/* High-contrast booking CTA over dark hero imagery */
+.industries-hero-cta .cta-button.industry-hero-book,
+.industries-hero-cta .cta-button.industry-hero-book:visited {
+  background: #fff;
+  color: #1e3a8a;
+  border: 2px solid #fff;
+  font-weight: 700;
+}
+
+.industries-hero-cta .cta-button.industry-hero-book:hover,
+.industries-hero-cta .cta-button.industry-hero-book:active {
+  background: #dbeafe;
+  color: #0f2a6d;
+  border-color: #dbeafe;
+}
+
+.industries-hero-note {
+  margin: 0 0 1rem;
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
 .industries-hero-scroll {
   display: inline-block;
   color: rgba(255, 255, 255, 0.85);

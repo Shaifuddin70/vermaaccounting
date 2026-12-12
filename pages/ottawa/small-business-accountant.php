@@ -8,10 +8,11 @@ return [
     'template' => 'industry',
     'title' => 'Small business accountant in Ottawa',
     'h1' => 'Small business accountant in Ottawa',
-    'excerpt' => 'Choose monthly books, payroll, GST/HST, or year-end help — with clear scope, documents, and quote factors.',
+    'excerpt' => 'Choose a practical mix of bookkeeping, payroll, GST/HST, or year-end help for your Ottawa business — then get a clear quote.',
     'body_html' => <<<'HTML'
 <div class="container industry-cms">
 <p>Ottawa owners often need help choosing between monthly bookkeeping, payroll, GST/HST, personal tax, and corporate year-end work. Verma Accounting helps you pick a practical starting point and expand only when needed.</p>
+<p><strong>Next step:</strong> Use the table below to shortlist a mix, then <a href="/contact">request a quote</a> or <a href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">book a free accounting consultation</a>.</p>
 
 <h2>Who this is for</h2>
 <ul>
@@ -73,7 +74,7 @@ return [
 </ul>
 
 <p><a class="cta-button primary" href="tel:+16133186478">Call +1 (613) 318-6478</a>
-<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book free 30-min consultation</a>
+<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book a free accounting consultation</a>
 <a class="cta-button orange" href="/contact">Discuss my business accounting</a></p>
 
 <h2>Explore specialist pages</h2>
@@ -87,7 +88,7 @@ return [
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-11-11 18:48:56',
-    'updated_at' => '2026-11-23 00:00:00',
+    'updated_at' => '2026-12-12 00:00:00',
     'faqs' => [
         [
             'question' => 'Can I keep my own books and get year-end help?',

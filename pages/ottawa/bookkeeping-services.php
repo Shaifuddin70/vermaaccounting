@@ -8,10 +8,11 @@ return [
     'template' => 'industry',
     'title' => 'Monthly bookkeeping services in Ottawa',
     'h1' => 'Monthly bookkeeping services in Ottawa',
-    'excerpt' => 'Monthly close deliverables, catch-up scope, documents needed, and what drives a quote.',
+    'excerpt' => 'Monthly and catch-up bookkeeping for Ottawa businesses. Clear scope, reconciliations, monthly reports, and a free consultation before you commit.',
     'body_html' => <<<'HTML'
 <div class="container industry-cms">
 <p>Ottawa and Nepean businesses use Verma Accounting for ongoing monthly bookkeeping and catch-up cleanups. This page explains who the service is for, what a monthly engagement includes, what stays your responsibility, and how we quote the work.</p>
+<p><strong>Next step:</strong> <a href="/contact">Request a bookkeeping quote</a> or <a href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">book a free accounting consultation</a>. We aim to reply within one business day.</p>
 
 <h2>Who this is for</h2>
 <ul>
@@ -46,6 +47,7 @@ return [
 
 <h2>Monthly close deliverables</h2>
 <p>Each closed month typically produces reconciled accounts for the in-scope banks/cards, categorized activity, a simple profit summary, and a list of items still needing your input. Cadence is usually monthly after the bank statements are available; exact timing depends on when you deliver records.</p>
+<p><strong>Turnaround expectation:</strong> After onboarding, the monthly close starts once your statements and answers arrive. New enquiries get a response-target of one business day so you know whether monthly support, catch-up, or a one-time cleanup fits first.</p>
 
 <h2>Catch-up bookkeeping</h2>
 <p>We identify the last clean month, estimate the backlog by volume and complexity, then clear periods in order so filing dates stay visible. Catch-up is scoped and quoted before work starts.</p>
@@ -67,8 +69,15 @@ return [
 <h2>Software we work with</h2>
 <p>Cloud tools commonly used with clients include QuickBooks, Xero, and FreshBooks. Other systems can be discussed if exports and reconciliations are reliable.</p>
 
-<h2>Illustrative monthly handoff</h2>
-<p><em>Illustrative example — not a client result.</em> A sample handoff may include reconciled operating and credit-card accounts, a short open-questions list, and a profit-and-loss report for the month. Your package is defined in the quote.</p>
+<h2>Sample monthly reporting package</h2>
+<p><em>Illustrative example — not a guaranteed client outcome.</em> A typical handoff package can include:</p>
+<ul>
+<li>Reconciled operating and credit-card accounts for the month</li>
+<li>Categorized transactions ready for GST/HST or year-end review</li>
+<li>A profit-and-loss summary you can skim in minutes</li>
+<li>An open-questions list (missing receipts, unclear transfers, owner draws)</li>
+</ul>
+<p>Your exact package is written into the quote. <a href="/reviews">See what Ottawa clients say</a> about working with Verma Accounting.</p>
 
 <h2>Bring to your first meeting</h2>
 <ul>
@@ -94,13 +103,13 @@ return [
 </ul>
 
 <p><a class="cta-button primary" href="tel:+16133186478">Call +1 (613) 318-6478</a>
-<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book free 30-min consultation</a>
+<a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">Book a free accounting consultation</a>
 <a class="cta-button orange" href="/contact">Request a bookkeeping quote</a></p>
 </div>
 HTML,
     'author_name' => 'Rishabh Verma',
     'published_at' => '2026-11-11 18:48:56',
-    'updated_at' => '2026-11-23 00:00:00',
+    'updated_at' => '2026-12-12 00:00:00',
     'faqs' => [
         [
             'question' => 'Can you start halfway through my fiscal year?',
@@ -127,8 +136,8 @@ HTML,
     'city_name' => '',
     'city_region' => '',
     'seo' => [
-        'title' => 'Monthly bookkeeping services in Ottawa | Verma Accounting',
-        'description' => 'Ottawa monthly bookkeeping: close deliverables, catch-up scope, documents to bring, and quote factors. Call 613-318-6478 or book a free consultation.',
+        'title' => 'Bookkeeping Services in Ottawa | Verma Accounting',
+        'description' => 'Monthly and catch-up bookkeeping for Ottawa businesses. Clear scope, reconciliations and monthly reports. Book a free 30-minute consultation.',
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',
