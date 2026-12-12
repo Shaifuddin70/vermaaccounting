@@ -43,7 +43,7 @@ HTML,
 </div>
 <div class="col-lg-6">
 <h2 class="section-title">Your local accounting and tax partner in Barrhaven, Ontario</h2>
-<p>Whether you run a growing business along Strandherd Drive, work as an independent contractor, or simply want your personal tax return done right, Verma Accounting gives Barrhaven clients one dependable team for <strong>bookkeeping, payroll, tax preparation, and financial reporting</strong>. Our certified accountants and tax professionals bring 7+ years of experience with Canadian accounting standards, Ontario tax credits, and CRA requirements.</p>
+<p>Whether you run a growing business along Strandherd Drive, work as an independent contractor, or simply want your personal tax return done right, Verma Accounting gives Barrhaven clients one dependable team for <strong>bookkeeping, payroll, tax preparation, and financial reporting</strong>. Our team brings 7+ years of experience with Canadian bookkeeping, payroll, tax preparation, Ontario tax credits, and CRA filing support.</p>
 <p>We work online with secure cloud software such as QuickBooks, Xero, and FreshBooks, so you can share documents, review financial reports, and get expert answers from anywhere in Barrhaven—from Stonebridge and Half Moon Bay to Chapman Mills—without battling Ottawa traffic to visit an office. You get plain-language advice, proactive reminders before CRA deadlines, and a clear quote before any work begins.</p>
 </div>
 </div>

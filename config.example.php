@@ -46,6 +46,10 @@ return [
 
     'site_url' => 'https://vermaaccounting.ca',
 
+    // Public site GA4 measurement ID (G-…). Used when Admin → Site config has none set.
+    // Prefer setting it in Admin → Website → Site configuration when the DB is available.
+    'analytics_ga4_id' => '',
+
     // Uplift AI Custom API token (Website Integration → Custom API)
     'uplift_ai' => [
         'api_token' => 'uai_YOUR_TOKEN_HERE',

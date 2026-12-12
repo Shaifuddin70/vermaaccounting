@@ -45,7 +45,8 @@ final class CmsSiteConfig
             'body_start_scripts' => '',
             'body_end_scripts' => '',
             'verification_tags' => '',
-            'analytics_ga4_id' => '',
+            // Public measurement ID (visible in page source). Override in Site config or config.local.php.
+            'analytics_ga4_id' => 'G-98K8SWTHF9',
             'shared_styles' => implode("\n", [
                 'https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css',
                 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
@@ -128,6 +129,17 @@ final class CmsSiteConfig
         $merged = array_merge(self::defaults(), is_array($stored) ? $stored : []);
         if (isset($merged['shared_scripts'])) {
             $merged['shared_scripts'] = self::stripElfsightScripts((string) $merged['shared_scripts']);
+        }
+        // Empty stored value must not wipe a configured ID (DB often saves "").
+        if (trim((string) ($merged['analytics_ga4_id'] ?? '')) === '') {
+            $fromConfig = trim((string) (app_config()['analytics_ga4_id'] ?? ''));
+            $fromDefault = trim((string) (self::defaults()['analytics_ga4_id'] ?? ''));
+            foreach ([$fromConfig, $fromDefault] as $candidate) {
+                if ($candidate !== '' && preg_match('/^G-[A-Z0-9]{4,20}$/', $candidate)) {
+                    $merged['analytics_ga4_id'] = $candidate;
+                    break;
+                }
+            }
         }
         self::$cache = $merged;
         return self::$cache;

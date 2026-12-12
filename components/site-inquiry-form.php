@@ -62,12 +62,20 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
     $placeholder = trim((string) ($field['placeholder'] ?? $label));
     $required = !empty($field['required']);
     $reqAttr = $required ? ' required' : '';
+    $isContactChannel = in_array($name, ['phone', 'email'], true);
+    // Phone/email are individually skippable, but one of the two is required — never label them "optional".
+    $showOptional = !$required && !$isContactChannel;
     if ($withLabels && $label !== '') {
-        echo '<label for="' . e($id) . '">' . e($label) . ($required ? '' : ' <span class="inquiry-optional">(optional)</span>') . '</label>';
+        echo '<label for="' . e($id) . '">' . e($label) . ($showOptional ? ' <span class="inquiry-optional">(optional)</span>' : '') . '</label>';
+        if ($isContactChannel) {
+            $reqAttr .= ' aria-describedby="inquiry-contact-hint"';
+        }
     } else {
         $aria = $label !== '' ? $label : $name;
-        if (!$required && $name === 'message') {
+        if ($showOptional && $name === 'message') {
             $aria .= ' (optional)';
+        } elseif ($isContactChannel) {
+            $aria .= ' (email or phone required)';
         }
         $reqAttr .= ' aria-label="' . e($aria) . '"';
     }
@@ -125,8 +133,9 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
   <p class="inquiry-consult-note"><?= e($successHint) ?></p>
 
   <?php if (is_array($schemaFields) && $schemaFields !== []): ?>
-    <?php foreach ($schemaFields as $field): ?>
-      <?php
+    <?php
+      $contactHintPrinted = false;
+      foreach ($schemaFields as $field):
         if (!is_array($field)) {
             continue;
         }
@@ -145,13 +154,17 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
         // Phone and email are individually optional; one of the two is required via JS + API.
         if (in_array($fieldName, ['phone', 'email'], true)) {
             $field['required'] = false;
+            if ($withLabels && !$contactHintPrinted) {
+                echo '<p class="inquiry-contact-hint" id="inquiry-contact-hint">Provide email or phone — one is required. Message is optional.</p>';
+                $contactHintPrinted = true;
+            }
         }
         if ($fieldName === 'message') {
             $field['required'] = false;
         }
         $renderInquiryField($field, $withLabels);
-      ?>
-    <?php endforeach; ?>
+      endforeach;
+    ?>
   <?php else: ?>
     <?php if ($withLabels): ?><label for="inquiry-name">Name</label><?php endif; ?>
     <input type="text" id="inquiry-name" name="name" placeholder="Your name" required autocomplete="name"<?= $withLabels ? '' : ' aria-label="Name"' ?>>
@@ -170,11 +183,14 @@ $renderInquiryField = static function (array $field, bool $withLabels): void {
       </select>
     <?php endif; ?>
 
-    <?php if ($withLabels): ?><label for="inquiry-phone">Phone <span class="inquiry-optional">(or email)</span></label><?php endif; ?>
-    <input type="tel" id="inquiry-phone" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"<?= $withLabels ? '' : ' aria-label="Phone"' ?>>
+    <?php if ($withLabels): ?>
+      <p class="inquiry-contact-hint" id="inquiry-contact-hint">Provide email or phone — one is required. Message is optional.</p>
+    <?php endif; ?>
+    <?php if ($withLabels): ?><label for="inquiry-phone">Phone</label><?php endif; ?>
+    <input type="tel" id="inquiry-phone" name="phone" placeholder="Phone number" autocomplete="tel" inputmode="tel"<?= $withLabels ? ' aria-describedby="inquiry-contact-hint"' : ' aria-label="Phone (email or phone required)"' ?>>
 
-    <?php if ($withLabels): ?><label for="inquiry-email">Email <span class="inquiry-optional">(or phone)</span></label><?php endif; ?>
-    <input type="email" id="inquiry-email" name="email" placeholder="Email address" autocomplete="email"<?= $withLabels ? '' : ' aria-label="Email"' ?>>
+    <?php if ($withLabels): ?><label for="inquiry-email">Email</label><?php endif; ?>
+    <input type="email" id="inquiry-email" name="email" placeholder="Email address" autocomplete="email"<?= $withLabels ? ' aria-describedby="inquiry-contact-hint"' : ' aria-label="Email (email or phone required)"' ?>>
 
     <?php if ($withLabels): ?><label for="inquiry-message">Message <span class="inquiry-optional">(optional)</span></label><?php endif; ?>
     <textarea id="inquiry-message" name="message" rows="4" placeholder="How can we help? (optional)"<?= $withLabels ? '' : ' aria-label="Message (optional)"' ?>></textarea>

@@ -47,8 +47,8 @@ $homeIndustryImageAttrs = [
           </h1>
 
           <p class="hero-description">
-            Bookkeeping, personal and corporate tax, GST/HST, and payroll for Ottawa and Nepean businesses and individuals.
-            Remote support is also available across Canada when you need help outside the National Capital Region.
+            Bookkeeping, payroll, and personal or corporate tax support for Ottawa and Nepean.
+            Tell us what you need and get a clear scope and quote. Remote support is also available across Canada.
           </p>
 
           <!-- Trust Indicators -->
@@ -65,23 +65,23 @@ $homeIndustryImageAttrs = [
           </div>
 
 
-          <!-- CTA Buttons: phone primary, booking secondary -->
+          <!-- Direct contact and high-contrast consultation booking -->
           <div class="hero-cta">
             <a href="<?= e(company_phone_href()) ?>" class="cta-button primary hero-cta-phone">
               <i class="fas fa-phone" aria-hidden="true"></i>
               <span>Call <?= e(company_phone()) ?></span>
             </a>
             <a
-              class="cta-button secondary hero-cta-book"
+              class="cta-button hero-cta-book"
               href="https://calendly.com/vermaaccounting-info/30min"
               target="_blank"
               rel="noopener"
-              onclick="Calendly.initPopupWidget({url: 'https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1'});return false;">
+              data-calendly-url="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1">
               <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-              <span>Book free 30-min consultation</span>
+              <span>Book a free consultation</span>
             </a>
           </div>
-          <p class="hero-cta-note">Speak with our team about bookkeeping, tax, payroll, or switching accountants. Hours: Mon–Sun 9:00 AM–6:00 PM.</p>
+          <p class="hero-cta-note">30-minute phone consultation. Bring your questions about bookkeeping, tax, payroll, or switching accountants. Hours: Mon–Sun 9:00 AM–6:00 PM.</p>
         </div>
       </div>
     </div>
@@ -383,8 +383,8 @@ $homeIndustryImageAttrs = [
   <section class="industry-stats-section">
     <div class="container">
       <div class="stats-header scroll-animate">
-        <h2>We are Best in the Industry</h2>
-        <p>Our expertise and commitment to excellence set us apart.</p>
+        <h2>Clear support for Ottawa businesses and households</h2>
+        <p>Practical bookkeeping, tax, and payroll help with a free consultation before any paid work begins.</p>
       </div>
 
       <div class="stats-grid">
@@ -398,49 +398,49 @@ $homeIndustryImageAttrs = [
           </div>
           <div class="stat-label">Years Experience</div>
           <div class="stat-description">
-            More than 7 years of expert guidance and support to help you reach your financial goals.
+            Canadian bookkeeping, payroll, and tax-related work for Ottawa-area clients and remote clients across Canada.
           </div>
         </div>
 
         <div class="stat-card scroll-animate-scale">
           <div class="stat-icon">
-            <i class="fas fa-file-invoice" aria-hidden="true"></i>
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
           </div>
           <div class="stat-number-wrapper">
-            <div class="stat-number" data-target="100">0 </div>
+            <div class="stat-number" data-target="15">0 </div>
             <span class="stat-number-icon">+</span>
           </div>
-          <div class="stat-label">Audits Cleared</div>
+          <div class="stat-label">Ottawa service areas</div>
           <div class="stat-description">
-            We have cleared more than 100 audits. Our careful approach gives you peace of mind.
+            Local focus across Ottawa and nearby communities, with secure remote support when you work elsewhere in Canada.
           </div>
         </div>
 
         <div class="stat-card scroll-animate-scale">
           <div class="stat-icon">
-            <i class="fas fa-dollar-sign" aria-hidden="true"></i>
+            <i class="fas fa-calendar-check" aria-hidden="true"></i>
           </div>
           <div class="stat-number-wrapper">
-            <div class="stat-number" data-target="1000000">0</div>
-            <span class="stat-number-icon">+</span>
+            <div class="stat-number" data-target="30">0</div>
+            <span class="stat-number-icon">min</span>
           </div>
-          <div class="stat-label">In Client Savings</div>
+          <div class="stat-label">Free consultation</div>
           <div class="stat-description">
-            Our clients save an average of 30% on fees compared to industry standards.
+            Book a free 30-minute call to review your needs, confirm scope, and get a clear quote.
           </div>
         </div>
 
         <div class="stat-card scroll-animate-scale">
           <div class="stat-icon">
-            <i class="fas fa-chart-line" aria-hidden="true"></i>
+            <i class="fas fa-reply" aria-hidden="true"></i>
           </div>
           <div class="stat-number-wrapper">
-            <div class="stat-number" data-target="43">0 </div>
-            <span class="stat-number-icon">%</span>
+            <div class="stat-number" data-target="1">0 </div>
+            <span class="stat-number-icon">day</span>
           </div>
-          <div class="stat-label">Growth in Revenue</div>
+          <div class="stat-label">Enquiry response target</div>
           <div class="stat-description">
-            With our advice and planning, clients have seen an average 43% growth in revenue.
+            We aim to reply to new enquiries within one business day so you know the next step quickly.
           </div>
         </div>
       </div>

@@ -91,6 +91,40 @@
     track('generate_lead', { placement: placement || 'enquiry_form' });
   };
 
-  // consultation_booked must come from a trusted webhook / confirmed scheduler event only.
-  // Do not fire on embed message unless origin-validated in a future dedicated handler.
+  // Confirmed Calendly booking only (origin-validated). Opening the widget stays booking_start.
+  function isCalendlyOrigin(origin) {
+    try {
+      var host = new URL(String(origin || '')).hostname;
+      return host === 'calendly.com' || host.slice(-13) === '.calendly.com';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  var bookedOnce = false;
+  window.addEventListener('message', function (event) {
+    try {
+      if (!isCalendlyOrigin(event.origin)) {
+        return;
+      }
+      var data = event.data;
+      if (typeof data === 'string') {
+        try {
+          data = JSON.parse(data);
+        } catch (parseErr) {
+          return;
+        }
+      }
+      if (!data || data.event !== 'calendly.event_scheduled') {
+        return;
+      }
+      if (bookedOnce) {
+        return;
+      }
+      bookedOnce = true;
+      track('consultation_booked', { placement: 'calendly_confirmed', link_host: 'calendly.com' });
+    } catch (err) {
+      /* analytics must never break UX */
+    }
+  }, false);
 })();

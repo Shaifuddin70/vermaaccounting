@@ -99,7 +99,7 @@ include 'components/header.php';
     <div class="container">
       <h2 class="section-title">Why Choose Our Financial Accounting Services in Canada</h2>
       <p>
-        As a leading accounting firm in Canada, we specialize in providing comprehensive financial accounting services that help businesses across Ontario and throughout Canada make informed financial decisions. Our certified accountants bring years of experience in Canadian accounting standards and CRA compliance.
+        We provide financial accounting services that help businesses across Ontario and throughout Canada make informed decisions. Our team brings years of experience with Canadian bookkeeping standards, financial reporting, and CRA compliance support.
       </p>
       <div class="row align-items-center">
         <div class="col-lg-6 order-lg-last">
@@ -114,7 +114,7 @@ include 'components/header.php';
               Whether you're a small business in Toronto, a growing company in Vancouver, or an established corporation in Montreal, our financial accounting services are designed to help you understand your financial position, identify growth opportunities, and maintain full regulatory compliance.
             </p>
             <ul class="ul-list">
-              <li><strong>Certified Professional Accountants:</strong> Our team consists of certified accountants with extensive knowledge of Canadian accounting principles and CRA requirements.</li>
+              <li><strong>Experienced accounting support:</strong> Our team works with Canadian accounting principles, bookkeeping standards, and CRA reporting requirements every day.</li>
               <li><strong>Cloud-Based Accounting Solutions:</strong> We use modern, secure cloud-based accounting software that provides real-time access to your financial data from anywhere in Canada.</li>
               <li><strong>Industry Expertise:</strong> We serve businesses across various industries including retail, manufacturing, professional services, technology, and more.</li>
               <li><strong>Comprehensive Reporting:</strong> From monthly financial statements to annual reports, we provide detailed insights that support strategic decision-making.</li>
@@ -178,7 +178,7 @@ include 'components/header.php';
           <div class="scroll-animate-left">
             <ul class="ul-list">
               <li>
-                <strong>CRA Compliance:</strong> We ensure all financial statements and accounting records meet CRA requirements for tax reporting, audits, and regulatory compliance. Our certified accountants stay current with all changes to Canadian tax laws and accounting standards.
+                <strong>CRA Compliance:</strong> We help keep financial statements and accounting records aligned with CRA requirements for tax reporting, reviews, and regulatory compliance. Our team stays current with changes that affect the services we provide.
               </li>
               <li>
                 <strong>Audit-Ready Financial Statements:</strong> Our financial accounting services prepare your records to be audit-ready at all times. We maintain organized documentation, proper reconciliations, and complete financial records that stand up to scrutiny.

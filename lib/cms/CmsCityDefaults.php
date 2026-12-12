@@ -91,7 +91,7 @@ final class CmsCityDefaults
 </div>
 <div class="col-lg-6">
 <h2 class="section-title">Your local accounting and tax partner in {city}, {region}</h2>
-<p>Whether you run a small business, work for yourself or simply want your personal tax return done right, Verma Accounting gives {city} clients one dependable team for <strong>bookkeeping, payroll, tax preparation and financial reporting</strong>. Our certified accountants and tax professionals bring 7+ years of experience with Canadian accounting standards and CRA requirements.</p>
+<p>Whether you run a small business, work for yourself or simply want your personal tax return done right, Verma Accounting gives {city} clients one dependable team for <strong>bookkeeping, payroll, tax preparation and financial reporting</strong>. Our team brings 7+ years of experience with Canadian bookkeeping, payroll, tax preparation, and CRA filing support.</p>
 <p>We work online with secure cloud software such as QuickBooks, Xero and FreshBooks, so you can share documents, review reports and get answers from anywhere in {city} without driving to an office. You get plain-language advice, reminders before CRA deadlines and a clear quote before any work begins.</p>
 </div>
 </div>

@@ -10,7 +10,7 @@
 |-------|------|-------|
 | `click_to_call` | `tel:` click | Intent only — not an answered call. Fields: placement, page_path, page_category |
 | `booking_start` | Calendly link / `data-calendly-url` | Scheduler opened / outbound booking |
-| `consultation_booked` | **Not client-fired** | Requires trusted webhook / confirmed booking; validate origin if using embed messages |
+| `consultation_booked` | Calendly `event_scheduled` postMessage | Origin must be calendly.com; once per page; never on widget open alone |
 | `generate_lead` | After `/api/submit` returns ok for enquiry | Once per accepted lead — not on button click |
 | `whatsapp_click` | WhatsApp / wa.me click | Contact intent, separate from leads |
 

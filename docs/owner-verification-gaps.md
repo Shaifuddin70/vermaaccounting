@@ -13,7 +13,7 @@ Updated 2026-11-23 during SEO conversion prompts 5–6.
 | Public address | Site: Les Emmerson Drive, Nepean ON K2J 7L6; directory: Vennecy Ter, Ottawa ON K1W 0N3 | Authoritative address + storefront vs service-area status. Do not publish a private residential address only for schema. |
 | Team photos / client evidence | Limited | Approved photos and attributed testimonials |
 | Prices / turnaround SLAs | Quote-factors only on commercial pages | Any publishable fees or response SLAs |
-| GA4 / GTM ID | Not in public HTML | Real measurement ID + consent behaviour |
+| GA4 / GTM ID | `G-98K8SWTHF9` via `config.local.php` / Site config | Confirm DebugView + mark `generate_lead` / `consultation_booked` as key events |
 | Search Console export | Unknown for Prompt 7 merges | Query/page CSV for cannibalization decisions |
 
 ## Business identity source (code)

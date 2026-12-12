@@ -40,7 +40,7 @@
             <picture class="img-box scroll-animate-right animate-in">
 
               <source media="(max-width:991px)" srcset="/images/rishab-verma.jpg">
-              <img src="/images/rishab-verma-lg.jpg" alt="Rishab Verma" class="about-image" />
+              <img src="/images/rishab-verma-lg.jpg" alt="Rishabh Verma" class="about-image" />
             </picture>
           </div>
           <div class="col-lg-8">
@@ -51,8 +51,7 @@
             </p>
             <h3>Rishabh Verma</h3>
             <p>
-              Rishabh Verma leads client work at Verma Accounting. Public site copy previously mixed
-              “Rishab” and “Rishabh”; we use <strong>Rishabh Verma</strong> as the stable public name pending any legal-name update from the owner.
+              Rishabh Verma leads client work at Verma Accounting.
               He brings 7+ years of experience with Canadian bookkeeping, payroll, and tax-related work for Ottawa-area clients and remote clients across Canada.
             </p>
             <p>
@@ -60,14 +59,9 @@
               personal tax preparation, corporate T2 support, and CRA registration guidance. Software commonly used with clients includes QuickBooks, Xero, and FreshBooks.
             </p>
             <p>
-              Specific professional designations (for example CPA) are listed only when the owner confirms them for publication.
-              Reviewer identity for blog and service content is Rishabh Verma unless a page names another reviewer.
-            </p>
-            <p>
-              The team is based in the Ottawa area (public address on this site: Les Emmerson Drive, Nepean, ON K2J 7L6)
-              and works with clients across
-              <a href="/service-area">Ottawa and nearby service areas</a>, as well as elsewhere in Canada online.
-              A third-party directory lists a different Ottawa street address; the authoritative public address for the website remains owner-confirmed before any schema change.
+              Based in the Ottawa area, our team works with clients across
+              <a href="/service-area">Ottawa and nearby communities</a>, with remote support available elsewhere in Canada.
+              <a href="/contact">Contact us</a> to discuss the services you need and arrange a consultation.
             </p>
           </div>
 
@@ -144,9 +138,9 @@
           </div>
           <h3>Professional Expertise</h3>
           <p>
-            Our team consists of certified accountants and tax professionals
-            with extensive experience in Canadian tax law and accounting
-            standards. We stay current with all regulatory changes.
+            Our team helps clients with Canadian bookkeeping, payroll, and tax preparation.
+            We review financial records, explain the next steps, and keep up with changes
+            that affect the services we provide.
           </p>
         </div>
         <div class="team-card">

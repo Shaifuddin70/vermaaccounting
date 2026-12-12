@@ -2002,6 +2002,28 @@ a:has(.contact-item) {
   color: white;
 }
 
+/* Keep the homepage booking label readable over every hero slide. */
+.hero-cta .hero-cta-book,
+.hero-cta .hero-cta-book:visited {
+  display: inline-flex;
+  background: #fff;
+  color: #1e3a8a;
+  border: 2px solid #fff;
+}
+
+.hero-cta .hero-cta-book:hover,
+.hero-cta .hero-cta-book:active {
+  background: #dbeafe;
+  color: #0f2a6d;
+  border-color: #dbeafe;
+}
+
+.hero-cta .hero-cta-book:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px #0f2a6d;
+}
+
 .hero-features {
   display: flex;
   flex-direction: column;
@@ -5686,6 +5708,14 @@ body.home-review-modal-open {
   font-weight: 500;
   color: #94a3b8;
   font-size: 0.85rem;
+}
+
+#my-form .inquiry-contact-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #475569;
 }
 
 #my-form input,
