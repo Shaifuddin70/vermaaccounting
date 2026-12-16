@@ -216,7 +216,7 @@ if ($slug === document_submission_form_slug()) {
 }
 (new SubmissionPaymentRepository())->recordFromSubmission($submissionId, (int) $form['id'], $schema['fields'], $data);
 
-send_submission_notification_emails(
+$adminEmailOk = send_submission_notification_emails(
     $form,
     $schema,
     $submissionId,
@@ -228,6 +228,14 @@ $response = [
     'ok' => true,
     'message' => $schema['settings']['successMessage'] ?? 'Thank you!',
 ];
+
+// Conversion token only after DB save + required admin email delivery.
+if ($adminEmailOk) {
+    $lead = conversion_issue_lead($slug, $submissionId);
+    if ($lead !== null) {
+        $response['conversion'] = $lead;
+    }
+}
 
 $payTarget = submission_elavon_pay_target($submissionId, $schema, $data);
 if ($payTarget !== null) {

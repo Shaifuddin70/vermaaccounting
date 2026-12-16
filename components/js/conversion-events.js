@@ -3,12 +3,21 @@
  * Never sends names, emails, phones, messages, tax data, or booking payloads.
  */
 (function () {
+  if (window.__vermaConversionEventsBound) {
+    return;
+  }
+  window.__vermaConversionEventsBound = true;
+
   var ALLOWED_KEYS = {
     event: true,
     placement: true,
     page_path: true,
     page_category: true,
+    page_type: true,
     link_host: true,
+    link_type: true,
+    form_type: true,
+    method: true,
   };
 
   function pagePath() {
@@ -27,6 +36,7 @@
     if (path.indexOf('/blog') === 0) return 'blog';
     if (path.indexOf('/industries') === 0) return 'industry';
     if (path === '/contact') return 'contact';
+    if (path === '/tax-intake') return 'tax_intake';
     return 'other';
   }
 
@@ -42,6 +52,7 @@
     });
     out.page_path = out.page_path || pagePath();
     out.page_category = out.page_category || pageCategory(out.page_path);
+    out.page_type = out.page_type || out.page_category;
     return out;
   }
 
@@ -58,37 +69,127 @@
     }
   }
 
+  function storageGet(key) {
+    try {
+      return window.sessionStorage ? window.sessionStorage.getItem(key) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function storageSet(key, value) {
+    try {
+      if (window.sessionStorage) window.sessionStorage.setItem(key, value);
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
   window.VermaTrack = { track: track, sanitize: sanitize };
 
-  document.addEventListener('click', function (event) {
-    var el = event.target && event.target.closest ? event.target.closest('a, button') : null;
-    if (!el) return;
+  document.addEventListener(
+    'click',
+    function (event) {
+      var el = event.target && event.target.closest ? event.target.closest('a, button') : null;
+      if (!el) return;
 
-    var href = (el.getAttribute('href') || '').trim();
-    var placement = el.getAttribute('data-track-placement') || 'unknown';
+      var href = (el.getAttribute('href') || '').trim();
+      var placement = el.getAttribute('data-track-placement') || 'unknown';
 
-    if (href.indexOf('tel:') === 0) {
-      track('click_to_call', { placement: placement });
+      if (href.indexOf('tel:') === 0) {
+        track('click_to_call', { placement: placement, link_type: 'tel' });
+        track('phone_click', { placement: placement, link_type: 'tel' });
+        return;
+      }
+
+      if (href.indexOf('mailto:') === 0) {
+        track('email_click', { placement: placement, link_type: 'mailto' });
+        return;
+      }
+
+      if (
+        el.hasAttribute('data-calendly-url') ||
+        href.indexOf('calendly.com/vermaaccounting-info') !== -1 ||
+        el.id === 'verma-engagement-book'
+      ) {
+        track('booking_start', { placement: placement || 'booking_link', link_host: 'calendly.com' });
+        return;
+      }
+
+      if (href.indexOf('wa.me/') !== -1 || href.indexOf('whatsapp') !== -1) {
+        track('whatsapp_click', { placement: placement });
+      }
+    },
+    true
+  );
+
+  /**
+   * Fire generate_lead only with a server-issued conversion token.
+   * conversion: { form_type, method, token }
+   */
+  window.VermaTrackLead = function (placementOrConversion, maybeConversion) {
+    var conversion = null;
+    var placement = 'enquiry_form';
+
+    if (placementOrConversion && typeof placementOrConversion === 'object') {
+      conversion = placementOrConversion;
+    } else {
+      placement = placementOrConversion || 'enquiry_form';
+      conversion = maybeConversion || null;
+    }
+
+    if (!conversion || !conversion.token || !conversion.form_type) {
       return;
     }
 
-    if (
-      el.hasAttribute('data-calendly-url') ||
-      href.indexOf('calendly.com/vermaaccounting-info') !== -1 ||
-      (el.id === 'verma-engagement-book')
-    ) {
-      track('booking_start', { placement: placement || 'booking_link', link_host: 'calendly.com' });
+    var formType = String(conversion.form_type);
+    if (formType !== 'contact' && formType !== 'tax_intake') {
       return;
     }
 
-    if (href.indexOf('wa.me/') !== -1 || href.indexOf('whatsapp') !== -1) {
-      track('whatsapp_click', { placement: placement });
+    var dedupeKey = 'verma_lead_' + formType + '_' + String(conversion.token);
+    if (storageGet(dedupeKey) === '1') {
+      return;
     }
-  }, true);
+    storageSet(dedupeKey, '1');
 
-  // Form generate_lead: only after server acceptance (site-footer success path).
-  window.VermaTrackLead = function (placement) {
-    track('generate_lead', { placement: placement || 'enquiry_form' });
+    var fireLead = function () {
+      track('generate_lead', {
+        placement: placement,
+        form_type: formType,
+        method: conversion.method || 'ajax',
+        page_type: pageCategory(pagePath()),
+      });
+    };
+
+    try {
+      fetch('/api/conversion-ack', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ token: conversion.token, form_type: formType }),
+        credentials: 'same-origin',
+        keepalive: true,
+      })
+        .then(function (response) {
+          return response.json().then(function (data) {
+            return { ok: response.ok, data: data || {} };
+          }).catch(function () {
+            return { ok: false, data: {} };
+          });
+        })
+        .then(function (result) {
+          if (result.ok && result.data.ok) {
+            fireLead();
+            return;
+          }
+          storageSet(dedupeKey, '');
+        })
+        .catch(function () {
+          storageSet(dedupeKey, '');
+        });
+    } catch (err) {
+      storageSet(dedupeKey, '');
+    }
   };
 
   // Confirmed Calendly booking only (origin-validated). Opening the widget stays booking_start.
@@ -102,29 +203,33 @@
   }
 
   var bookedOnce = false;
-  window.addEventListener('message', function (event) {
-    try {
-      if (!isCalendlyOrigin(event.origin)) {
-        return;
-      }
-      var data = event.data;
-      if (typeof data === 'string') {
-        try {
-          data = JSON.parse(data);
-        } catch (parseErr) {
+  window.addEventListener(
+    'message',
+    function (event) {
+      try {
+        if (!isCalendlyOrigin(event.origin)) {
           return;
         }
+        var data = event.data;
+        if (typeof data === 'string') {
+          try {
+            data = JSON.parse(data);
+          } catch (parseErr) {
+            return;
+          }
+        }
+        if (!data || data.event !== 'calendly.event_scheduled') {
+          return;
+        }
+        if (bookedOnce) {
+          return;
+        }
+        bookedOnce = true;
+        track('consultation_booked', { placement: 'calendly_confirmed', link_host: 'calendly.com' });
+      } catch (err) {
+        /* analytics must never break UX */
       }
-      if (!data || data.event !== 'calendly.event_scheduled') {
-        return;
-      }
-      if (bookedOnce) {
-        return;
-      }
-      bookedOnce = true;
-      track('consultation_booked', { placement: 'calendly_confirmed', link_host: 'calendly.com' });
-    } catch (err) {
-      /* analytics must never break UX */
-    }
-  }, false);
+    },
+    false
+  );
 })();

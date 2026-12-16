@@ -1481,6 +1481,9 @@
           payUnavailable: json.pay_unavailable || '',
         }
       );
+      if (window.VermaTrackLead && json.conversion && getFormSlug() === 'tax-intake') {
+        window.VermaTrackLead('tax_intake', json.conversion);
+      }
       resetTurnstile();
     } catch (err) {
       statusEl.textContent = err.message;

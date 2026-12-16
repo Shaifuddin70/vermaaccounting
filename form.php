@@ -36,6 +36,15 @@ if ($embed) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= e(asset_versioned('css/custom-form.css')) ?>">
+  <?php
+    $embedGa4 = class_exists('CmsSiteConfig', false)
+        ? trim((string) (CmsSiteConfig::get()['analytics_ga4_id'] ?? ''))
+        : '';
+    if ($embedGa4 !== '' && preg_match('/^G-[A-Z0-9]{4,20}$/', $embedGa4)):
+  ?>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($embedGa4) ?>"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','<?= e($embedGa4) ?>');</script>
+  <?php endif; ?>
 </head>
 <body class="form-embed-body">
   <div class="form-embed-header">
@@ -51,7 +60,8 @@ if ($embed) {
     <?php include __DIR__ . '/components/form-render.php'; ?>
   </div>
   <script>window.CUSTOM_FORM_SCHEMA = <?= json_encode($schema, JSON_UNESCAPED_UNICODE) ?>;</script>
-  <script src="/components/js/custom-form.js?v=33"></script>
+  <script src="<?= e(asset_versioned('components/js/conversion-events.js')) ?>"></script>
+  <script src="/components/js/custom-form.js?v=34"></script>
 </body>
 </html>
     <?php
@@ -136,5 +146,5 @@ include __DIR__ . '/components/header.php';
 <script>
   window.CUSTOM_FORM_SCHEMA = <?= json_encode($schema, JSON_UNESCAPED_UNICODE) ?>;
 </script>
-<script src="/components/js/custom-form.js?v=33"></script>
+<script src="/components/js/custom-form.js?v=34"></script>
 <?php include __DIR__ . '/components/footer.php'; ?>

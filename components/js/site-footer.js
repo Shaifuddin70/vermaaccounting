@@ -126,8 +126,8 @@
         .then(function (result) {
           if (result.ok && result.data.ok) {
             showStatus('success', result.data.message || 'Thanks for your submission!');
-            if (window.VermaTrackLead) {
-              window.VermaTrackLead('enquiry_form');
+            if (window.VermaTrackLead && result.data.conversion) {
+              window.VermaTrackLead('enquiry_form', result.data.conversion);
             }
             form.reset();
             if (turnstileWidget && window.turnstile && typeof window.turnstile.reset === 'function') {

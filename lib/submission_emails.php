@@ -5,6 +5,8 @@ declare(strict_types=1);
 /**
  * Send admin + client emails after a successful form submission.
  * Failures are logged but do not block the submission response.
+ *
+ * @return bool True when required admin notification delivery succeeded (or mail/admin notice is disabled).
  */
 function send_submission_notification_emails(
     array $form,
@@ -12,10 +14,10 @@ function send_submission_notification_emails(
     int $submissionId,
     array $data,
     ?int $taxYear
-): void {
+): bool {
     $mailer = Mailer::fromAppConfig();
     if ($mailer === null) {
-        return;
+        return true;
     }
 
     $mail = mail_config();
@@ -23,33 +25,43 @@ function send_submission_notification_emails(
         'data_json' => json_encode($data, JSON_UNESCAPED_UNICODE),
     ], $schema);
 
+    $adminRequired = !empty($mail['admin_notification']['enabled']);
+    $adminDelivered = !$adminRequired;
+
     try {
         $adminEmails = normalize_admin_emails($mail['admin_emails'] ?? $mail['admin_email'] ?? '');
-        if (!empty($mail['admin_notification']['enabled']) && $adminEmails !== []) {
-            $adminSubject = submission_email_replace_tokens(
-                (string) ($mail['admin_notification']['subject'] ?? 'New submission: {form_title} (#{submission_id})'),
-                $form,
-                $submissionId,
-                $clientInfo,
-                $taxYear
-            );
-            [$adminHtml, $adminText] = build_submission_admin_email(
-                $form,
-                $schema,
-                $submissionId,
-                $data,
-                $taxYear,
-                $clientInfo
-            );
-            $replyTo = $clientInfo['email'] !== '' ? $clientInfo['email'] : null;
-            foreach ($adminEmails as $adminTo) {
-                if (!$mailer->send($adminTo, $adminSubject, $adminHtml, $adminText, $replyTo, [
-                    'kind' => 'submission_admin',
-                    'enabled' => false,
-                    'ref_type' => 'submission',
-                    'ref_id' => $submissionId,
-                ])) {
-                    error_log('Submission email: admin notification failed for submission #' . $submissionId . ' to ' . $adminTo);
+        if ($adminRequired) {
+            if ($adminEmails === []) {
+                error_log('Submission email: admin notification enabled but no recipients for submission #' . $submissionId);
+                $adminDelivered = false;
+            } else {
+                $adminDelivered = true;
+                $adminSubject = submission_email_replace_tokens(
+                    (string) ($mail['admin_notification']['subject'] ?? 'New submission: {form_title} (#{submission_id})'),
+                    $form,
+                    $submissionId,
+                    $clientInfo,
+                    $taxYear
+                );
+                [$adminHtml, $adminText] = build_submission_admin_email(
+                    $form,
+                    $schema,
+                    $submissionId,
+                    $data,
+                    $taxYear,
+                    $clientInfo
+                );
+                $replyTo = $clientInfo['email'] !== '' ? $clientInfo['email'] : null;
+                foreach ($adminEmails as $adminTo) {
+                    if (!$mailer->send($adminTo, $adminSubject, $adminHtml, $adminText, $replyTo, [
+                        'kind' => 'submission_admin',
+                        'enabled' => false,
+                        'ref_type' => 'submission',
+                        'ref_id' => $submissionId,
+                    ])) {
+                        error_log('Submission email: admin notification failed for submission #' . $submissionId . ' to ' . $adminTo);
+                        $adminDelivered = false;
+                    }
                 }
             }
         }
@@ -82,7 +94,10 @@ function send_submission_notification_emails(
         }
     } catch (Throwable $e) {
         error_log('Submission email error for #' . $submissionId . ': ' . $e->getMessage());
+        return false;
     }
+
+    return $adminDelivered;
 }
 
 /** @return array{0: string, 1: string} */

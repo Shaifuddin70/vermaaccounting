@@ -1,20 +1,22 @@
 # Measurement, performance & release QA (Prompt 8)
 
 ## Analytics status
-- Public crawl historically had no GA4/GTM tags.
-- Code already supports **Site config → `analytics_ga4_id`** (`G-…` only). Leave empty until a real ID is supplied.
-- Do not invent IDs. Do not report tracking as live without config + verification.
+- GA4 is installed once via `CmsSiteConfig::headExtras()` using measurement ID `G-98K8SWTHF9`.
+- Do not paste a second gtag snippet into Site config scripts.
+- Lead events fire only after `/api/submit` succeeds and `/api/conversion-ack` consumes the one-time token.
 
 ## Event plan (`components/js/conversion-events.js`)
 | Event | When | Notes |
 |-------|------|-------|
 | `click_to_call` | `tel:` click | Intent only — not an answered call. Fields: placement, page_path, page_category |
+| `phone_click` | `tel:` click | Same intent as click-to-call; `link_type=tel`. No phone number sent. |
+| `email_click` | `mailto:` click | Intent only. `link_type=mailto`. No email address sent. |
 | `booking_start` | Calendly link / `data-calendly-url` | Scheduler opened / outbound booking |
 | `consultation_booked` | Calendly `event_scheduled` postMessage | Origin must be calendly.com; once per page; never on widget open alone |
-| `generate_lead` | After `/api/submit` returns ok for enquiry | Once per accepted lead — not on button click |
+| `generate_lead` | After `/api/submit` saves a contact or tax-intake lead, issues a one-time token, and `/api/conversion-ack` consumes it | `form_type` is `contact` or `tax_intake`. Not fired on button click, validation failure, DB failure, or admin-email delivery failure. Refreshing the page does not replay the event. |
 | `whatsapp_click` | WhatsApp / wa.me click | Contact intent, separate from leads |
 
-**Allowlist only:** event, placement, page_path, page_category, link_host. Never send PII, free text, tax data, or booking payloads.
+**Allowlist only:** event, placement, page_path, page_category, page_type, link_host, link_type, form_type, method. Never send PII, free text, tax data, or booking payloads.
 
 Form success still works if analytics is blocked.
 
@@ -22,7 +24,8 @@ Form success still works if analytics is blocked.
 1. Configure real `analytics_ga4_id` in Site configuration.
 2. Verify events in DebugView on staging.
 3. Admin → Events → mark `generate_lead` and `consultation_booked` (when webhook exists) as key events.
-4. Keep `click_to_call` / `booking_start` / `whatsapp_click` as secondary intent metrics.
+4. Create a custom event-scoped dimension named **Form Type** using parameter `form_type`.
+5. Keep `click_to_call` / `phone_click` / `email_click` / `booking_start` / `whatsapp_click` as secondary intent metrics.
 
 ## CRM / call-log (separate from web analytics)
 Track answered calls, qualified leads, and won clients in CRM/call log — not in GA4 alone. If call tracking is added later: keep the confirmed main business number stable in `CmsCompany`, use a fallback display number carefully, and do not record calls by default.
