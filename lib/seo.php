@@ -18,7 +18,7 @@ function seo_meta_for_path(string $path): array
         ],
         '/accounting' => [
             'title' => 'Accounting Services in Ontario | Verma Accounting',
-            'description' => 'Reliable accounting services for Ontario businesses and individuals: financial statements, reporting, and year-end support from certified professionals.',
+            'description' => 'Accounting for Ontario businesses and individuals: financial statements, reporting, and year-end support. Free consultation.',
         ],
         '/bookkeeping' => [
             'title' => 'Bookkeeping Services in Ontario | Verma Accounting',

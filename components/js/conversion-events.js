@@ -87,6 +87,66 @@
 
   window.VermaTrack = { track: track, sanitize: sanitize };
 
+  var startedForms = {};
+
+  function formTypeFrom(form) {
+    var slugInput = form.querySelector('input[name="form_slug"]');
+    var slug = slugInput ? String(slugInput.value || '') : '';
+    if (slug === 'contact') return 'contact';
+    if (slug === 'tax-intake') return 'tax_intake';
+    return null;
+  }
+
+  function isTrackableField(el) {
+    if (!el || !el.closest) return false;
+    var field = el.matches && el.matches('input, select, textarea') ? el : el.closest('input, select, textarea');
+    if (!field) return false;
+    var type = (field.getAttribute('type') || '').toLowerCase();
+    if (type === 'hidden' || type === 'submit' || type === 'button') return false;
+    var name = field.getAttribute('name') || '';
+    if (name === 'website_url' || name === '_form_token' || name === '_form_ts' || name === 'form_slug') return false;
+    return true;
+  }
+
+  function trackFormStart(formType, placement) {
+    if (!formType || startedForms[formType]) return;
+    startedForms[formType] = true;
+    track('form_start', { form_type: formType, placement: placement });
+  }
+
+  document.addEventListener(
+    'focusin',
+    function (event) {
+      var target = event.target;
+      if (target && target.id === 'tax-year-select') {
+        var taxForm = document.getElementById('custom-form');
+        if (taxForm && formTypeFrom(taxForm) === 'tax_intake') {
+          trackFormStart('tax_intake', 'tax_year');
+        }
+        return;
+      }
+      if (!isTrackableField(target)) return;
+      var form = target.closest('#my-form, #custom-form');
+      if (!form) return;
+      trackFormStart(formTypeFrom(form), form.id || 'form');
+    },
+    true
+  );
+
+  function isConsultationClick(el, href) {
+    if (
+      el.hasAttribute('data-calendly-url') ||
+      href.indexOf('calendly.com/vermaaccounting-info') !== -1 ||
+      el.id === 'verma-engagement-book'
+    ) {
+      return true;
+    }
+    if (el.classList && el.classList.contains('appointment-button')) return true;
+    var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    var contactHref = href === '/contact' || href.indexOf('/contact?') === 0;
+    return contactHref && /consultation/i.test(text);
+  }
+
   document.addEventListener(
     'click',
     function (event) {
@@ -97,7 +157,6 @@
       var placement = el.getAttribute('data-track-placement') || 'unknown';
 
       if (href.indexOf('tel:') === 0) {
-        track('click_to_call', { placement: placement, link_type: 'tel' });
         track('phone_click', { placement: placement, link_type: 'tel' });
         return;
       }
@@ -107,12 +166,12 @@
         return;
       }
 
-      if (
-        el.hasAttribute('data-calendly-url') ||
-        href.indexOf('calendly.com/vermaaccounting-info') !== -1 ||
-        el.id === 'verma-engagement-book'
-      ) {
-        track('booking_start', { placement: placement || 'booking_link', link_host: 'calendly.com' });
+      if (isConsultationClick(el, href)) {
+        track('consultation_click', {
+          placement: placement === 'unknown' ? 'consultation_cta' : placement,
+          link_host: href.indexOf('calendly.com') !== -1 ? 'calendly.com' : 'vermaaccounting.ca',
+          link_type: href.indexOf('calendly.com') !== -1 ? 'calendly' : 'contact',
+        });
         return;
       }
 
@@ -192,7 +251,7 @@
     }
   };
 
-  // Confirmed Calendly booking only (origin-validated). Opening the widget stays booking_start.
+  // Confirmed Calendly booking only. Opening the scheduler is consultation_click.
   function isCalendlyOrigin(origin) {
     try {
       var host = new URL(String(origin || '')).hostname;

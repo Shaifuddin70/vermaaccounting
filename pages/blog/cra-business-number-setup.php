@@ -7,11 +7,11 @@ return [
     'path' => '/blog/cra-business-number-setup',
     'type' => 'article',
     'template' => 'article',
-    'title' => 'How do I complete CRA business number setup?',
-    'h1' => 'How do I complete CRA business number setup?',
-    'excerpt' => 'Decide if you need a BN, then follow step-by-step CRA business number setup: online, phone, or RC1 mail methods, program accounts, and immediate next steps.',
+    'title' => 'Do you need a CRA business number?',
+    'h1' => 'Do you need a CRA business number?',
+    'excerpt' => 'Decide whether your business needs a CRA business number, and how GST/HST, payroll, and corporate accounts attach to it.',
     'body_html' => <<<'HTML'
-<p>If you are starting or changing a business in Ontario, CRA business number setup is often one of the first administrative tasks. This article gives a short decision checklist so you can confirm whether you need a BN, then walks through the fastest CRA-approved registration methods, the exact information to have on hand, which program accounts to add, common errors to avoid, and when to call an accountant for help.</p>
+<p>A CRA business number is not automatic for every new activity. This page helps you decide whether you need one, and what GST/HST, payroll, and corporate accounts mean once a number exists. If you already know you need a number and want the Ontario registration steps, use the <a href="/blog/cra-business-number-setup-guide-ontario">Ontario business number setup guide</a>.</p>
 
 <h2>Do you need a CRA business number</h2>
 
@@ -34,63 +34,27 @@ return [
 
 <p>Read the CRA explanation of the business number and program accounts for the formal description: <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account.html" target="_blank" rel="nofollow noopener noreferrer">Business number and CRA program accounts</a>.</p>
 
-<h2>Fastest registration methods: online, phone, or mail</h2>
+<h2>Where to go once you know you need a number</h2>
 
-<p>The CRA accepts BN registration using Business Registration Online, by telephone, or by mailing Form RC1. Each method is valid, but they differ in speed and the information you must supply. The official how-to guidance explains all three options.</p>
-
-<h3>Online: Business Registration Online — step by step</h3>
-
-<p>Business Registration Online is the CRA’s fastest and easiest option for most Canadian resident business owners. The online flow guides you through your business structure, legal and operating names, contact details, fiscal year-end, and which program accounts you want to open at the same time. In many cases you will receive immediate confirmation and your BN and program account numbers the same day.</p>
-
-<p>Expect the online screens to let you add GST/HST, payroll, import/export, and other program accounts simultaneously. For the CRA resident registration instructions see: <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/how-register/resident.html" target="_blank" rel="nofollow noopener noreferrer">Register as a resident with a Canadian business</a>.</p>
-
-<h3>By phone or mail: what to prepare and the RC1 form</h3>
-
-<p>If you prefer to register by phone or must use Form RC1 because of special circumstances, you will provide the same core information as the online form. Mailing RC1 remains an option when online registration is not available. Phone registration can be useful if you want to ask clarifying questions as you register.</p>
-
-<p>The CRA explains telephone and mail options and provides the RC1 details here: <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/business-registration/business-number-program-account/how-register.html" target="_blank" rel="nofollow noopener noreferrer">How to register</a>.</p>
-
-<ul>
-  <li>Phone registration is practical for real-time questions, but you must still have the same documents and details ready.</li>
-  <li>Mailing RC1 typically takes longer to process and can be delayed by incomplete fields or unclear names.</li>
-  <li>Always keep a photocopy or scan of your completed RC1 and any CRA confirmations for your records.</li>
-</ul>
+<p>Registration itself is a separate task: Business Registration Online, a phone call, or Form RC1. The click-by-click Ontario checklist, including what to gather and how to link My Business Account, is in the <a href="/blog/cra-business-number-setup-guide-ontario">Ontario CRA business number setup guide</a>. If you want that work done with your books, see <a href="/business-registration">business registration</a>.</p>
 
 <h2>Which CRA program accounts should you add now</h2><figure class="article-image recovery-inline-image"><img decoding="async" src="https://res.cloudinary.com/dmboo1nu1/image/upload/v1786084978/ai-images/pseewlfjax6cdytxklot.png" alt="Which CRA program accounts should you add now — CRA business number setup" width="1200" height="1024" loading="lazy"></figure>
 
 <p>Deciding which program accounts to add during BN registration saves you a second application and keeps all accounts linked to the same BN. Add accounts now when you expect to need them right away.</p>
 
 <ul>
-  <li>GST/HST account: add this if you will collect GST/HST from customers. The CRA states a BN is required for GST/HST accounts.</li>
-  <li>Payroll deductions account: add this if you will have employees and must remit income tax withholdings, Canada Pension Plan contributions, and Employment Insurance premiums. The CRA payroll registration guidance explains how to open a payroll account: <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/open-manage-payroll-account/how-register.html" target="_blank" rel="nofollow noopener noreferrer">How to register a payroll account</a>.</li>
+  <li>GST/HST account: add this if you will collect GST/HST from customers. Read the <a href="/ottawa/gst-hst-filing">GST/HST filing</a> page for how that account is used after registration, and the CRA page on when a BN is required.</li>
+  <li>Payroll deductions account: add this if you will have employees and must remit income tax withholdings, Canada Pension Plan contributions, and Employment Insurance premiums. The registration steps are in <a href="/blog/payroll-account-setup-cra">CRA payroll account setup</a>. Ongoing pay runs are covered on <a href="/ontario/payroll-services">Ontario payroll services</a>.</li>
   <li>Import and CBSA accounts: if you will import commercial goods register for the appropriate CBSA systems, such as CARM. See the Canada Border Services Agency CARM start guide: Get started with CARM.</li>
 </ul>
 
 <p>You can add program accounts later, but setting them up immediately reduces administrative work and avoids gaps in compliance or remittance responsibilities.</p>
 
-<h2>Exactly what to have on hand before you start</h2>
+<h2>Choosing the wrong account is the usual mistake</h2>
 
-<p>Prepare these details so you can complete Business Registration Online or the RC1 in one sitting:</p>
+<p>A business number and a program account are not the same thing. Opening GST/HST when you are under the small-supplier threshold, or opening payroll before anyone is actually an employee, creates filings you then have to keep. The reverse is also common: an incorporated company with staff and no payroll account, or invoices that charge HST with no RT account behind them.</p>
 
-<ul>
-  <li>Legal name of the business and operating or trade name if different.</li>
-  <li>Business structure: sole proprietor, partnership, corporation, or other legal form.</li>
-  <li>If incorporated, the incorporation number and jurisdiction of incorporation.</li>
-  <li>Business address, mailing address if different, and primary contact information.</li>
-  <li>Social Insurance Number for an individual registrant when required for resident registration, or identification details for non-resident registrants.</li>
-  <li>Short description of main business activities and the primary industry description or NAICS code if known.</li>
-  <li>Planned fiscal year-end date for accounting and tax reporting.</li>
-  <li>Expected payroll start date and estimated number of employees, if adding a payroll account.</li>
-  <li>Estimated annual taxable supplies if you will register for GST/HST voluntarily or expect to be required to register later.</li>
-</ul>
-
-<p>The CRA resident registration instructions describe the specific fields they will request.</p>
-
-<h2>Timing, common mistakes, and how to fix registration problems</h2>
-
-<p>Online registration is usually fastest. Phone or mailed RC1 submissions take longer. Common mistakes that cause delays include mismatched legal names, incomplete contact information, selecting incorrect program accounts, and attempting to create a new BN when one already exists for the same legal entity.</p>
-
-<p>If you suspect a duplicate BN, contact the CRA rather than creating another number. The government explains how to find an existing BN and manage changes here: <a href="https://www.canada.ca/en/services/taxes/business-registration.html" target="_blank" rel="nofollow noopener noreferrer">Business registration with the CRA</a>. Keep CRA confirmations and reference numbers, because they speed troubleshooting and corrections.</p>
+<p>If a number may already exist for the same legal entity, stop and look it up before applying again. The government explains how to find an existing BN here: <a href="https://www.canada.ca/en/services/taxes/business-registration.html" target="_blank" rel="nofollow noopener noreferrer">Business registration with the CRA</a>. The documents and screen order for a new registration are in the <a href="/blog/cra-business-number-setup-guide-ontario">Ontario setup guide</a>.</p>
 
 <h2>When to call an accountant: decision criteria and common objections</h2><figure class="article-image recovery-inline-image"><img decoding="async" src="https://res.cloudinary.com/dmboo1nu1/image/upload/v1786085020/ai-images/xmigy1i0p2pyomzbptkt.png" alt="When to call an accountant: decision criteria and common objections — CRA business number setup" width="1200" height="1024" loading="lazy"></figure>
 
@@ -106,18 +70,16 @@ return [
 
 <p>Common objections to hiring an accountant include cost, a desire to DIY, and privacy concerns. A professional reduces the risk of mis-registration, ensures the correct program accounts are chosen, and integrates the BN with bookkeeping and payroll software. Verma Accounting &amp; Financial Services offers CRA-compliant registration, integration with cloud systems, and a three-step onboarding process that includes consultation, setup and review, and ongoing support. Learn more on the firm’s business registration page: <a href="https://vermaaccounting.ca/business-registration">Verma Accounting business registration</a>.</p>
 
-<h2>A concise step-by-step checklist you can follow now</h2>
+<h2>A short decision before you register</h2>
 
 <ol>
-  <li>Decide whether you need a BN using the decision checklist above and the CRA guidance on when you need a BN.</li>
-  <li>Gather documents and information listed in the preparation checklist.</li>
-  <li>Choose your method: Business Registration Online for speed, phone if you need real-time help, or RC1 by mail if online is not possible.</li>
-  <li>Complete the registration and add any necessary program accounts such as GST/HST, payroll, or import accounts.</li>
-  <li>Save your BN and program account numbers, and update your bookkeeping and payroll software immediately.</li>
-  <li>Keep confirmation records and contact the CRA or your accountant if you see an error or suspect a duplicate BN.</li>
+  <li>Confirm the legal entity: sole proprietor, partnership, or corporation. One entity gets one business number.</li>
+  <li>List the program accounts you actually need now: GST/HST, payroll, import, or corporate income tax.</li>
+  <li>If none of those apply yet, you can wait. If one does, follow the <a href="/blog/cra-business-number-setup-guide-ontario">Ontario registration steps</a>.</li>
+  <li>After the accounts exist, record the numbers in your bookkeeping and payroll software and set the filing dates.</li>
 </ol>
 
-<p>If you prefer professional help, Verma Accounting can complete the registration, ensure the correct program accounts are added, and integrate the BN with your cloud-based accounting and payroll systems. Find details on the firm’s business registration page: <a href="https://vermaaccounting.ca/business-registration">business registration</a>.</p>
+<p>If you want that decision reviewed with your books, start from <a href="/business-registration">business registration</a> or <a href="/contact">request a consultation</a>.</p>
 
 <h2>What to expect after registration and simple next steps</h2>
 
@@ -183,8 +145,8 @@ HTML,
     'city_name' => '',
     'city_region' => '',
     'seo' => [
-        'title' => 'How do I complete CRA business number setup? | Verma Accounting',
-        'description' => 'Decide if you need a BN, then follow step-by-step CRA business number setup: online, phone, or RC1 mail methods, program accounts, and immediate next steps.',
+        'title' => 'Do You Need a CRA Business Number? | Verma Accounting',
+        'description' => 'Decide whether your business needs a CRA business number, and how GST/HST, payroll, and corporate accounts attach to it.',
         'robots_index' => 'index',
         'robots_follow' => 'follow',
         'og_image_url' => '',

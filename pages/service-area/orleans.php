@@ -2,18 +2,15 @@
 
 declare(strict_types=1);
 
-/** Public Orléans city page. Keep local edits if re-exporting from the CMS. */
-return [
-    'path' => '/service-area/orleans',
-    'type' => 'city',
-    'template' => 'full-width',
-    'title' => 'Accountant in Orléans, Ontario',
-    'h1' => 'Accounting Services in Orléans, Ontario',
-    'excerpt' => <<<'HTML'
-Orléans accounting services for small businesses, corporations, self-employed professionals, and families. Bookkeeping, payroll, personal tax, corporate tax, GST/HST, and financial reporting from Verma Accounting.
-HTML,
-    'body_html' => <<<'HTML'
-<section class="common-section">
+/** Public city page. Keep local edits if re-exporting from the CMS. */
+return array (
+  'path' => '/service-area/orleans',
+  'type' => 'city',
+  'template' => 'full-width',
+  'title' => 'Accountant in Orléans, Ontario',
+  'h1' => 'Accounting Services in Orléans, Ontario',
+  'excerpt' => 'Orléans accounting for shops, restaurants, and family businesses: daily sales, staff payroll, GST/HST, and the owner\'s personal or corporate return.',
+  'body_html' => '<section class="common-section">
 <div class="container">
 <div class="row align-items-center">
 <div class="col-lg-6 order-lg-last">
@@ -21,11 +18,10 @@ HTML,
 </div>
 <div class="col-lg-6">
 <h1 class="section-title">Accounting Services in Orléans, Ontario</h1>
-<p>Verma Accounting provides <strong>accounting services in Orléans</strong> for owner-managed businesses, incorporated companies, self-employed professionals, and households. We organise financial records, prepare reports you can use, and keep bookkeeping, payroll, GST/HST, and tax filings connected throughout the year.</p>
-<p>Orléans clients in east Ottawa can use the same online process, including businesses and households near Gloucester, Ottawa, and Rockland.</p>
-<p>If you need a clearer picture of cash flow, year-end statements, or a practical plan for CRA deadlines, start with a free consultation. We explain the scope in plain language and give you a quote before work begins.</p>
+<p>Orléans shops, cafés, and family businesses need daily sales and staff pay in the same books. Card deposits, tips, supplier bills, and a part-time payroll hit one or two accounts every week. Verma Accounting closes that activity through the month, then prepares the owner\'s personal return or the company\'s T2 from those records.</p>
+<p>The consultation is free. You get a quote before work begins, and you can meet by phone or video.</p>
 <div class="cta-buttons left"><a class="cta-button primary" href="/contact">Get Free Consultation</a> <a class="cta-button orange" href="tel:+16133186478">+1 (613) 318-6478</a></div>
-<p class="mt-3 mb-0">See the full <a href="/accounting">accounting services</a> overview, or compare options on our <a href="/ottawa/small-business-accountant">Ottawa small business accountant</a> page.</p>
+<p class="mt-3 mb-0">Restaurant sales and tips are on the <a href="/industries/restaurants-food-services">restaurant page</a>. Shops and online inventory are on <a href="/industries/retail-ecommerce">retail</a>. Staff pay is on <a href="/payroll">payroll services</a>.</p>
 </div>
 </div>
 </div>
@@ -33,7 +29,7 @@ HTML,
 <section class="cta-appointment-section">
 <div class="container">
 <div class="cta-appointment-content">
-<div class="cta-text"><span class="cta-prefix">Looking for help with</span> <span id="typing-text">Accounting Services in Orléans?</span></div>
+<div class="cta-text"><span class="cta-prefix">Looking for help with</span> <span id="typing-text">sales, staff, and HST?</span></div>
 <div class="cta-action"><a class="appointment-button" href="https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1" target="_blank" rel="noopener noreferrer">Book an Appointment</a></div>
 </div>
 </div>
@@ -42,13 +38,12 @@ HTML,
 <div class="container">
 <div class="row align-items-center">
 <div class="col-lg-6">
-<div class="img-box scroll-animate-left"><img decoding="async" src="/images/financial-accounting.jpg" alt="Financial accounting and reporting for Orléans businesses" width="800" height="600" loading="lazy"></div>
+<div class="img-box scroll-animate-left"><img decoding="async" src="/images/book-keeping.jpg" alt="Sales and payroll records for an Orléans shop or restaurant" width="800" height="600" loading="lazy"></div>
 </div>
 <div class="col-lg-6">
-<h2 class="section-title">Orléans accounting built around usable financial records</h2>
-<p>Accounting is more than a year-end tax return. Orléans businesses need current books, reconciled bank accounts, and statements that show income, expenses, assets, and liabilities. We help you keep that information organised so decisions, financing conversations, and tax filings start from the same numbers.</p>
-<p>Our <a href="/accounting">financial accounting services</a> cover reporting, year-end closing support, and the records behind a corporate return. Day-to-day transaction work sits with <a href="/ottawa/bookkeeping-services">Ottawa bookkeeping services</a> and our main <a href="/bookkeeping">bookkeeping</a> page. When you need both, we keep the monthly close and the accounting review in one workflow.</p>
-<p>Clients in Orléans and nearby communities can share documents securely and meet by phone or video. We work with QuickBooks, Xero, and FreshBooks, and we bring more than 7 years of experience with Canadian accounting practices and CRA requirements.</p>
+<h2 class="section-title">A storefront and a household are different files</h2>
+<p>East-end family businesses often put the owner\'s drawings and the shop\'s deposits in accounts that were never set up for both. Tips, cash, and card batches need a sales summary. Supplier invoices need a cost of goods or food-cost view. Payroll has to match what was withheld, not a round number transferred to staff.</p>
+<p>We keep the shop close separate from the family\'s personal return. <a href="/ottawa/bookkeeping-services">Bookkeeping</a> is the monthly close. <a href="/blog/payroll-deductions-explained">Paycheck deductions</a> explain what staff see. <a href="/personal-tax">Personal tax</a> is the household return once the business numbers are reliable. Clients toward <a href="/service-area/gloucester">Gloucester</a> and <a href="/service-area/rockland">Rockland</a> with a shop or restaurant can use the same online workflow.</p>
 </div>
 </div>
 </div>
@@ -56,40 +51,16 @@ HTML,
 <section class="other-services-section common-section">
 <div class="container">
 <div class="scroll-animate">
-<h2 class="section-title text-center">Accounting and tax services for Orléans clients</h2>
-<p class="text-center mb-5 mx-auto" style="max-width:760px;">Use the local pages for Ottawa-area scope, or open the main service pages for a broader overview. Each engagement starts with a consultation so the work matches your records, deadlines, and reporting needs.</p>
+<h2 class="section-title text-center">Services for an Orléans shop or family business</h2>
+<p class="text-center mb-5 mx-auto" style="max-width:760px;">Sales, payroll, and HST are the operating cycle. The owner\'s return comes after that cycle is recorded.</p>
 </div>
 <div class="row mt-4">
-<div class="col-lg-4 col-md-6 mb-5">
-<div class="services scroll-animate-scale"><a class="services-thumbnail" href="/accounting"><img decoding="async" loading="lazy" class="thumb" src="/images/financial-accounting.jpg" alt="Accounting and financial reporting services in Orléans"><strong class="services-title">Accounting and Financial Reporting</strong></a>
-<p class="services-description">Prepare organised financial statements, review performance, and keep year-end records ready for owners, lenders, and corporate tax filing. Start with <a href="/accounting">accounting services</a> or the <a href="/ottawa/small-business-accountant">Ottawa small business accountant</a> page.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-5">
-<div class="services scroll-animate-scale"><a class="services-thumbnail" href="/ottawa/bookkeeping-services"><img decoding="async" loading="lazy" class="thumb" src="/images/book-keeping.jpg" alt="Bookkeeping services for Orléans small businesses"><strong class="services-title">Bookkeeping Services</strong></a>
-<p class="services-description">Monthly or catch-up bookkeeping with transaction categorisation, bank and credit card reconciliations, and regular reports. Also see <a href="/bookkeeping">bookkeeping services</a> and our <a href="/blog/bookkeeping-services-ontario">Ontario bookkeeping guide</a>.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-5">
-<div class="services scroll-animate-scale"><a class="services-thumbnail" href="/ottawa/corporate-tax-accountant"><img decoding="async" loading="lazy" class="thumb" src="/images/corporate-tax.jpg" alt="Corporate T2 tax return services for Orléans businesses"><strong class="services-title">Corporate Tax Returns (T2)</strong></a>
-<p class="services-description">Year-end support for incorporated Orléans businesses, including records review, financial statements, and T2 preparation. Read more on <a href="/corporate-tax">corporate tax</a> and the <a href="/blog/corporate-tax-filing-checklist-ontario-businesses">corporate tax filing checklist</a>.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-5">
-<div class="services scroll-animate-scale"><a class="services-thumbnail" href="/personal-tax"><img decoding="async" loading="lazy" class="thumb" src="/images/personal-tax.jpg" alt="Personal income tax preparation in Orléans"><strong class="services-title">Personal Tax Preparation</strong></a>
-<p class="services-description">Personal returns for employees, families, landlords, newcomers, and self-employed clients. Use the <a href="/personal-tax">personal tax</a> checklist, then continue through <a href="/tax-intake">tax intake</a> when you are ready to start.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-5">
-<div class="services scroll-animate-scale"><a class="services-thumbnail" href="/ontario/payroll-services"><img decoding="async" loading="lazy" class="thumb" src="/images/payroll.jpg" alt="Payroll processing and CRA remittance support in Orléans"><strong class="services-title">Payroll Services</strong></a>
-<p class="services-description">Pay runs, source deductions, remittance support, and year-end T4 preparation for Orléans employers. See <a href="/payroll">payroll services</a> and <a href="/ontario/payroll-services">Ontario payroll services</a>.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-5">
-<div class="services scroll-animate-scale"><a class="services-thumbnail" href="/ottawa/gst-hst-filing"><img decoding="async" loading="lazy" class="thumb" src="/images/business-registration.jpg" alt="GST/HST filing and business registration support in Orléans"><strong class="services-title">GST/HST and Business Registration</strong></a>
-<p class="services-description">GST/HST filing support for Orléans businesses, plus help understanding business numbers, GST/HST accounts, and payroll accounts. See <a href="/ottawa/gst-hst-filing">GST/HST filing</a> and <a href="/business-registration">business registration</a>.</p>
-</div>
-</div>
+<div class="col-lg-4 col-md-6 mb-5"><div class="services scroll-animate-scale"><a class="services-thumbnail" href="/industries/restaurants-food-services"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/restaurants.jpg" alt="Bookkeeping for Orléans restaurants and cafés"><strong class="services-title">Restaurants and cafés</strong></a><p class="services-description">Daily sales, tips, food cost, and staff pay. The industry page is <a href="/industries/restaurants-food-services">restaurants</a>.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-5"><div class="services scroll-animate-scale"><a class="services-thumbnail" href="/industries/retail-ecommerce"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/retail.jpg" alt="Bookkeeping for Orléans shops"><strong class="services-title">Retail counters</strong></a><p class="services-description">Card batches, inventory, and fees for a shop. See <a href="/industries/retail-ecommerce">retail and online stores</a>.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-5"><div class="services scroll-animate-scale"><a class="services-thumbnail" href="/payroll"><img decoding="async" loading="lazy" class="thumb" src="/images/payroll.jpg" alt="Payroll for Orléans shop staff"><strong class="services-title">Staff payroll</strong></a><p class="services-description">Pay runs, source deductions, remittances, and T4s for part-time or full-time staff. <a href="/ontario/payroll-services">Ontario payroll</a> explains the scope.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-5"><div class="services scroll-animate-scale"><a class="services-thumbnail" href="/ottawa/bookkeeping-services"><img decoding="async" loading="lazy" class="thumb" src="/images/book-keeping.jpg" alt="Monthly bookkeeping for an Orléans storefront"><strong class="services-title">Monthly shop close</strong></a><p class="services-description">Sales, suppliers, and payroll reconciled on a schedule. <a href="/ottawa/bookkeeping-services">Bookkeeping services</a>.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-5"><div class="services scroll-animate-scale"><a class="services-thumbnail" href="/ottawa/gst-hst-filing"><img decoding="async" loading="lazy" class="thumb" src="/images/business-registration.jpg" alt="GST/HST on Orléans taxable sales"><strong class="services-title">HST on taxable sales</strong></a><p class="services-description">The GST/HST return uses the same sales number as the books. <a href="/ottawa/gst-hst-filing">GST/HST filing</a>.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-5"><div class="services scroll-animate-scale"><a class="services-thumbnail" href="/personal-tax"><img decoding="async" loading="lazy" class="thumb" src="/images/personal-tax.jpg" alt="Household tax for an Orléans business owner"><strong class="services-title">The owner\'s return</strong></a><p class="services-description">Personal tax after the shop numbers are reliable, or a T2 if the family business is incorporated. <a href="/personal-tax">Personal tax</a> and <a href="/corporate-tax">corporate tax</a>.</p></div></div>
 </div>
 </div>
 </section>
@@ -97,24 +68,10 @@ HTML,
 <div class="container">
 <div class="home-industries-header scroll-animate">
 <h2 class="section-title">Industries We Serve</h2>
-<p>Orléans businesses do not all keep books the same way. We set up accounting, bookkeeping, payroll, and tax support around how your industry actually earns, spends, and reports.</p>
+<p>Restaurants, retail counters, and family companies are the focus. The other industry pages are available when the business is a trade, a clinic, or a rental beside the shop.</p>
 </div>
 <div class="home-industries-grid">
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/trucking-transportation"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/trucking.jpg" alt="Semi truck on the highway"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Trucking and transportation</strong><span class="home-industry-card-summary">Fuel, truck costs, driver pay, and filings for carriers and owner-operators.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/real-estate-landlords"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/landlords.jpg" alt="Residential house exterior"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Real estate investors and landlords</strong><span class="home-industry-card-summary">Rent, repairs, and costs tracked by property for cleaner reporting and tax time.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/construction-contractors"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/construction.jpg" alt="Construction workers on a job site"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Construction and contractors</strong><span class="home-industry-card-summary">Jobs, materials, subcontractor pay, and HST tracked so project margins stay visible.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/restaurants-food-services"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/restaurants.jpg" alt="Restaurant dining room ready for guests"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Restaurants and food services</strong><span class="home-industry-card-summary">Daily sales, tips, food costs, and staff pay for restaurants and cafés.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/cleaning-businesses"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/cleaning.jpg" alt="Cleaning supplies and mop on a floor"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Cleaning businesses</strong><span class="home-industry-card-summary">Invoices, supplies, and pay records kept clear as the business grows.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/self-employed-gig-workers"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/gig-workers.jpg" alt="Driver behind the wheel of a car"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Self-employed and gig workers</strong><span class="home-industry-card-summary">Income, vehicle costs, and expenses organised for freelancers and drivers.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/professional-services"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/professional.jpg" alt="Professionals meeting in an office"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Professional services</strong><span class="home-industry-card-summary">Billing, expenses, and small-business reporting for consultants and offices.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/retail-ecommerce"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/retail.jpg" alt="Clothing racks in a retail shop"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Retail and online stores</strong><span class="home-industry-card-summary">Sales, fees, and inventory matched for shops and online sellers.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/startups-corporations"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/startups.jpg" alt="Startup team working together at a table"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Startups and corporations</strong><span class="home-industry-card-summary">Books, payroll, and corporate tax setup for new and growing companies.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/real-estate-professionals"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/realtors.jpg" alt="Homes on a residential street"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Realtors and real estate agents</strong><span class="home-industry-card-summary">Commissions, fees, and costs tracked so agent filings stay clear.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/trades-and-home-services"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/trades.jpg" alt="Technician working with tools"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Trades and home services</strong><span class="home-industry-card-summary">Service-call income reviewed after parts, labour, and travel costs.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/healthcare-and-clinics"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/healthcare.jpg" alt="Clinic hallway and medical office"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Healthcare and clinics</strong><span class="home-industry-card-summary">Clinic billings, insurer deposits, and practitioner splits reconciled.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/manufacturing-and-wholesale"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/manufacturing.jpg" alt="Factory floor with industrial equipment"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Manufacturing and wholesale</strong><span class="home-industry-card-summary">Inventory tracked from purchase through production and sale.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/non-profits-and-associations"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/nonprofit.jpg" alt="Volunteers packing donations together"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Non-profits and associations</strong><span class="home-industry-card-summary">Grants, dues, and program spending organised for board reports.</span></span></a></article>
-<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/individuals-and-families"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/personal-tax.jpg" alt="Person reviewing tax papers at a desk"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Individuals and families</strong><span class="home-industry-card-summary">Document checklists and personal tax support for Orléans households.</span></span></a></article>
+<article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/trucking-transportation"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/trucking.jpg" alt="Semi truck on the highway"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Trucking and transportation</strong><span class="home-industry-card-summary">Delivery vehicles only when they support the shop, with fuel kept apart from food cost.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/real-estate-landlords"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/landlords.jpg" alt="Residential house exterior"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Real estate investors and landlords</strong><span class="home-industry-card-summary">A rental the family holds outside the storefront books.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/construction-contractors"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/construction.jpg" alt="Construction workers on a job site"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Construction and contractors</strong><span class="home-industry-card-summary">Fit-out or contractor costs for the premises, tracked as a project.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/restaurants-food-services"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/restaurants.jpg" alt="Restaurant dining room ready for guests"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Restaurants and food services</strong><span class="home-industry-card-summary">Sales, tips, food cost, and staff pay for restaurants and cafés.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/cleaning-businesses"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/cleaning.jpg" alt="Cleaning supplies and mop on a floor"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Cleaning businesses</strong><span class="home-industry-card-summary">A cleaning contract only if it is a separate sales stream.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/self-employed-gig-workers"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/gig-workers.jpg" alt="Driver behind the wheel of a car"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Self-employed and gig workers</strong><span class="home-industry-card-summary">Delivery or gig work that is not the shop\'s sales.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/professional-services"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/professional.jpg" alt="Professionals meeting in an office"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Professional services</strong><span class="home-industry-card-summary">A family office only when the business has moved past the counter.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/retail-ecommerce"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/retail.jpg" alt="Clothing racks in a retail shop"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Retail and online stores</strong><span class="home-industry-card-summary">Card sales, fees, and inventory for a retail counter or online shop.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/startups-corporations"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/startups.jpg" alt="Startup team working together at a table"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Startups and corporations</strong><span class="home-industry-card-summary">A newly incorporated family business that still needs a sales close.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/real-estate-professionals"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/realtors.jpg" alt="Homes on a residential street"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Realtors and real estate agents</strong><span class="home-industry-card-summary">Not the usual file here unless commissions are the business.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/trades-and-home-services"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/trades.jpg" alt="Technician working with tools"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Trades and home services</strong><span class="home-industry-card-summary">A trade counter that also sells parts and pays a small crew.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/healthcare-and-clinics"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/healthcare.jpg" alt="Clinic hallway and medical office"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Healthcare and clinics</strong><span class="home-industry-card-summary">A clinic only if that is the actual business, not a café.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/manufacturing-and-wholesale"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/manufacturing.jpg" alt="Factory floor with industrial equipment"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Manufacturing and wholesale</strong><span class="home-industry-card-summary">Wholesale or production beside a retail counter.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/non-profits-and-associations"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/nonprofit.jpg" alt="Volunteers packing donations together"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Non-profits and associations</strong><span class="home-industry-card-summary">A community group\'s receipts, if that is the organisation you need filed.</span></span></a></article><article class="home-industry-card scroll-animate-scale"><a class="home-industry-card-link" href="/industries/individuals-and-families"><span class="home-industry-card-media"><img decoding="async" loading="lazy" class="thumb" src="/images/industries/personal-tax.jpg" alt="Person reviewing tax papers at a desk"></span><span class="home-industry-card-body"><strong class="home-industry-card-title">Individuals and families</strong><span class="home-industry-card-summary">The owner\'s household return, prepared after the shop close.</span></span></a></article>
 </div>
 <div class="cta-buttons home-industries-cta"><a href="/industries" class="cta-button primary">View all industries</a></div>
 </div>
@@ -122,46 +79,16 @@ HTML,
 <section class="common-section">
 <div class="container">
 <div class="scroll-animate">
-<h2 class="section-title text-center">Who we help in Orléans</h2>
-<p class="text-center mb-5 mx-auto" style="max-width:720px;">Accounting needs change with the way you earn income. We support Orléans clients who want organised records, useful reports, and a clear filing process.</p>
+<h2 class="section-title text-center">Orléans situations we can take on</h2>
+<p class="text-center mb-5 mx-auto" style="max-width:720px;">These are storefront and family-business problems. A consulting corporation with no daily sales belongs on the Kanata or Ottawa page instead.</p>
 </div>
 <div class="row">
-<div class="col-lg-4 col-md-6 mb-4">
-<div class="feature-item scroll-animate">
-<h3>Small businesses and startups</h3>
-<p>Retailers, restaurants, online stores, trades, and service businesses that need bookkeeping, payroll, GST/HST support, and monthly or year-end accounting.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-4">
-<div class="feature-item scroll-animate">
-<h3>Self-employed professionals</h3>
-<p>Freelancers, consultants, contractors, and sole proprietors who need income and expense records ready for personal tax. See the <a href="/blog/freelancer-accounting-guide">freelancer accounting guide</a>.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-4">
-<div class="feature-item scroll-animate">
-<h3>Incorporated businesses</h3>
-<p>Owner-managed corporations that need T2 preparation, financial statements, payroll support, and organised year-end files.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-4">
-<div class="feature-item scroll-animate">
-<h3>Landlords and property owners</h3>
-<p>Rental income records, expense tracking, and reporting by property. Related reading: <a href="/blog/rental-property-bookkeeping-ontario">rental property bookkeeping in Ontario</a>.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-4">
-<div class="feature-item scroll-animate">
-<h3>Individuals, families, and retirees</h3>
-<p>Personal tax preparation for employees, families, students, retirees, and households with more than one income source.</p>
-</div>
-</div>
-<div class="col-lg-4 col-md-6 mb-4">
-<div class="feature-item scroll-animate">
-<h3>Newcomers to Canada</h3>
-<p>Help understanding Canadian filing, the documents a return needs, and the accounting steps involved in starting a business.</p>
-</div>
-</div>
+<div class="col-lg-4 col-md-6 mb-4"><div class="feature-item scroll-animate"><h3>Cafés and restaurants</h3><p>Card and cash sales, tips, food purchases, and a weekly payroll that has to match the remittance.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-4"><div class="feature-item scroll-animate"><h3>Retail shops</h3><p>Daily deposits, supplier bills, and inventory or cost of goods that should explain the margin.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-4"><div class="feature-item scroll-animate"><h3>Family companies</h3><p>A storefront owned by the family, with draws that must stay out of cost of goods.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-4"><div class="feature-item scroll-animate"><h3>Part-time staff</h3><p>A few employees whose hours change by week and whose T4s still have to be right.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-4"><div class="feature-item scroll-animate"><h3>Sole proprietors with a counter</h3><p>The shop is not incorporated, but HST and the personal return still depend on a sales summary.</p></div></div>
+<div class="col-lg-4 col-md-6 mb-4"><div class="feature-item scroll-animate"><h3>Households attached to the shop</h3><p>The family\'s T4s and credits are a separate return from the business close.</p></div></div>
 </div>
 </div>
 </section>
@@ -169,79 +96,65 @@ HTML,
 <div class="container">
 <div class="row align-items-center">
 <div class="col-lg-6 order-lg-last">
-<div class="img-box scroll-animate-right"><img decoding="async" src="/images/happy-client.jpg" alt="Client reviewing accounting reports with Verma Accounting" width="800" height="600" loading="lazy"></div>
+<div class="img-box scroll-animate-right"><img decoding="async" src="/images/happy-client.jpg" alt="Reviewing shop sales against payroll and supplier bills" width="800" height="600" loading="lazy"></div>
 </div>
 <div class="col-lg-6">
-<h2 class="section-title">Why Orléans clients choose Verma Accounting</h2>
+<h2 class="section-title">What a useful shop close includes</h2>
 <ul class="ul-list">
-<li><strong>Accounting first:</strong> Books, reports, and filings stay connected, so tax work is not rebuilt from incomplete records.</li>
-<li><strong>Experienced support:</strong> More than 7 years of experience in Canadian accounting, bookkeeping, and tax-related work.</li>
-<li><strong>Year-round coordination:</strong> Bookkeeping, payroll, GST/HST, and tax preparation can be planned together instead of left until year-end.</li>
-<li><strong>Industry-aware setup:</strong> Chart of accounts and reporting follow the way your business actually operates.</li>
-<li><strong>Online service:</strong> Share documents securely from Orléans or nearby communities without an office visit.</li>
-<li><strong>Clear pricing:</strong> Start with a free consultation and receive a quote before work begins.</li>
+<li><strong>Sales are summarised:</strong> Card batches, cash, and tips are recorded as sales, not left as unidentified deposits.</li>
+<li><strong>Staff pay matches the remittance:</strong> Hours, deductions, and the CRA payment use one payroll record.</li>
+<li><strong>HST follows taxable sales:</strong> The GST/HST return uses the same sales figure as the books.</li>
+<li><strong>The family return is separate:</strong> Owner draws and T4s are not buried in the shop\'s cost of goods.</li>
+<li><strong>Online delivery:</strong> Upload statements and meet by phone or video. More than 7 years with Canadian books and filings.</li>
+<li><strong>A quote up front:</strong> Transaction volume and headcount change the fee, so we price after the consultation.</li>
 </ul>
-<p>If you are comparing firms, use our <a href="/blog/choosing-an-ottawa-accounting-firm-checklist">Ottawa accounting firm checklist</a>.</p>
+<p>See how payroll support is scoped on <a href="/blog/payroll-services-ontario">payroll services in Ontario</a>.</p>
 </div>
 </div>
 </div>
 </section>
 <section class="common-section">
 <div class="container">
-<h2 class="section-title text-center">Related accounting pages</h2>
-<p class="text-center mb-4 mx-auto" style="max-width:720px;">These pages go deeper on the services most Orléans clients ask about.</p>
+<h2 class="section-title text-center">Pages for shops and family businesses</h2>
 <ul class="ul-list">
-<li><a href="/accounting">Accounting services</a> — financial statements, reporting, and year-end support</li>
-<li><a href="/ottawa/small-business-accountant">Small business accountant in Ottawa</a> — practical service mixes for local owners</li>
-<li><a href="/ottawa/bookkeeping-services">Ottawa bookkeeping services</a> — monthly and catch-up books</li>
-<li><a href="/ottawa/corporate-tax-accountant">Corporate tax accountant in Ottawa</a> — T2 process and documents</li>
-<li><a href="/ottawa/gst-hst-filing">GST/HST filing</a> — registration and filing support</li>
-<li><a href="/personal-tax">Personal tax preparation</a> — checklist and quote path</li>
+<li><a href="/industries/restaurants-food-services">Restaurants and food services</a> — sales, tips, food cost, and staff</li>
+<li><a href="/industries/retail-ecommerce">Retail and online stores</a> — sales, fees, and inventory</li>
 <li><a href="/payroll">Payroll</a> and <a href="/ontario/payroll-services">Ontario payroll services</a></li>
-<li><a href="/business-registration">Business registration</a>, <a href="/services">all services</a>, and <a href="/industries">industries we serve</a></li>
-<li><a href="/service-area/gloucester">Gloucester</a>, <a href="/service-area/ottawa">Ottawa</a>, <a href="/service-area/rockland">Rockland</a>, and the full <a href="/service-area">service areas</a> list</li>
+<li><a href="/ottawa/bookkeeping-services">Bookkeeping</a> — the monthly close</li>
+<li><a href="/ottawa/gst-hst-filing">GST/HST filing</a> — tax on taxable sales</li>
+<li><a href="/personal-tax">Personal tax</a> — the household return</li>
+<li><a href="/ottawa/corporate-tax-accountant">Corporate tax</a> — if the family business is incorporated</li>
 </ul>
 </div>
 </section>
 <section class="common-section">
 <div class="container">
-<h2 class="section-title text-center">Related guides</h2>
-<p class="text-center mb-4 mx-auto" style="max-width:720px;">These articles cover the questions Orléans clients usually ask before they hire an accountant or clean up their books.</p>
+<h2 class="section-title text-center">Guides that match a storefront</h2>
 <ul class="ul-list">
-<li><a href="/blog/choosing-an-ottawa-accounting-firm-checklist">Choosing an Ottawa accounting firm</a></li>
-<li><a href="/blog/accounting-services-ontario">Accounting services in Ontario</a></li>
-<li><a href="/blog/financial-statements-preparation-ontario">Financial statements preparation for Ontario businesses</a></li>
-<li><a href="/blog/management-accounting-services-compared-what-to-look-for">Management accounting services compared</a></li>
+<li><a href="/blog/payroll-deductions-explained">Ontario paycheck deductions</a></li>
+<li><a href="/blog/payroll-remittance-schedule-cra-due-dates">Payroll remittance due dates</a></li>
 <li><a href="/blog/bookkeeping-services-ontario">Bookkeeping services in Ontario</a></li>
-<li><a href="/blog/nepean-bookkeeping-services">Nepean bookkeeping services</a></li>
-<li><a href="/blog/corporate-tax-services-ontario">Corporate tax services in Ontario</a></li>
-<li><a href="/blog/corporate-tax-filing-checklist-ontario-businesses">Corporate tax filing checklist</a></li>
-<li><a href="/blog/personal-tax-services-ontario">Personal tax services in Ontario</a></li>
-<li><a href="/blog/personal-tax-filing-checklist">Personal tax filing checklist</a></li>
-<li><a href="/blog/payroll-services-ontario">Payroll services in Ontario</a></li>
 <li><a href="/blog/gst-hst-registration-guide-red-flags">GST/HST registration red flags</a></li>
-<li><a href="/blog/business-incorporation-and-corporate-tax-filing">Business incorporation and corporate tax filing</a></li>
-<li><a href="/blog/rental-property-bookkeeping-ontario">Rental property bookkeeping in Ontario</a></li>
-<li><a href="/blog/freelancer-accounting-guide">Freelancer accounting guide</a></li>
-<li><a href="/blog/cra-compliance-checklist-ontario">CRA compliance checklist for Ontario</a></li>
+<li><a href="/blog/personal-tax-services-ontario">Personal tax for the household</a></li>
+<li><a href="/blog/how-to-build-a-cash-flow-forecast">Cash flow when sales and supplier bills fall in different weeks</a></li>
 </ul>
 </div>
 </section>
 <section class="common-section text-center">
 <div class="container">
-<h2 class="section-title mb-5">How to get started with a Orléans accountant</h2>
+<h2 class="section-title mb-5">Start with the shop, then the family return</h2>
 <div class="service-features">
 <div class="feature-item">
 <h3>1. Book a free consultation</h3>
-<p>Call <a href="tel:+16133186478">+1 (613) 318-6478</a> or <a href="/contact">contact us online</a>. Tell us whether you need accounting, bookkeeping, payroll, GST/HST, personal tax, or corporate tax support.</p>
+<p>Call <a href="tel:+16133186478">+1 (613) 318-6478</a> or <a href="/contact">contact us</a>. Say whether you are a café, a shop, or a family company, and how many people you pay.</p>
 </div>
 <div class="feature-item">
-<h3>2. Share your documents securely</h3>
-<p>Send the records needed for the agreed service through our <a href="/submit-documents">secure document portal</a>. First contact does not require SINs or tax slips on the public enquiry form.</p>
+<h3>2. Send sales and payroll records</h3>
+<p>After the quote, upload deposits, supplier bills, and pay records through the <a href="/submit-documents">document portal</a>.</p>
 </div>
 <div class="feature-item">
-<h3>3. Review the work and next deadlines</h3>
-<p>We complete the agreed accounting or tax work, keep the records organised, and flag the CRA dates that apply to your situation.</p>
+<h3>3. Close the month before you file</h3>
+<p>Sales, HST, and payroll are reconciled first. The personal return or T2 uses that close, and we note the next remittance dates.</p>
 </div>
 </div>
 </div>
@@ -249,22 +162,9 @@ HTML,
 <section class="service-areas-inline common-section" aria-labelledby="nearby-areas-heading">
 <div class="container">
 <h2 class="section-title text-center" id="nearby-areas-heading">Nearby areas we serve</h2>
-<p class="text-center service-areas-inline-intro">Verma Accounting also helps clients in these communities. Browse a city page or see our full <a href="/service-area">service areas</a> list.</p>
+<p class="text-center service-areas-inline-intro">Shops toward Gloucester, Rockland, and the rest of the east end can start on this page. Browse every <a href="/service-area">service area</a>.</p>
 <ul class="service-areas-chip-list">
-<li><a href="/service-area/arnprior">Arnprior</a></li>
-<li><a href="/service-area/barrhaven">Barrhaven</a></li>
-<li><a href="/service-area/carp">Carp</a></li>
-<li><a href="/service-area/casselman">Casselman</a></li>
-<li><a href="/service-area/gloucester">Gloucester</a></li>
-<li><a href="/service-area/kanata">Kanata</a></li>
-<li><a href="/service-area/kemptville">Kemptville</a></li>
-<li><a href="/service-area/manotick">Manotick</a></li>
-<li><a href="/service-area/nepean">Nepean</a></li>
-<li><a href="/service-area/ottawa">Ottawa</a></li>
-<li><a href="/service-area/riverside-south">Riverside South</a></li>
-<li><a href="/service-area/rockland">Rockland</a></li>
-<li><a href="/service-area/russell">Russell</a></li>
-<li><a href="/service-area/stittsville">Stittsville</a></li>
+<li><a href="/service-area/arnprior">Arnprior</a></li><li><a href="/service-area/barrhaven">Barrhaven</a></li><li><a href="/service-area/carp">Carp</a></li><li><a href="/service-area/casselman">Casselman</a></li><li><a href="/service-area/gloucester">Gloucester</a></li><li><a href="/service-area/kanata">Kanata</a></li><li><a href="/service-area/kemptville">Kemptville</a></li><li><a href="/service-area/manotick">Manotick</a></li><li><a href="/service-area/nepean">Nepean</a></li><li><a href="/service-area/ottawa">Ottawa</a></li><li><a href="/service-area/riverside-south">Riverside South</a></li><li><a href="/service-area/rockland">Rockland</a></li><li><a href="/service-area/russell">Russell</a></li><li><a href="/service-area/stittsville">Stittsville</a></li>
 </ul>
 <p class="text-center service-areas-inline-cta"><a class="cta-button primary" href="/contact">Get Free Consultation</a></p>
 </div>
@@ -274,80 +174,77 @@ HTML,
 <div class="row align-items-center">
 <div class="col-lg-6">
 <div class="contact-form-content scroll-animate-left">
-<h2>Contact an accountant serving Orléans, Ontario</h2>
-<p>Need accounting, bookkeeping, payroll, GST/HST, personal tax, or corporate tax support in Orléans? Tell us what you need and we will confirm scope, documents, and a clear quote. You can also browse our other <a href="/service-area">service areas</a>.</p>
+<h2>Ask about an Orléans shop or café</h2>
+<p>Tell us the type of sales, whether you have staff, and whether the business is a sole proprietorship or a corporation. We will confirm scope and price.</p>
 <div class="contact-info">
-<div class="contact-item">
-<div>
-<h3>Call Us</h3>
-<a href="tel:+16133186478">+1 (613) 318-6478</a></div>
-</div>
-<div class="contact-item">
-<div>
-<h3>Email Us</h3>
-<a href="mailto:info@vermaaccounting.ca">info@vermaaccounting.ca</a></div>
-</div>
+<div class="contact-item"><div><h3>Call Us</h3><a href="tel:+16133186478">+1 (613) 318-6478</a></div></div>
+<div class="contact-item"><div><h3>Email Us</h3><a href="mailto:info@vermaaccounting.ca">info@vermaaccounting.ca</a></div></div>
 </div>
 </div>
 </div>
 <div class="col-lg-6">
-<h3>Let's discuss your accounting needs</h3>
+<h3>Request a consultation</h3>
 {{contact_form}}
 </div>
 </div>
 </div>
-</section>
-HTML,
-    'author_name' => 'Rishabh Verma',
-    'published_at' => '2026-10-18 15:41:56',
-    'updated_at' => '2026-12-17 00:05:00',
-    'faqs' => [
-        [
-            'question' => 'What accounting services do you offer in Orléans?',
-            'answer' => 'We provide accounting and financial reporting, bookkeeping, payroll, GST/HST support, personal tax preparation, corporate tax filing, and business registration guidance for Orléans clients. Start with a free consultation so we can confirm the right mix for your records and deadlines.',
-        ],
-        [
-            'question' => 'How do I find a good accountant in Orléans?',
-            'answer' => 'Look for an accountant who can explain Canadian reporting and tax requirements clearly, work with businesses or households like yours, and confirm scope before work begins. Verma Accounting serves Orléans clients online, offers a free consultation, and provides a quote before work starts.',
-        ],
-        [
-            'question' => 'Do you prepare personal tax returns for Orléans residents?',
-            'answer' => 'Yes. We prepare and file personal income tax returns for employees, families, students, retirees, newcomers, landlords, and self-employed people in Orléans. We review the information you provide for applicable deductions and credits.',
-        ],
-        [
-            'question' => 'Can you handle bookkeeping and payroll for my small business in Orléans?',
-            'answer' => 'Yes. We offer monthly and catch-up bookkeeping, bank reconciliations, payroll processing support, source deductions, CRA remittance support, and T4 preparation for small businesses and startups in Orléans.',
-        ],
-        [
-            'question' => 'Do you file corporate tax (T2) returns for Orléans corporations?',
-            'answer' => 'Yes. We prepare T2 corporate tax returns and related year-end accounting for incorporated businesses in Orléans, including financial statements and organised supporting records.',
-        ],
-        [
-            'question' => 'Which industries do you serve in Orléans?',
-            'answer' => 'We work with trucking, construction, restaurants, cleaning businesses, retail and online stores, professional services, landlords, realtors, trades, clinics, manufacturers, non-profits, startups, gig workers, and individuals and families.',
-        ],
-        [
-            'question' => 'Do I need to visit your office?',
-            'answer' => 'No. We work with Orléans clients online. You can upload documents securely and meet by phone or video call.',
-        ],
-        [
-            'question' => 'How much does an accountant cost in Orléans?',
-            'answer' => 'The fee depends on the services you need and the volume of transactions. Book a free consultation and we will review your situation and give you a clear quote.',
-        ],
-    ],
-    'featured_image_url' => '',
-    'featured_alt' => '',
-    'categories' => [],
-    'tags' => [],
-    'related' => [],
-    'city_name' => 'Orléans',
-    'city_region' => 'Ontario',
-    'seo' => [
-        'title' => 'Accounting Services in Orléans | Verma Accounting',
-        'description' => 'Orléans accounting for businesses and families: financial reporting, bookkeeping, payroll, GST/HST, personal tax and corporate tax. Free consultation.',
-        'robots_index' => 'index',
-        'robots_follow' => 'follow',
-        'og_image_url' => '',
-        'canonical' => 'https://vermaaccounting.ca/service-area/orleans',
-    ],
-];
+</section>',
+  'author_name' => 'Rishabh Verma',
+  'published_at' => '2026-10-18 15:41:56',
+  'updated_at' => '2026-12-17 01:40:00',
+  'faqs' => 
+  array (
+    0 => 
+    array (
+      'question' => 'Can you separate daily sales, tips, and supplier bills?',
+      'answer' => 'Yes. The monthly close records card and cash sales, tips you choose to track, and supplier invoices. Unidentified deposits are the problem we start with.',
+    ),
+    1 => 
+    array (
+      'question' => 'We have part-time staff. What does payroll support include?',
+      'answer' => 'Pay runs, source deductions, remittance support, and T4s when payroll is in the quote. Tell us the headcount and how often you pay. Read the paycheck deductions article if you want the employee-side view first.',
+    ),
+    2 => 
+    array (
+      'question' => 'The shop is a sole proprietorship. Do you still file GST/HST?',
+      'answer' => 'If you are registered or required to register, yes. The return should use the sales summary, whether or not you have a corporation. Say if you have never registered.',
+    ),
+    3 => 
+    array (
+      'question' => 'Our family business is incorporated. Can you prepare the T2 and our personal returns?',
+      'answer' => 'Yes, when the quote includes them. Owner draws, salary, and dividends need to be visible in the books before either return is prepared.',
+    ),
+    4 => 
+    array (
+      'question' => 'How often do you close the books for a storefront?',
+      'answer' => 'Usually monthly, because sales and payroll move every week. A quieter shop can be quoted on a different rhythm after the consultation.',
+    ),
+    5 => 
+    array (
+      'question' => 'Can we send documents online?',
+      'answer' => 'Yes. Deposits, bills, and pay records go through the document portal after the quote. Meetings are by phone or video. The contact form does not ask for a SIN.',
+    ),
+  ),
+  'featured_image_url' => '',
+  'featured_alt' => '',
+  'categories' => 
+  array (
+  ),
+  'tags' => 
+  array (
+  ),
+  'related' => 
+  array (
+  ),
+  'city_name' => 'Orléans',
+  'city_region' => 'Ontario',
+  'seo' => 
+  array (
+    'title' => 'Accounting Services in Orléans | Verma Accounting',
+    'description' => 'Orléans accounting for shops, restaurants, and family businesses: sales, payroll, GST/HST, and household or corporate tax. Free consultation.',
+    'robots_index' => 'index',
+    'robots_follow' => 'follow',
+    'og_image_url' => '',
+    'canonical' => 'https://vermaaccounting.ca/service-area/orleans',
+  ),
+);

@@ -34,7 +34,7 @@ HTML,
     'city_name' => '',
     'city_region' => '',
     'seo' => [
-        'title' => 'Trucking bookkeeping & tax for Ontario carriers | Verma Accounting',
+        'title' => 'Ontario Trucking Bookkeeping & Tax | Verma Accounting',
         'description' => 'See how to match settlement statements to deposits, track costs by truck and prepare driver payment records for year-end.',
         'robots_index' => 'index',
         'robots_follow' => 'follow',

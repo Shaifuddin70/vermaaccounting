@@ -153,7 +153,7 @@ HTML,
     'city_name' => '',
     'city_region' => '',
     'seo' => [
-        'title' => 'How Much Tax Is Deducted from a Paycheck in Ontario? | Verma Accounting',
+        'title' => 'Ontario Paycheck Tax Deductions | Verma Accounting',
         'description' => 'What is deducted from a paycheck in Ontario: income tax, CPP, EI, how to calculate payroll deductions, and how employer remittances work.',
         'robots_index' => 'index',
         'robots_follow' => 'follow',

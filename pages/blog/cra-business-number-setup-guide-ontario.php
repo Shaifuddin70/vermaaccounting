@@ -11,7 +11,8 @@ return [
     'h1' => 'CRA business number setup guide for Ontario businesses',
     'excerpt' => 'Step-by-step CRA business number setup guide for Ontario: copyable checklist, Business Registration Online steps, RC1 fallback, My Business Account linking.',
     'body_html' => <<<'HTML'
-<p>This step-by-step CRA business number setup guide gives a copyable checklist, ordered online registration steps, RC1 fallback instructions, how to link your BN to My Business Account, common mistakes to avoid, and clear triggers for when to request professional help.</p>
+<p>This is the Ontario procedure: what to gather, how Business Registration Online is ordered, when Form RC1 is the fallback, and how to link the number to My Business Account. If you are still deciding whether a business number applies at all, start with <a href="/blog/cra-business-number-setup">do you need a CRA business number?</a></p>
+<p>After the number exists, GST/HST filing sits on <a href="/ottawa/gst-hst-filing">GST/HST filing</a>, employee remittances sit on <a href="/blog/payroll-account-setup-cra">payroll account setup</a>, and the engagement itself can start from <a href="/business-registration">business registration</a>.</p>
 
 <h2 id="checklist-what-to-have-before-you-start">Checklist: what to have before you start</h2>
 
@@ -211,7 +212,7 @@ HTML,
     'city_name' => '',
     'city_region' => '',
     'seo' => [
-        'title' => 'CRA business number setup guide for Ontario businesses | Verma Accounting',
+        'title' => 'Ontario CRA Business Number Setup | Verma Accounting',
         'description' => 'Step-by-step CRA business number setup guide for Ontario: copyable checklist, Business Registration Online steps, RC1 fallback, My Business Account linking.',
         'robots_index' => 'index',
         'robots_follow' => 'follow',

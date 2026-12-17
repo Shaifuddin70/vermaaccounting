@@ -8,10 +8,10 @@
 ## Event plan (`components/js/conversion-events.js`)
 | Event | When | Notes |
 |-------|------|-------|
-| `click_to_call` | `tel:` click | Intent only — not an answered call. Fields: placement, page_path, page_category |
-| `phone_click` | `tel:` click | Same intent as click-to-call; `link_type=tel`. No phone number sent. |
+| `phone_click` | `tel:` click | One event per click. `link_type=tel`. No phone number sent. |
 | `email_click` | `mailto:` click | Intent only. `link_type=mailto`. No email address sent. |
-| `booking_start` | Calendly link / `data-calendly-url` | Scheduler opened / outbound booking |
+| `form_start` | First focus on a contact or tax-intake field | Once per form on that page view. No field values. |
+| `consultation_click` | Consultation or Calendly CTA | Scheduler or consultation link opened. Not a confirmed booking. |
 | `consultation_booked` | Calendly `event_scheduled` postMessage | Origin must be calendly.com; once per page; never on widget open alone |
 | `generate_lead` | After `/api/submit` saves a contact or tax-intake lead, issues a one-time token, and `/api/conversion-ack` consumes it | `form_type` is `contact` or `tax_intake`. Not fired on button click, validation failure, DB failure, or admin-email delivery failure. Refreshing the page does not replay the event. |
 | `whatsapp_click` | WhatsApp / wa.me click | Contact intent, separate from leads |
@@ -25,7 +25,7 @@ Form success still works if analytics is blocked.
 2. Verify events in DebugView on staging.
 3. Admin → Events → mark `generate_lead` and `consultation_booked` (when webhook exists) as key events.
 4. Create a custom event-scoped dimension named **Form Type** using parameter `form_type`.
-5. Keep `click_to_call` / `phone_click` / `email_click` / `booking_start` / `whatsapp_click` as secondary intent metrics.
+5. Keep `phone_click`, `email_click`, `form_start`, `consultation_click`, and `whatsapp_click` as secondary intent metrics.
 
 ## CRM / call-log (separate from web analytics)
 Track answered calls, qualified leads, and won clients in CRM/call log — not in GA4 alone. If call tracking is added later: keep the confirmed main business number stable in `CmsCompany`, use a fallback display number carefully, and do not record calls by default.
