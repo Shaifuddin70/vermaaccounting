@@ -136,7 +136,7 @@ HTML,
     'city_name' => '',
     'city_region' => '',
     'seo' => [
-        'title' => 'Bookkeeping Services in Ottawa | Verma Accounting',
+        'title' => 'Monthly Bookkeeping in Ottawa | Verma Accounting',
         'description' => 'Monthly and catch-up bookkeeping for Ottawa businesses. Clear scope, reconciliations and monthly reports. Book a free 30-minute consultation.',
         'robots_index' => 'index',
         'robots_follow' => 'follow',

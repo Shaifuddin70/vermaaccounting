@@ -13,8 +13,9 @@ include 'components/header.php';
           <div class="img-box scroll-animate-right"><img src="/images/rishab-verma-2.jpg" alt="Rishab Verma" /></div>
         </div>
         <div class="col-lg-6">
-          <h1 class="section-title">Professional Payroll Management Services in Canada | Expert Payroll Processing</h1>
-          <p>Accurate payments, compliant filings. Simplify payroll with precise calculations, on-time processing, and full CRA compliance — so your team is always paid right. Serving businesses across Ontario, Toronto, Vancouver, Montreal, and all of Canada with comprehensive payroll services.</p>
+          <h1 class="section-title">Payroll Services in Ottawa</h1>
+          <p>Accurate pay runs, source deductions, and year-end T4s for Ottawa employers. We process payroll for businesses in Ottawa, Nepean, Kanata, Stittsville, Orléans, Barrhaven, and nearby communities. Remote payroll support is also available elsewhere in Canada.</p>
+          <p class="mt-3 mb-0">Employers comparing setup and switch steps can also read <a href="/ontario/payroll-services">payroll services for Ontario businesses</a>.</p>
           <div class="cta-buttons left">
             <a href="/contact" class="cta-button primary">Get Free Consultation</a>
             <a href="<?= e(company_phone_href()) ?>" class="cta-button orange"><i class="fas fa-phone"></i> <?= e(company_phone()) ?></a>
@@ -92,9 +93,9 @@ include 'components/header.php';
   <!-- Why Choose Our Payroll Services -->
   <section class="common-section">
     <div class="container">
-      <h2 class="section-title">Why Choose Our Payroll Management Services in Canada</h2>
+      <h2 class="section-title">Payroll for Ottawa employers</h2>
       <p>
-        As a trusted accounting firm in Canada, we provide comprehensive payroll management services that help businesses across Ontario and throughout Canada process employee payments accurately and on time. Our experienced payroll specialists understand Canadian payroll regulations, CRA requirements, and provincial employment standards.
+        Ottawa employers use this service for pay runs, source deductions, remittances, and T4s. The same payroll work is available to businesses in Nepean, Kanata, Orléans, Barrhaven, and nearby communities. Canadian payroll rules still apply, including CRA requirements and Ontario employment standards.
       </p>
       <div class="row align-items-center">
         <div class="col-lg-6 order-lg-last">
@@ -106,7 +107,7 @@ include 'components/header.php';
           <div class="scroll-animate-left">
 
             <p>
-              Whether you're a small business in Toronto with a few employees, a growing company in Vancouver managing a larger team, or an established corporation in Montreal with complex payroll needs, our payroll services ensure your employees are paid correctly while maintaining full CRA compliance.
+              Whether you pay a few people in Ottawa or run a larger team in Kanata or Orléans, payroll should match hours, deductions, and the remittance you approve. See the city pages for <a href="/service-area/ottawa">Ottawa</a>, <a href="/service-area/nepean">Nepean</a>, <a href="/service-area/kanata">Kanata</a>, and <a href="/service-area/orleans">Orléans</a>.
             </p>
             <ul class="ul-list">
               <li><strong>Expert Payroll Processing:</strong> Our team consists of skilled payroll specialists with extensive knowledge of Canadian payroll regulations, CRA requirements, and provincial employment standards.</li>
@@ -125,14 +126,14 @@ include 'components/header.php';
     <div class="container">
       <h2 class="section-title text-center mb-4">Payroll Services for All Business Types</h2>
       <p class="text-center mb-5 mx-auto" style="max-width: 720px;">
-        Our payroll management services are designed to meet the unique needs of businesses across diverse industries throughout Canada. We understand that each business type has specific payroll requirements and employee structures.
+        Payroll needs differ by industry. Ottawa shops, restaurants, trades, and offices do not all pay people the same way.
       </p>
       <div class="row">
         <div class="col-lg-4 col-md-6 mb-4">
           <div class="feature-item scroll-animate">
             <h4>Small Business Payroll</h4>
             <p>
-              We provide specialized payroll services for small businesses in Canada, handling everything from basic salary payments to complex overtime calculations and benefit deductions.
+              Small Ottawa businesses can use payroll for salary, overtime, and benefit deductions without rebuilding the pay run at year-end.
             </p>
           </div>
         </div>
@@ -164,7 +165,7 @@ include 'components/header.php';
           <div class="feature-item scroll-animate">
             <h4>Multi-Location Payroll</h4>
             <p>
-              For businesses with multiple locations across Canada, we handle payroll for all locations, ensuring compliance with provincial regulations and CRA requirements.
+              For Ottawa businesses with more than one location, we can keep payroll records together while each pay run still follows the hours and deductions you approve.
             </p>
           </div>
         </div>
@@ -398,15 +399,21 @@ include 'components/header.php';
       "postalCode": <?= json_encode(CmsCompany::address()['postal_code']) ?>,
       "addressCountry": <?= json_encode(CmsCompany::address()['country']) ?>
     },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Canada"
-      }
+      "areaServed": [
+        {"@type": "City", "name": "Ottawa"},
+        {"@type": "City", "name": "Nepean"},
+        {"@type": "City", "name": "Kanata"},
+        {"@type": "City", "name": "Stittsville"},
+        {"@type": "City", "name": "Orléans"},
+        {"@type": "City", "name": "Barrhaven"},
+        {"@type": "AdministrativeArea", "name": "Ontario"},
+        {"@type": "Country", "name": "Canada"}
+      ]
     },
-    "description": "Professional payroll management services in Canada including payroll processing, paystub generation, source deduction remittance, T4/T5 preparation, and CRA compliance. Expert payroll specialists serving businesses across Ontario and Canada.",
+    "description": "Payroll services in Ottawa, including pay runs, source deduction remittances, and T4 preparation for employers in Ottawa and nearby communities.",
     "offers": {
       "@type": "Offer",
-      "description": "Comprehensive payroll management services for businesses in Canada"
+      "description": "Payroll services for Ottawa employers"
     }
   }
 </script>

@@ -13,8 +13,8 @@ include 'components/header.php';
           <div class="img-box scroll-animate-right"><img src="/images/rishab-verma-2.jpg" alt="Rishab Verma" /></div>
         </div>
         <div class="col-lg-6">
-          <h1 class="section-title">Professional Business Registration Services in Canada | Expert Business Setup</h1>
-          <p>Start right, grow strong. We handle CRA business numbers, GST/HST registration, and provincial filings so you can focus on launching your business. Serving entrepreneurs across Ontario, Toronto, Vancouver, Montreal, and all of Canada with comprehensive business registration services.</p>
+          <h1 class="section-title">Business Registration in Ottawa</h1>
+          <p>Help with CRA business numbers, GST/HST registration, and payroll accounts for businesses starting in Ottawa and nearby communities, including Nepean, Kanata, Stittsville, Orléans, and Barrhaven. Remote registration support is also available elsewhere in Canada.</p>
           <div class="cta-buttons left">
             <a href="/contact" class="cta-button primary">Get Free Consultation</a>
             <a href="<?= e(company_phone_href()) ?>" class="cta-button orange"><i class="fas fa-phone"></i> <?= e(company_phone()) ?></a>
@@ -92,9 +92,9 @@ include 'components/header.php';
   <!-- Why Choose Our Business Registration Services -->
   <section class="common-section">
     <div class="container">
-      <h2 class="section-title">Why Choose Our Business Registration Services in Canada</h2>
+      <h2 class="section-title">Business registration for Ottawa owners</h2>
       <p>
-        As a trusted accounting firm in Canada, we provide comprehensive business registration services that help entrepreneurs and business owners across Ontario and throughout Canada properly register their businesses and ensure compliance from day one. Our experienced team understands all the requirements for business registration in Canada.
+        New Ottawa businesses often need a CRA business number, a GST/HST account, or a payroll account before the first filing. Owners in Nepean, Kanata, Stittsville, and nearby communities can use the same registration help. Federal and Ontario registration rules still apply.
       </p>
       <div class="row align-items-center">
         <div class="col-lg-6 order-lg-last">
@@ -105,7 +105,7 @@ include 'components/header.php';
         <div class="col-lg-6">
           <div class="scroll-animate-left">
             <p>
-              Whether you're starting a new business in Toronto, expanding to Vancouver, or launching a corporation in Montreal, our business registration services ensure your business is properly registered with all necessary authorities and ready to operate legally.
+              Whether you are starting a sole proprietorship in Ottawa or incorporating in Kanata, registration should match the accounts the business actually needs. See <a href="/blog/cra-business-number-setup">whether you need a CRA business number</a>.
             </p>
             <ul class="ul-list">
               <li><strong>Expert Business Registration Specialists:</strong> Our team has extensive experience with all types of business registration in Canada including sole proprietorships, partnerships, and corporations.</li>
@@ -398,15 +398,21 @@ include 'components/header.php';
       "postalCode": <?= json_encode(CmsCompany::address()['postal_code']) ?>,
       "addressCountry": <?= json_encode(CmsCompany::address()['country']) ?>
     },
-    "areaServed": {
-      "@type": "Country",
-      "name": "Canada"
-    }
+    "areaServed": [
+      {"@type": "City", "name": "Ottawa"},
+      {"@type": "City", "name": "Nepean"},
+      {"@type": "City", "name": "Kanata"},
+      {"@type": "City", "name": "Stittsville"},
+      {"@type": "City", "name": "Orléans"},
+      {"@type": "City", "name": "Barrhaven"},
+      {"@type": "AdministrativeArea", "name": "Ontario"},
+      {"@type": "Country", "name": "Canada"}
+    ]
   },
-  "description": "Professional business registration services in Canada including CRA business number registration, GST/HST registration, payroll account setup, incorporation services, and provincial business registration. Expert business registration specialists serving entrepreneurs across Ontario and Canada.",
+  "description": "Business registration help in Ottawa, including CRA business numbers, GST/HST registration, and payroll accounts for businesses in Ottawa and nearby communities.",
   "offers": {
     "@type": "Offer",
-    "description": "Comprehensive business registration services for businesses in Canada"
+    "description": "Business registration help for Ottawa businesses"
   }
 }
 </script>

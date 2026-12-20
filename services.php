@@ -5,10 +5,9 @@
   <!-- Page Header -->
   <section class="page-header">
     <div class="scroll-animate">
-      <h1>Our Accounting Services in Ontario</h1>
+      <h1>Our Services in Ottawa</h1>
       <p>
-        Explore personal and corporate tax, bookkeeping, payroll, business
-        registration, and loan support for individuals and businesses across Ontario.
+        Personal and corporate tax, bookkeeping, payroll, business registration, and loan support for individuals and businesses in Ottawa, Nepean, Kanata, Stittsville, Orléans, Barrhaven, and nearby communities.
         See also the <a href="/industries">industries we serve</a>—from trucking and construction to restaurants and landlords.
       </p>
     </div>
@@ -40,16 +39,15 @@
             <h2 class="section-title">Accounting That Works as Hard as You Do</h2>
             <p>
               One Goal: Perfect Numbers, Every Time. Verma Accounting & Financial Serv.
-              delivers accurate bookkeeping, payroll, tax, and business registration
-              services for individuals and businesses across Canada.
+              delivers bookkeeping, payroll, tax, and business registration
+              services for individuals and businesses in Ottawa and nearby communities.
             </p>
             <p>
               Accurate accounting is the foundation of every strong business. We make sure
               yours is accurate, compliant, and ready for growth.
             </p>
             <p>
-              Explore our full suite of accounting and financial services built for
-              individuals, freelancers, and businesses across Canada.
+              Explore accounting services for individuals, freelancers, and businesses in Ottawa, including clients in Nepean, Kanata, Stittsville, and Orléans.
             </p>
           </div>
         </div>
@@ -290,22 +288,22 @@
       <!-- Business Loans Service -->
       <div class="service-item scroll-animate-scale" id="loan">
         <h2>Business Loans</h2>
-        <p class="service-subtitle">Fast, flexible, and affordable business financing across Canada.</p>
+        <p class="service-subtitle">Loan preparation for Ottawa businesses.</p>
         <p>
-          Looking for business loans in Canada? We help startups, small businesses, and established companies secure fast, flexible, and affordable business financing across Canada. Whether you need working capital, expansion funding, or startup financing, we connect you with the right business loan solution.
+          Ottawa companies can get help preparing the statements and projections a lender reviews. The same support is available in Nepean, Kanata, and nearby communities. The lender decides whether to approve the loan.
         </p>
 
         <div class="service-features">
           <div class="feature-item">
-            <h4>Small Business Loans Canada</h4>
+            <h4>Small Business Loans</h4>
             <p>
               Our small business loans are ideal for covering day-to-day expenses such as payroll, inventory, rent, marketing, and operational costs. Flexible repayment terms and competitive rates available.
             </p>
           </div>
           <div class="feature-item">
-            <h4>Startup Business Loans Canada</h4>
+            <h4>Startup Business Loans</h4>
             <p>
-              Starting a new business? We assist entrepreneurs in accessing startup business loans in Canada, even with limited operating history. Options available for new immigrants and first-time business owners.
+              Starting a business in Ottawa? We help prepare the records lenders ask for, including when operating history is limited.
             </p>
           </div>
           <div class="feature-item">
@@ -317,19 +315,19 @@
           <div class="feature-item">
             <h4>Equipment & Asset Financing</h4>
             <p>
-              Finance vehicles, machinery, technology, or tools with equipment financing in Canada while preserving your working capital.
+              Finance vehicles, machinery, technology, or tools with equipment financing while preserving working capital.
             </p>
           </div>
           <div class="feature-item">
             <h4>Commercial & Expansion Loans</h4>
             <p>
-              Planning business growth, renovations, or a new location? Our commercial business loans in Canada support long-term expansion and large investments.
+              Planning growth, renovations, or a new location? Commercial loan preparation can support that conversation with a lender.
             </p>
           </div>
           <div class="feature-item">
             <h4>Government-Backed Business Loans</h4>
             <p>
-              We help eligible businesses apply for government business loan programs in Canada, offering lower interest rates and longer repayment terms.
+              Eligible businesses can get help preparing an application for a government business loan program. Rates and terms are set by the program and the lender.
             </p>
           </div>
         </div>
@@ -409,7 +407,7 @@
           <div class="scroll-animate-right">
             <h2 class="section-title">Trusted by Clients, Defined by Accuracy</h2>
             <p>
-              Clients across Canada rely on Verma Accounting & Financial Serv. for
+              Clients in Ottawa and nearby communities use Verma Accounting for
               precise, timely, and compliant financial work. Every report and return is
               checked with care—accuracy is not a promise; it's our standard.
             </p>

@@ -13,8 +13,8 @@ include 'components/header.php';
           <div class="img-box scroll-animate-right"><img src="/images/rishab-verma-1.jpg" alt="Rishab Verma" /></div>
         </div>
         <div class="col-lg-6">
-          <h1 class="section-title">Professional Bookkeeping Services in Canada | Expert Bookkeepers</h1>
-          <p>Organized records. Clear insights. Smart growth. We keep your books accurate, up-to-date, and audit-ready so you always know where your finances stand. Serving businesses across Ontario, Toronto, Vancouver, Montreal, and all of Canada with comprehensive bookkeeping services.</p>
+          <h1 class="section-title">Bookkeeping Services in Ottawa</h1>
+          <p>We keep books accurate and current for Ottawa businesses, including monthly reconciliations and reports you can use. Clients in Nepean, Kanata, Stittsville, Orléans, Barrhaven, and nearby communities use the same online process. Remote bookkeeping is also available elsewhere in Canada.</p>
           <div class="cta-buttons left">
             <a href="<?= e(company_phone_href()) ?>" class="cta-button primary"><i class="fas fa-phone" aria-hidden="true"></i> Call <?= e(company_phone()) ?></a>
             <a class="cta-button secondary" href="https://calendly.com/vermaaccounting-info/30min" target="_blank" rel="noopener" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/vermaaccounting-info/30min?hide_gdpr_banner=1'});return false;"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Book free 30-min consultation</a>
@@ -93,9 +93,9 @@ include 'components/header.php';
   <!-- Why Choose Our Bookkeeping Services -->
   <section class="common-section">
     <div class="container">
-      <h2 class="section-title">Why Choose Our Bookkeeping Services in Canada</h2>
+      <h2 class="section-title">Bookkeeping for Ottawa businesses</h2>
       <p>
-        As a trusted accounting firm in Canada, we provide comprehensive bookkeeping services that help businesses across Ontario and throughout Canada maintain accurate financial records. Our experienced bookkeepers understand Canadian accounting standards and CRA requirements, ensuring your books are always compliant and audit-ready.
+        Ottawa businesses use bookkeeping to keep transactions categorized, bank accounts reconciled, and reports current. The same work is available in Nepean, Kanata, Stittsville, Orléans, Barrhaven, and nearby communities. Canadian record-keeping and CRA requirements still apply.
       </p>
 
       <div class="row align-items-center">
@@ -107,11 +107,11 @@ include 'components/header.php';
         <div class="col-lg-6">
           <div class="scroll-animate-left">
             <p>
-              Whether you're a small business owner in Toronto managing daily transactions, a growing company in Vancouver tracking expenses, or an established business in Montreal needing organized financial records, our bookkeeping services are designed to keep your finances in perfect order.
+              A shop in Ottawa, a trade in Stittsville, or a consulting company in Kanata all need the same foundation: transactions recorded, accounts reconciled, and reports that match the bank. City pages are available for <a href="/service-area/ottawa">Ottawa</a>, <a href="/service-area/stittsville">Stittsville</a>, and <a href="/service-area/kanata">Kanata</a>.
             </p>
             <ul class="ul-list">
               <li><strong>Experienced Bookkeepers:</strong> Our team consists of skilled bookkeepers with extensive knowledge of Canadian accounting practices, CRA requirements, and industry-specific bookkeeping needs.</li>
-              <li><strong>Cloud-Based Bookkeeping Solutions:</strong> We use modern, secure cloud-based bookkeeping software including QuickBooks, Xero, and FreshBooks, providing real-time access to your financial data from anywhere in Canada.</li>
+              <li><strong>Cloud-Based Bookkeeping Solutions:</strong> We use modern, secure cloud-based bookkeeping software including QuickBooks, Xero, and FreshBooks, so you can review your financial data online.</li>
               <li><strong>Regular Reconciliation:</strong> We perform monthly bank and credit card reconciliations to ensure every transaction is accurately recorded and categorized.</li>
               <li><strong>Comprehensive Reporting:</strong> From monthly financial summaries to detailed expense reports, we provide clear insights that help you understand your business performance.</li>
             </ul>
@@ -126,14 +126,14 @@ include 'components/header.php';
     <div class="container">
       <h2 class="section-title text-center mb-4">Bookkeeping Services for All Business Types</h2>
       <p class="text-center mb-5 mx-auto" style="max-width: 720px;">
-        Our bookkeeping services are tailored to meet the unique needs of businesses across diverse industries throughout Canada. We understand that each business type has specific bookkeeping requirements and transaction patterns.
+        Bookkeeping follows the way the business earns and spends. Ottawa retailers, restaurants, trades, and professional firms do not share one transaction pattern.
       </p>
       <div class="row">
         <div class="col-lg-4 col-md-6 mb-4">
           <div class="feature-item scroll-animate">
             <h4>Small Business Bookkeeping</h4>
             <p>
-              We provide specialized bookkeeping services for small businesses in Canada, helping entrepreneurs maintain organized records, track expenses, and prepare for tax season. Our small business bookkeeping services are affordable and efficient.
+              Small Ottawa businesses can use bookkeeping to organize records, track expenses, and prepare for tax season.
             </p>
           </div>
         </div>
@@ -303,7 +303,7 @@ include 'components/header.php';
           <i class="fas fa-chevron-down"></i>
         </button>
         <div class="faq-answer">
-          <p>Yes, we use secure, cloud-based accounting tools that make every figure traceable, accessible, and transparent. You'll have real-time access to your financial records from anywhere in Canada.</p>
+          <p>Yes, we use secure, cloud-based accounting tools that make every figure traceable, accessible, and transparent. You'll have access to your financial records online.</p>
         </div>
       </div>
 
@@ -395,15 +395,21 @@ include 'components/header.php';
       "postalCode": <?= json_encode(CmsCompany::address()['postal_code']) ?>,
       "addressCountry": <?= json_encode(CmsCompany::address()['country']) ?>
     },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Canada"
-      }
+      "areaServed": [
+        {"@type": "City", "name": "Ottawa"},
+        {"@type": "City", "name": "Nepean"},
+        {"@type": "City", "name": "Kanata"},
+        {"@type": "City", "name": "Stittsville"},
+        {"@type": "City", "name": "Orléans"},
+        {"@type": "City", "name": "Barrhaven"},
+        {"@type": "AdministrativeArea", "name": "Ontario"},
+        {"@type": "Country", "name": "Canada"}
+      ]
     },
-    "description": "Professional bookkeeping services in Canada including transaction recording, bank reconciliation, monthly financial reports, audit preparation, and document organization. Expert bookkeepers serving businesses across Ontario and Canada with CRA compliant bookkeeping.",
+    "description": "Bookkeeping services in Ottawa, including transaction recording, bank reconciliation, and monthly reports for businesses in Ottawa and nearby communities.",
     "offers": {
       "@type": "Offer",
-      "description": "Comprehensive bookkeeping services for businesses in Canada"
+      "description": "Bookkeeping services for Ottawa businesses"
     }
   }
 </script>
@@ -430,7 +436,7 @@ include 'components/header.php';
       "name": "Do you use cloud-based accounting software?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, we use secure, cloud-based accounting tools that make every figure traceable, accessible, and transparent. You'll have real-time access to your financial records from anywhere in Canada."
+        "text": "Yes, we use secure, cloud-based accounting tools that make every figure traceable, accessible, and transparent. You'll have access to your financial records online."
       }
     }, {
       "@type": "Question",

@@ -113,9 +113,9 @@ include 'components/header.php';
   <!-- Why Choose Our Personal Tax Services -->
   <section class="common-section">
     <div class="container">
-      <h2 class="section-title">Why Choose Our Personal Tax Services in Canada</h2>
+      <h2 class="section-title">Personal tax for Ottawa households</h2>
       <p>
-        As a trusted accounting firm in Canada, we provide comprehensive personal tax services that help individuals across Ontario and throughout Canada maximize their tax refunds while ensuring full CRA compliance. Our experienced tax preparers understand Canadian tax laws, credits, and deductions, ensuring you claim everything you're entitled to.
+        We prepare personal returns for people in Ottawa and Nepean, including employees, families, landlords, and self-employed clients. Remote personal tax support is also available elsewhere in Canada. The return still follows Canadian tax rules and the slips you provide.
       </p>
       <div class="row align-items-center">
         <div class="col-lg-6 order-lg-last">
@@ -126,7 +126,7 @@ include 'components/header.php';
         <div class="col-lg-6">
           <div class="scroll-animate-left">
             <p>
-              Whether you're a salaried employee in Toronto, a self-employed professional in Vancouver, a new immigrant in Montreal, or a retiree anywhere in Canada, our personal tax services are designed to help you navigate the complexities of Canadian tax filing and maximize your refund.
+              Whether you have a T4 in Ottawa, self-employment income in Nepean, or rental income in a nearby community, the return starts with the documents for that situation.
             </p>
             <ul class="ul-list">
               <li><strong>Expert Tax Preparers:</strong> Our team consists of experienced tax professionals with extensive knowledge of Canadian tax laws, CRA requirements, and all available credits and deductions.</li>
@@ -419,15 +419,21 @@ include 'components/header.php';
       "postalCode": <?= json_encode(CmsCompany::address()['postal_code']) ?>,
       "addressCountry": <?= json_encode(CmsCompany::address()['country']) ?>
     },
-    "areaServed": {
-      "@type": "Country",
-      "name": "Canada"
-    }
+    "areaServed": [
+      {"@type": "City", "name": "Ottawa"},
+      {"@type": "City", "name": "Nepean"},
+      {"@type": "City", "name": "Kanata"},
+      {"@type": "City", "name": "Stittsville"},
+      {"@type": "City", "name": "Orléans"},
+      {"@type": "City", "name": "Barrhaven"},
+      {"@type": "AdministrativeArea", "name": "Ontario"},
+      {"@type": "Country", "name": "Canada"}
+    ]
   },
-  "description": "Professional personal tax services in Canada including tax preparation, tax filing, refund optimization, credit and deduction maximization, and CRA compliance. Expert tax preparers serving individuals across Ontario and Canada.",
+  "description": "Personal tax preparation in Ottawa and Nepean, including returns for employees, families, landlords, and self-employed clients.",
   "offers": {
     "@type": "Offer",
-    "description": "Comprehensive personal tax services for individuals in Canada"
+    "description": "Personal tax preparation for Ottawa residents"
   }
 }
 </script>

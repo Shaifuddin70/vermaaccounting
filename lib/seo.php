@@ -17,32 +17,32 @@ function seo_meta_for_path(string $path): array
             'description' => 'Personal and corporate tax, bookkeeping and payroll for Ottawa and Nepean. Call Verma Accounting at 613-318-6478 or book a free consultation.',
         ],
         '/accounting' => [
-            'title' => 'Accounting Services in Ontario | Verma Accounting',
-            'description' => 'Accounting for Ontario businesses and individuals: financial statements, reporting, and year-end support. Free consultation.',
+            'title' => 'Financial Accounting in Ottawa | Verma Accounting',
+            'description' => 'Financial accounting for Ottawa businesses: statements, reporting, and year-end support. Also serving Nepean, Kanata, and nearby communities.',
         ],
         '/bookkeeping' => [
-            'title' => 'Bookkeeping Services in Ontario | Verma Accounting',
-            'description' => 'Accurate, up-to-date bookkeeping for Ontario businesses. We handle reconciliations, reports, and clean books so you stay organized and CRA-ready.',
+            'title' => 'Bookkeeping Services in Ottawa | Verma Accounting',
+            'description' => 'Bookkeeping for Ottawa businesses: reconciliations, monthly reports, and clean books. Serving Nepean, Kanata, Stittsville, and nearby cities.',
         ],
         '/payroll' => [
-            'title' => 'Payroll Services in Ontario | Verma Accounting',
-            'description' => 'Stress-free payroll for Ontario businesses: accurate pay runs, remittances, and year-end T4s handled by experienced payroll professionals.',
+            'title' => 'Payroll Services in Ottawa | Verma Accounting',
+            'description' => 'Payroll for Ottawa employers: pay runs, source deductions, remittances, and T4s. Also serving Nepean, Kanata, Orléans, and nearby cities.',
         ],
         '/personal-tax' => [
             'title' => 'Personal Tax Preparation Ottawa | Verma Accounting',
             'description' => 'Personal tax preparation for Ottawa and Nepean. Clear document checklist, quote request, and free consultation. Sensitive intake stays separate from first contact.',
         ],
         '/corporate-tax' => [
-            'title' => 'Corporate Tax Filing in Ontario | Verma Accounting',
-            'description' => 'Corporate tax filing and planning for Ontario businesses. Minimize liabilities and stay CRA-compliant with experienced corporate tax accountants.',
+            'title' => 'Corporate Tax Filing in Ottawa | Verma Accounting',
+            'description' => 'Corporate tax filing for Ottawa companies: year-end records, T2 preparation, and a clear quote. Serving Nepean, Kanata, and nearby cities.',
         ],
         '/business-registration' => [
-            'title' => 'Business Registration in Ontario | Verma Accounting',
-            'description' => 'Register your Ontario business the right way. We handle incorporation, HST, and setup so you launch quickly and stay compliant from day one.',
+            'title' => 'Business Registration in Ottawa | Verma Accounting',
+            'description' => 'Business registration help in Ottawa: CRA business number, GST/HST, and payroll accounts. Serving Nepean, Kanata, and nearby communities.',
         ],
         '/loan' => [
-            'title' => 'Business Loan Services in Ontario | Verma Accounting',
-            'description' => 'Get help securing business financing in Ontario. We prepare the statements and projections lenders need to approve your business loan faster.',
+            'title' => 'Business Loan Help in Ottawa | Verma Accounting',
+            'description' => 'Business loan support for Ottawa companies. We prepare the statements and projections lenders review. Serving Nepean, Kanata, and nearby cities.',
         ],
         '/resources' => [
             'title' => 'Tax & Accounting Resources | Verma Accounting Ontario',
@@ -93,8 +93,8 @@ function seo_meta_for_path(string $path): array
             'description' => 'Find accounting, bookkeeping, payroll and tax services in your city. See every community Verma Accounting serves across Ontario and Canada.',
         ],
         '/services' => [
-            'title' => 'Our Accounting Services in Ontario | Verma Accounting',
-            'description' => 'Explore Verma Accounting services: personal and corporate tax, bookkeeping, payroll, business registration, and loans for Ontario clients.',
+            'title' => 'Our Services in Ottawa | Verma Accounting',
+            'description' => 'Accounting, bookkeeping, payroll, personal tax, and corporate tax for Ottawa and nearby cities including Nepean, Kanata, and Orléans.',
         ],
         '/industries' => [
             'title' => 'Industries We Serve | Accounting for Ottawa & Ontario Businesses',
@@ -526,7 +526,23 @@ function seo_local_business_schema(): array
             ],
             [
                 '@type' => 'City',
-                'name' => 'Toronto',
+                'name' => 'Kanata',
+            ],
+            [
+                '@type' => 'City',
+                'name' => 'Stittsville',
+            ],
+            [
+                '@type' => 'City',
+                'name' => 'Orléans',
+            ],
+            [
+                '@type' => 'City',
+                'name' => 'Barrhaven',
+            ],
+            [
+                '@type' => 'City',
+                'name' => 'Gloucester',
             ],
             [
                 '@type' => 'State',

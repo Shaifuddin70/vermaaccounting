@@ -13,8 +13,8 @@ include 'components/header.php';
           <div class="img-box scroll-animate-right"> <img src="/images/rishab-1.jpg" alt="Rishab Verma" /></div>
         </div>
         <div class="col-lg-6">
-          <h1 class="section-title">Professional Financial Accounting Services in Canada | Certified Accountants</h1>
-          <p>Your numbers, transformed into clarity. We prepare balance sheets, income statements, and other financial reports that reflect true business performance and guide better decisions. Serving businesses across Ontario, Toronto, Vancouver, Montreal, and all of Canada with expert financial accounting services.</p>
+          <h1 class="section-title">Financial Accounting in Ottawa</h1>
+          <p>We prepare balance sheets, income statements, and other financial reports for Ottawa businesses. The same reporting support is available to clients in Nepean, Kanata, Stittsville, Orléans, Barrhaven, and nearby communities. Remote accounting support is also available elsewhere in Canada.</p>
           <div class="cta-buttons left">
             <a href="/contact" class="cta-button primary">
               Get Free Consultation
@@ -97,9 +97,9 @@ include 'components/header.php';
   <!-- Why Choose Our Financial Accounting Services -->
   <section class="common-section">
     <div class="container">
-      <h2 class="section-title">Why Choose Our Financial Accounting Services in Canada</h2>
+      <h2 class="section-title">Financial reporting for Ottawa businesses</h2>
       <p>
-        We provide financial accounting services that help businesses across Ontario and throughout Canada make informed decisions. Our team brings years of experience with Canadian bookkeeping standards, financial reporting, and CRA compliance support.
+        Ottawa owners use financial accounting for statements, year-end closing, and reports that support a corporate return. The same reporting is available to businesses in Nepean, Kanata, and nearby communities. Canadian reporting and CRA requirements still apply.
       </p>
       <div class="row align-items-center">
         <div class="col-lg-6 order-lg-last">
@@ -111,11 +111,11 @@ include 'components/header.php';
           <div class="scroll-animate-right">
 
             <p>
-              Whether you're a small business in Toronto, a growing company in Vancouver, or an established corporation in Montreal, our financial accounting services are designed to help you understand your financial position, identify growth opportunities, and maintain full regulatory compliance.
+              An Ottawa owner-managed company and a growing team in Kanata both need statements that match the books. See <a href="/service-area/ottawa">Ottawa accounting</a> for the local service area, or <a href="/ottawa/small-business-accountant">small business accounting in Ottawa</a> for a service mix.
             </p>
             <ul class="ul-list">
               <li><strong>Experienced accounting support:</strong> Our team works with Canadian accounting principles, bookkeeping standards, and CRA reporting requirements every day.</li>
-              <li><strong>Cloud-Based Accounting Solutions:</strong> We use modern, secure cloud-based accounting software that provides real-time access to your financial data from anywhere in Canada.</li>
+              <li><strong>Cloud-Based Accounting Solutions:</strong> We use modern, secure cloud-based accounting software so you can review your financial data online.</li>
               <li><strong>Industry Expertise:</strong> We serve businesses across various industries including retail, manufacturing, professional services, technology, and more.</li>
               <li><strong>Comprehensive Reporting:</strong> From monthly financial statements to annual reports, we provide detailed insights that support strategic decision-making.</li>
             </ul>
@@ -130,14 +130,14 @@ include 'components/header.php';
     <div class="container">
       <h2 class="section-title text-center mb-4">Financial Accounting Services for All Industries</h2>
       <p class="text-center mb-5 mx-auto" style="max-width: 720px;">
-        Our financial accounting services are tailored to meet the unique needs of businesses across diverse industries throughout Canada. We understand that each industry has specific accounting requirements and regulatory considerations.
+        Reporting follows the industry. Ottawa retailers, professional firms, and trades do not present the same costs or revenue.
       </p>
       <div class="row">
         <div class="col-lg-4 col-md-6 mb-4">
           <div class="feature-item scroll-animate">
             <h4>Small Business Accounting</h4>
             <p>
-              We provide specialized financial accounting services for small businesses in Canada, helping entrepreneurs understand their financial health and make informed decisions for growth.
+              Small Ottawa businesses can use financial accounting to see income, expenses, and the year-end position before filing.
             </p>
           </div>
         </div>
@@ -379,15 +379,21 @@ include 'components/header.php';
       "postalCode": <?= json_encode(CmsCompany::address()['postal_code']) ?>,
       "addressCountry": <?= json_encode(CmsCompany::address()['country']) ?>
     },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Canada"
-      }
+      "areaServed": [
+        {"@type": "City", "name": "Ottawa"},
+        {"@type": "City", "name": "Nepean"},
+        {"@type": "City", "name": "Kanata"},
+        {"@type": "City", "name": "Stittsville"},
+        {"@type": "City", "name": "Orléans"},
+        {"@type": "City", "name": "Barrhaven"},
+        {"@type": "AdministrativeArea", "name": "Ontario"},
+        {"@type": "Country", "name": "Canada"}
+      ]
     },
-    "description": "Professional financial accounting services in Canada including financial statements, balance sheets, income statements, cash flow statements, year-end closing, and performance analysis. Certified accountants serving businesses across Ontario and Canada.",
+    "description": "Financial accounting in Ottawa, including financial statements, year-end closing, and reporting for businesses in Ottawa and nearby communities.",
     "offers": {
       "@type": "Offer",
-      "description": "Comprehensive financial accounting services for businesses in Canada"
+      "description": "Financial accounting for Ottawa businesses"
     }
   }
 </script>

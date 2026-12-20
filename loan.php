@@ -10,8 +10,8 @@
           <div class="img-box scroll-animate-right"><img src="/images/rishab-verma-3.jpg" alt="Rishab Verma" /></div>
         </div>
         <div class="col-lg-6">
-          <h1 class="section-title">Business Loans in Canada | Small Business & Commercial Financing | Expert Loan Services</h1>
-          <p>Looking for business loans in Canada? We help startups, small businesses, and established companies secure fast, flexible, and affordable business financing across Canada. Whether you need working capital, expansion funding, or startup financing, we connect you with the right business loan solution. Serving businesses across Ontario, Toronto, Vancouver, Montreal, and all of Canada.</p>
+          <h1 class="section-title">Business Loan Help in Ottawa</h1>
+          <p>We help Ottawa businesses prepare the statements and projections lenders review for working capital, equipment, or expansion financing. The same support is available to companies in Nepean, Kanata, Stittsville, Orléans, Barrhaven, and nearby communities. Remote help is also available elsewhere in Canada. Loan approval stays with the lender.</p>
           <div class="cta-buttons left">
             <a href="/contact" class="cta-button primary">Get Free Consultation</a>
             <a href="<?= e(company_phone_href()) ?>" class="cta-button orange"><i class="fas fa-phone"></i> <?= e(company_phone()) ?></a>
@@ -100,9 +100,9 @@
   <!-- Why Choose Us -->
   <section class="common-section">
     <div class="container">
-        <h2 class="section-title">Why Choose Us for Business Loans in Canada?</h2>
+        <h2 class="section-title">Business loan help for Ottawa companies</h2>
             <p>
-              As a trusted financial services provider in Canada, we help businesses across Ontario and throughout Canada secure the financing they need to grow and succeed. Our experienced loan specialists understand the Canadian lending landscape and work with multiple lenders to find the best options for your business.
+              Ottawa companies can use this support to prepare the records a lender asks for. The same help is available in Nepean, Kanata, and nearby communities. Canadian lenders still decide whether to approve a loan.
             </p>
       <div class="row align-items-center">
         <div class="col-lg-6 order-lg-last">
@@ -438,15 +438,21 @@
       "postalCode": <?= json_encode(CmsCompany::address()['postal_code']) ?>,
       "addressCountry": <?= json_encode(CmsCompany::address()['country']) ?>
     },
-    "areaServed": {
-      "@type": "Country",
-      "name": "Canada"
-    }
+    "areaServed": [
+      {"@type": "City", "name": "Ottawa"},
+      {"@type": "City", "name": "Nepean"},
+      {"@type": "City", "name": "Kanata"},
+      {"@type": "City", "name": "Stittsville"},
+      {"@type": "City", "name": "Orléans"},
+      {"@type": "City", "name": "Barrhaven"},
+      {"@type": "AdministrativeArea", "name": "Ontario"},
+      {"@type": "Country", "name": "Canada"}
+    ]
   },
-  "description": "Professional business loan services in Canada including small business loans, startup loans, working capital loans, equipment financing, commercial loans, and government-backed loans. Expert loan specialists serving businesses across Ontario and Canada.",
+  "description": "Business loan help in Ottawa, including statements and projections lenders review for companies in Ottawa and nearby communities.",
   "offers": {
     "@type": "Offer",
-    "description": "Comprehensive business loan services for businesses in Canada"
+    "description": "Business loan preparation for Ottawa companies"
   }
 }
 </script>

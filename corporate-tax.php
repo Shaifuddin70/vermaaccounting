@@ -13,8 +13,9 @@ include 'components/header.php';
           <div class="img-box scroll-animate-right"><img src="/images/rishab-verma-1.jpg" alt="Rishab Verma" /></div>
         </div>
         <div class="col-lg-6">
-          <h1 class="section-title">Professional Corporate Tax Services in Canada | Expert T2 Tax Preparers</h1>
-          <p>Strategic filing for stronger profits. Corporate tax planning that protects your earnings, reduces liabilities, and keeps your business fully compliant year-round. Serving corporations across Ontario, Toronto, Vancouver, Montreal, and all of Canada with comprehensive corporate tax services.</p>
+          <h1 class="section-title">Corporate Tax Filing in Ottawa</h1>
+          <p>Year-end records and T2 preparation for Ottawa corporations, including companies in Nepean, Kanata, Stittsville, Orléans, Barrhaven, and nearby communities. Remote corporate tax support is also available elsewhere in Canada.</p>
+          <p class="mt-3 mb-0">For the Ottawa year-end process and document list, see <a href="/ottawa/corporate-tax-accountant">corporate tax accountant in Ottawa</a>.</p>
           <div class="cta-buttons left">
             <a href="/contact" class="cta-button primary">Get Free Consultation</a>
             <a href="<?= e(company_phone_href()) ?>" class="cta-button orange"><i class="fas fa-phone"></i> <?= e(company_phone()) ?></a>
@@ -92,9 +93,9 @@ include 'components/header.php';
   <!-- Why Choose Our Corporate Tax Services -->
   <section class="common-section">
     <div class="container">
-      <h2 class="section-title">Why Choose Our Corporate Tax Services in Canada</h2>
+      <h2 class="section-title">Corporate tax for Ottawa companies</h2>
       <p>
-        As a trusted accounting firm in Canada, we provide comprehensive corporate tax services that help businesses across Ontario and throughout Canada minimize tax liability while maintaining full CRA compliance. Our experienced corporate tax specialists understand Canadian corporate tax laws, T2 filing requirements, and strategic tax planning opportunities.
+        Ottawa corporations use this service for year-end records and T2 preparation. Companies in Nepean, Kanata, Orléans, and nearby communities can use the same process. Canadian corporate tax rules and CRA filing requirements still apply.
       </p>
       <div class="row align-items-center">
         <div class="col-lg-6 order-lg-last">
@@ -105,7 +106,7 @@ include 'components/header.php';
         <div class="col-lg-6">
           <div class="scroll-animate-left">
             <p>
-              Whether you're a small corporation in Toronto, a growing company in Vancouver, or an established corporation in Montreal with complex tax needs, our corporate tax services ensure your business maximizes tax savings while staying compliant with all CRA requirements.
+              A small Ottawa corporation and a growing company in Kanata both need year-end records that support the T2. City pages include <a href="/service-area/ottawa">Ottawa</a> and <a href="/service-area/kanata">Kanata</a>.
             </p>
             <ul class="ul-list">
               <li><strong>Expert Corporate Tax Specialists:</strong> Our team consists of experienced corporate tax professionals with extensive knowledge of Canadian corporate tax laws, T2 filing requirements, and strategic tax planning strategies.</li>
@@ -390,15 +391,21 @@ include 'components/header.php';
       "postalCode": <?= json_encode(CmsCompany::address()['postal_code']) ?>,
       "addressCountry": <?= json_encode(CmsCompany::address()['country']) ?>
     },
-    "areaServed": {
-      "@type": "Country",
-      "name": "Canada"
-    }
+    "areaServed": [
+      {"@type": "City", "name": "Ottawa"},
+      {"@type": "City", "name": "Nepean"},
+      {"@type": "City", "name": "Kanata"},
+      {"@type": "City", "name": "Stittsville"},
+      {"@type": "City", "name": "Orléans"},
+      {"@type": "City", "name": "Barrhaven"},
+      {"@type": "AdministrativeArea", "name": "Ontario"},
+      {"@type": "Country", "name": "Canada"}
+    ]
   },
-  "description": "Professional corporate tax services in Canada including T2 tax preparation, corporate tax filing, strategic tax planning, tax credit optimization, and CRA compliance. Expert corporate tax specialists serving businesses across Ontario and Canada.",
+  "description": "Corporate tax filing in Ottawa, including year-end records and T2 preparation for companies in Ottawa and nearby communities.",
   "offers": {
     "@type": "Offer",
-    "description": "Comprehensive corporate tax services for corporations in Canada"
+    "description": "Corporate tax filing for Ottawa companies"
   }
 }
 </script>
